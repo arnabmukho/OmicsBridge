@@ -95,12 +95,12 @@ def main():
     A("--tier2_per_epoch", type=int, default=16); A("--mask_prob", type=float, default=0.5)
     A("--corr", type=float, default=0.5); A("--var", type=float, default=0.1); A("--gene_alpha", type=float, default=0.0)
     A("--cnv_ordinal", type=float, default=0.25); A("--recon_w", type=float, default=0.5)
-    A("--p_head", type=float, default=None); A("--label_smooth", type=float, default=0.0); A("--pw_cap", type=float, default=30.0)
+    A("--p_head", type=float, default=None); A("--skip_rank", type=int, default=0); A("--label_smooth", type=float, default=0.0); A("--pw_cap", type=float, default=30.0)
     a = vars(ap.parse_args())
     torch.manual_seed(a["seed"]); rng = np.random.default_rng(a["seed"])
     dev = "cuda"
     D = OmicsData(dev, pw_cap=a["pw_cap"]); R = task_roles(dev)
-    model = OmicsBridge(D.dims, a["d"], a["K"], a["layers"], a["heads"], a["p_drop"], a["p_in"], a["head_hidden"], a["p_head"]).to(dev)
+    model = OmicsBridge(D.dims, a["d"], a["K"], a["layers"], a["heads"], a["p_drop"], a["p_in"], a["head_hidden"], a["p_head"], a["skip_rank"]).to(dev)
     n_params = sum(p.numel() for p in model.parameters())
     opt = torch.optim.AdamW(model.parameters(), lr=a["lr"], weight_decay=a["wd"])
     gws = {m: GeneWeights(D.dims[m], a["gene_alpha"], dev) for m in ("METH", "EXPR")}

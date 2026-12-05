@@ -24,4 +24,4 @@ for run in sys.argv[1:]:
     r["prim_sd_ratio"] = float(np.median(p["EXPR"].std(0) / obs["EXPR"].std(0)))
     r["params_M"] = json.loads((ROOT / "logs" / run / "summary.json").read_text())["n_params"] / 1e6
     rows.append(r)
-d = pd.DataFrame(rows).set_index("run"); print(d.round(4)); d.to_csv(ROOT / "results/model_selection_val.csv", mode="a")
+d = pd.DataFrame(rows).set_index("run"); pd.set_option("display.width", 200); print(d.round(4).to_string()); d.to_csv(ROOT / "results/model_selection_val.csv")

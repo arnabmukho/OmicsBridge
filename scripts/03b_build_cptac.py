@@ -75,7 +75,7 @@ for fid, case in zip(m.file_id, m.case):
     s_ = np.where(cn == 0, -2, np.where(cn >= 1.87 * ploidy, 2, np.where(cn > ploidy, 1, np.where(cn < ploidy, -1, 0))))
     states[case] = pd.Series(s_, index=d.gene_name.to_numpy()).groupby(level=0).median()
 cnv = pd.DataFrame(states).T
-cnv, s = harmonise_columns(cnv, how="median"); cnv = cnv.round().clip(-2, 2).astype("int8"); cnv.index.name = "patient"
+cnv, s = harmonise_columns(cnv, how="median"); cnv = cnv.round().clip(-2, 2).astype("Int8"); cnv.index.name = "patient"  # NA where ASCAT has no call
 cnv.to_parquet(OUT / "cnv_state.parquet")
 rep["CNV"] = s | {"patients": len(cnv), "state_freq": {int(k): float(v) for k, v in pd.Series(cnv.values.ravel()).value_counts(normalize=True).sort_index().items()}}
 
@@ -114,7 +114,7 @@ for region in ("promoter", "body"):
     b = b.clip(cfg["beta_clip"], 1 - cfg["beta_clip"]); M = np.log2(b / (1 - b))
     ms[f"METH_{region}"] = ((M - sc[f"METH_{region}_mean"]) / sc[f"METH_{region}_sd"]).fillna(0).to_numpy("float32")
 c = cnv.loc[pats].reindex(columns=cfg["columns"]["CNV"]); cover["CNV"] = float(c.notna().all().mean())
-ms["CNV"] = c.fillna(0).to_numpy("float32")
+ms["CNV"] = c.astype("float32").fillna(0).to_numpy("float32")
 g = mb.reindex(index=pats, columns=cfg["columns"]["GEN"]); cover["GEN"] = float(g.notna().all().mean())
 ms["GEN"] = g.fillna(0).to_numpy("float32")
 np.savez_compressed(OUT / "model_space.npz", patients=np.array(pats), **ms)

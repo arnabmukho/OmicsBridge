@@ -27,7 +27,7 @@ class Head(nn.Module):
 
 
 class OmicsBridge(nn.Module):
-    def __init__(self, dims, d=128, K=8, layers=4, heads=8, p_drop=0.1, p_in=0.2, head_hidden=1024, p_head=None):
+    def __init__(self, dims, d=128, K=8, layers=4, heads=8, p_drop=0.1, p_in=0.2, head_hidden=1024, p_head=None, skip_rank=0):
         """dims: {"GEN": D, "CNV": D, "METH": D, "EXPR": D} (model-space feature counts)."""
         super().__init__()
         self.dims, self.d, self.K = dims, d, K
@@ -42,6 +42,16 @@ class OmicsBridge(nn.Module):
         self.norm = nn.LayerNorm(d)
         out = {"GEN": dims["GEN"], "CNV": 5 * dims["CNV"], "METH": dims["METH"], "EXPR": dims["EXPR"]}
         self.dec = nn.ModuleDict({m: Head(K * d, out[m], head_hidden, p_drop if p_head is None else p_head) for m in MODS})
+        # Linear skip path (reduced-rank, ridge-like): out[t] += sum_{s in inputs} V_st(U_st(x_s)).
+        # Keeps gene-specific linear relations (e.g. cis copy-number -> expression) that the token
+        # bottleneck blurs; the transformer then models the non-linear, task-dependent residual.
+        self.skip_rank = skip_rank
+        if skip_rank:
+            self.skip = nn.ModuleDict({f"{s_}2{t}": nn.Sequential(nn.Linear(dims[s_], skip_rank, bias=False),
+                                                                   nn.Linear(skip_rank, out[t], bias=False))
+                                       for s_ in MODS for t in MODS if s_ != t})
+            for mod in self.skip.values():
+                nn.init.zeros_(mod[1].weight)  # start as the pure transformer
 
     def encode(self, x, roles):
         """x: {m: (B, D_m)}; roles: (B, 4) long. Returns token states (B, 4K, d) and pad mask."""
@@ -63,8 +73,15 @@ class OmicsBridge(nn.Module):
         h, _ = self.encode(x, roles)
         B = h.shape[0]
         out = {}
+        if self.skip_rank:
+            is_in = ((roles == ROLE_INPUT) | (roles == ROLE_MASKED)).float()
+            xin = {s_: self.in_drop(x[s_]) * is_in[:, j:j + 1] for j, s_ in enumerate(MODS)}
         for i, m in enumerate(MODS):
             y = self.dec[m](h[:, i * self.K:(i + 1) * self.K].reshape(B, -1))
+            if self.skip_rank:
+                for s_ in MODS:
+                    if s_ != m:
+                        y = y + self.skip[f"{s_}2{m}"](xin[s_])
             out[m] = y.view(B, self.dims["CNV"], 5) if m == "CNV" else y
         return out
 

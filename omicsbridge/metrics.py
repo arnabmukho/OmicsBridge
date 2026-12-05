@@ -17,7 +17,7 @@ def _rowcorr(a, b):
 
 
 def _rank(x, axis):
-    return np.apply_along_axis(rankdata, axis, x)
+    return rankdata(x, axis=axis)  # vectorised; average ranks for ties
 
 
 def continuous(pred, obs):
