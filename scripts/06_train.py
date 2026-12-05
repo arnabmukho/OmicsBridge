@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 from omicsbridge.tasks import TASKS, MODALITIES  # noqa: E402
 from omicsbridge.model import OmicsBridge, MODS, ROLE_INPUT, ROLE_TARGET, ROLE_UNUSED, ROLE_MASKED  # noqa: E402
 from omicsbridge.data import OmicsData  # noqa: E402
+from omicsbridge.build import build_model  # noqa: E402
 from omicsbridge.losses import gaussian_loss, cnv_loss, gen_loss, GeneWeights, gene_corr  # noqa: E402
 from torch.utils.tensorboard import SummaryWriter  # noqa: E402
 
@@ -44,6 +45,8 @@ def compute_loss(model, D, idx, roles, a, gws, masks=None):
     out = model(x, roles)
     true = D.batch(idx)
     tot = torch.zeros(len(idx), device=idx.device); per = {}
+    if model.training and getattr(model, "aux", None) is not None:
+        tot = tot + model.aux  # MAE: KL + cross-modal latent alignment (scalar, shared by the batch)
     for i, m in enumerate(MODS):
         sel = roles[:, i] == ROLE_TARGET
         if m == "GEN":
@@ -76,8 +79,17 @@ def validate(model, D, R, a, split="val"):
         roles = R[t["id"]].expand(len(idx), 4)
         tot, per, out = compute_loss(model, D, idx, roles, a, {})
         r = {"loss": tot.mean().item()}
+        for m in t["targets"]:  # per-gene Pearson (GPU), comparable across modalities
+            if m == "CNV":
+                p = (out[m].softmax(-1) * torch.arange(-2, 3, device=idx.device)).sum(-1); y = D.cnv_class[idx].float() - 2
+            elif m == "GEN":
+                p = torch.sigmoid(out[m]); y = D.x[m][idx]
+            else:
+                p = out[m]; y = D.x[m][idx]
+            gr = gene_corr(p, y); gr = gr[torch.isfinite(gr) & (y.std(0) > 0)]
+            r[f"r_{m}"] = gr.median().item() if len(gr) else 0.0
         if "EXPR" in t["targets"]:
-            r["expr_gene_r_median"] = gene_corr(out["EXPR"], D.x["EXPR"][idx]).median().item()
+            r["expr_gene_r_median"] = r["r_EXPR"]
         res[t["id"]] = r
     model.train()
     return res
@@ -95,12 +107,18 @@ def main():
     A("--tier2_per_epoch", type=int, default=16); A("--mask_prob", type=float, default=0.5)
     A("--corr", type=float, default=0.5); A("--var", type=float, default=0.1); A("--gene_alpha", type=float, default=0.0)
     A("--cnv_ordinal", type=float, default=0.25); A("--recon_w", type=float, default=0.5)
+    A("--arch", default="transformer", choices=["transformer", "mae"]); A("--stop_on", default="metric", choices=["metric", "loss"])
+    A("--latent", type=int, default=128); A("--hidden", type=int, default=1024); A("--dec_hidden", type=int, default=None)
+    A("--beta", type=float, default=1e-3); A("--ridge_init", type=float, default=0.0); A("--align_w", type=float, default=0.1)
     A("--p_head", type=float, default=None); A("--skip_rank", type=int, default=0); A("--label_smooth", type=float, default=0.0); A("--pw_cap", type=float, default=30.0)
     a = vars(ap.parse_args())
     torch.manual_seed(a["seed"]); rng = np.random.default_rng(a["seed"])
     dev = "cuda"
     D = OmicsData(dev, pw_cap=a["pw_cap"]); R = task_roles(dev)
-    model = OmicsBridge(D.dims, a["d"], a["K"], a["layers"], a["heads"], a["p_drop"], a["p_in"], a["head_hidden"], a["p_head"], a["skip_rank"]).to(dev)
+    model = build_model(a, D.dims).to(dev)
+    if a["ridge_init"] > 0 and a["skip_rank"]:
+        from omicsbridge.ridge_init import ridge_init_skip
+        ridge_init_skip(model, D, alpha=a["ridge_init"])
     n_params = sum(p.numel() for p in model.parameters())
     opt = torch.optim.AdamW(model.parameters(), lr=a["lr"], weight_decay=a["wd"])
     gws = {m: GeneWeights(D.dims[m], a["gene_alpha"], dev) for m in ("METH", "EXPR")}
@@ -117,6 +135,7 @@ def main():
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warm))
     plateau = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, factor=0.5, patience=8)
     best, best_ep, bad = float("inf"), -1, 0
+    best_mod = {m: -1.0 for m in MODS}; best_mod_ep = {m: -1 for m in MODS}
     best_task = {i: float("inf") for i in t1}
     ep_rows, task_rows = [], []
     for ep in range(1, a["max_epochs"] + 1):
@@ -150,6 +169,12 @@ def main():
         row = {"epoch": ep, "train_loss": lsum / steps, "val_loss": vl, "val_loss_tier1": vl1, "lr": lr,
                "grad_norm": gn_sum / steps, "wall_s": time.time() - t0, "peak_vram_gb": vram,
                "val_primary_expr_gene_r": v[prim]["expr_gene_r_median"]}
+        mod_score = {m: float(np.mean([v[i][f"r_{m}"] for i in t1 if f"r_{m}" in v[i]])) for m in MODS}
+        row.update({f"val_r_{m}": mod_score[m] for m in MODS}); row["val_r_mean"] = float(np.mean(list(mod_score.values())))
+        for m in MODS:  # per-target-modality checkpoint selection on the per-gene metric
+            if mod_score[m] > best_mod[m]:
+                best_mod[m], best_mod_ep[m] = mod_score[m], ep
+                torch.save({"state": model.state_dict(), "epoch": ep, "modality": m}, ckd / f"best_mod_{m}.pt")
         ep_rows.append(row)
         for i in range(len(TASKS)):
             task_rows.append({"epoch": ep, "task": TASKS[i]["name"], "tier": TASKS[i]["tier"],
@@ -167,14 +192,16 @@ def main():
             if v[i]["loss"] < best_task[i]:
                 best_task[i] = v[i]["loss"]
                 torch.save({"state": model.state_dict(), "epoch": ep, "task": TASKS[i]["name"]}, ckd / f"best_task{i:02d}.pt")
-        if vl < best - 1e-4:
-            best, best_ep, bad = vl, ep, 0
+        crit = vl if a["stop_on"] == "loss" else -row["val_r_mean"]
+        if crit < best - 1e-4:
+            best, best_ep, bad = crit, ep, 0
             torch.save({"state": model.state_dict(), "epoch": ep, "config": a, "dims": D.dims}, ckd / "best.pt")
         else:
             bad += 1
             if bad >= a["patience"]:
                 break
-    summ = {"best_val_loss": best, "best_epoch": best_ep, "stopped_epoch": ep, "n_params": n_params,
+    summ = {"best_criterion": best, "stop_on": a["stop_on"], "best_epoch": best_ep, "best_mod_epoch": best_mod_ep,
+            "best_mod_val_r": best_mod, "stopped_epoch": ep, "n_params": n_params,
             "peak_vram_gb_max": max(r["peak_vram_gb"] for r in ep_rows)}
     (logd / "summary.json").write_text(json.dumps(summ, indent=1)); print(summ)
 
