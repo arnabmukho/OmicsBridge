@@ -39,7 +39,8 @@ def load(run="final", ckpt="best.pt", device="cuda"):
     if key not in _CACHE:
         ck = torch.load(ROOT / "artifacts/checkpoints" / run / ckpt, map_location=device, weights_only=False)
         c = json.loads((ROOT / "logs" / run / "config.json").read_text())
-        m = OmicsBridge(c["dims"], c["d"], c["K"], c["layers"], c["heads"], c["p_drop"], c["p_in"], c["head_hidden"], c.get("p_head"), c.get("skip_rank", 0)).to(device)
+        from .build import build_model
+        m = build_model(c, c["dims"]).to(device)
         m.load_state_dict(ck["state"]); m.eval()
         _CACHE[key] = (m, OmicsData(device, pw_cap=c.get("pw_cap", 30.0)))
     return _CACHE[key]
@@ -92,7 +93,38 @@ def predict_model_space(model, D, task, idx, x=None):
     return t, res
 
 
-def predict_native(task, patient_ids, run="final", ckpt="best.pt", device="cuda"):
+def predict_combo(task, idx, runs=("final",), permod=True, device="cuda", Dx=None, x=None):
+    """Ensemble prediction in model space: average over `runs` (e.g. seeds); with permod=True each
+    target modality m uses that run's best_mod_<m>.pt checkpoint (selected on validation) if present."""
+    t = _resolve_task(task); acc = {}
+    for run in runs:
+        for m in t["targets"]:
+            ck = f"best_mod_{m}.pt" if permod and (ROOT / "artifacts/checkpoints" / run / f"best_mod_{m}.pt").exists() else "best.pt"
+            model, D = load(run, ck, device)
+            _, p = predict_model_space(model, Dx or D, t["name"], idx, x)
+            acc.setdefault(m, []).append(p[m])
+    return t, {m: np.mean(v, 0) for m, v in acc.items()}
+
+
+def predict_native(task, patient_ids, run="final", ckpt="best.pt", device="cuda", runs=None, permod=True):
+    """If `runs` is given (list of run names), predictions are the ensemble average of those runs,
+    using per-target-modality checkpoints when permod=True (see artifacts/final_spec.json)."""
+    if runs is None:
+        spec = ROOT / "artifacts/final_spec.json"
+        if run == "final" and spec.exists():
+            js = json.loads(spec.read_text()); runs, permod = js["runs"], js["permod"]
+    if runs is not None:
+        _, D = load(runs[0], "best.pt", device)
+        pos = {p: i for i, p in enumerate(D.patients)}
+        idx = torch.tensor([pos[p] for p in patient_ids], device=device)
+        scal = dict(np.load(ROOT / "artifacts/scalers.npz"))
+        thrf = ROOT / "artifacts" / "gen_thresholds.json"
+        _, res = predict_combo(task, idx, runs, permod, device)
+        return inverse_transform(res, D, list(patient_ids), scal, json.loads(thrf.read_text()) if thrf.exists() else None)
+    return _predict_native_single(task, patient_ids, run, ckpt, device)
+
+
+def _predict_native_single(task, patient_ids, run="final", ckpt="best.pt", device="cuda"):
     """task: name ('GEN+CNV+METH->EXPR'), task id, or (inputs, targets) tuple.
     patient_ids: TCGA patient barcodes (12 chars) present in the processed cohort."""
     model, D = load(run, ckpt, device)
