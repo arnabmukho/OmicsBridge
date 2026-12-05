@@ -27,3 +27,7 @@ retry 4 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetErro
 retry 5 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
 METH: 100/580
 METH: 110/580
+METH: 120/580
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+METH: 130/580
+METH: 140/580

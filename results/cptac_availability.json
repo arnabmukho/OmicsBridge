@@ -1,0 +1,27 @@
+{
+ "MUT": {
+  "files": 110,
+  "cases": 108,
+  "tumor_cases": 108
+ },
+ "EXPR": {
+  "files": 232,
+  "cases": 108,
+  "tumor_cases": 108
+ },
+ "CNV": {
+  "files": 108,
+  "cases": 108,
+  "tumor_cases": 108
+ },
+ "METH": {
+  "files": 148,
+  "cases": 108,
+  "tumor_cases": 108
+ },
+ "CLIN": {
+  "files": 0,
+  "cases": 0,
+  "tumor_cases": 0
+ }
+}
