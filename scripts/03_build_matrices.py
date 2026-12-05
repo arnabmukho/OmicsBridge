@@ -55,9 +55,23 @@ def build_expr():
             ens, names = d.gene_id.tolist(), d.gene_name.tolist()
             (OUT / "expr_gene_types.csv").write_text(d[["gene_id", "gene_name", "gene_type"]].to_csv(index=False))
         cols[pat] = d.tpm_unstranded.to_numpy("float32")
-    tpm = pd.DataFrame(cols, index=names).T
-    # duplicate symbols (e.g. PAR genes) are summed in TPM space
-    save(tpm, "expr_tpm", how="sum", ensembl=ens)
+    # Keep ALL genes (incl. lncRNAs without an HGNC symbol). Name = HGNC symbol if mapped,
+    # else GENCODE v36 gene_name, else Ensembl ID if that name collides with another gene.
+    from omicsbridge.genes import to_hgnc
+    hg = to_hgnc(names, ens)
+    final = [h if h is not None else n for h, n in zip(hg, names)]
+    taken = pd.Series([h for h in hg if h is not None]).value_counts()
+    final = [f if (hg[i] is not None or f not in taken.index) else ens[i].split(".")[0] for i, f in enumerate(final)]
+    tpm = pd.DataFrame(cols, index=final).T
+    tpm = tpm.T.groupby(level=0).sum().T  # same-name genes (e.g. PAR_Y copies) summed in TPM space
+    tpm.index.name = "patient"
+    tpm.astype("float32").to_parquet(OUT / "expr_tpm.parquet")
+    gt = pd.read_csv(OUT / "expr_gene_types.csv")
+    stats["expr_tpm"] = {"input": len(names), "hgnc_mapped": int(sum(h is not None for h in hg)),
+                         "kept_gencode_name_or_ensembl": int(sum(h is None for h in hg)),
+                         "final_unique": tpm.shape[1], "patients": tpm.shape[0],
+                         "gene_types": gt.gene_type.value_counts().head(8).to_dict()}
+    print("expr_tpm", tpm.shape, stats["expr_tpm"], flush=True)
 
 
 def methylation_annotation():

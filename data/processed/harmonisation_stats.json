@@ -19,5 +19,22 @@
     "unmapped": 1535,
     "final_unique": 23149,
     "patients": 522
+  },
+  "expr_tpm": {
+    "input": 60660,
+    "hgnc_mapped": 42608,
+    "kept_gencode_name_or_ensembl": 18052,
+    "final_unique": 59292,
+    "patients": 520,
+    "gene_types": {
+      "protein_coding": 19962,
+      "lncRNA": 16901,
+      "processed_pseudogene": 10167,
+      "unprocessed_pseudogene": 2614,
+      "misc_RNA": 2212,
+      "snRNA": 1901,
+      "miRNA": 1881,
+      "TEC": 1057
+    }
   }
 }
