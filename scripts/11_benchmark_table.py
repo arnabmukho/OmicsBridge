@@ -8,8 +8,10 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-run = sys.argv[1] if len(sys.argv) > 1 else "final"
-b = json.loads((ROOT / "results/baselines_test.json").read_text())
+run = next((x for x in sys.argv[1:] if not x.startswith("--")), "final")
+bf = ROOT / "results/baselines_test_refit400.json"
+REFIT = "--refit400" in sys.argv
+b = json.loads((bf if REFIT else ROOT / "results/baselines_test.json").read_text())
 t = pd.read_csv(ROOT / f"results/eval_{run}_test.csv").set_index("task")
 COLS = ["EXPR_gene_r(TPM)", "EXPR_patient_r(TPM)", "METH_promoter_gene_r(beta)", "METH_body_gene_r(beta)",
         "CNV_bacc5", "CNV_gene_rho", "GEN_auroc"]
