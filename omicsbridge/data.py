@@ -9,7 +9,7 @@ MODS = ("GEN", "CNV", "METH", "EXPR")
 
 
 class OmicsData:
-    def __init__(self, device="cuda", root=ROOT):
+    def __init__(self, device="cuda", root=ROOT, pw_cap=30.0):
         z = np.load(root / "data/processed/model_space.npz")
         self.cfg = json.loads((root / "artifacts/transform_config.json").read_text())
         self.splits = json.loads((root / "data/splits.json").read_text())
@@ -27,7 +27,7 @@ class OmicsData:
         self.dims = {m: self.x[m].shape[1] for m in MODS}
         tr = self.idx["train"]
         p = self.x["GEN"][tr].mean(0).clamp(1e-3, 1 - 1e-3)
-        self.gen_pos_weight = ((1 - p) / p).clamp(max=30.0)
+        self.gen_pos_weight = ((1 - p) / p).clamp(max=pw_cap)
         # CNV class weights (inverse sqrt frequency on train) to avoid collapse to state 0
         f = torch.bincount(self.cnv_class[tr].flatten(), minlength=5).float()
         self.cnv_class_w = (f.sum() / (5 * f)).sqrt()

@@ -27,7 +27,7 @@ class Head(nn.Module):
 
 
 class OmicsBridge(nn.Module):
-    def __init__(self, dims, d=128, K=8, layers=4, heads=8, p_drop=0.1, p_in=0.2, head_hidden=1024):
+    def __init__(self, dims, d=128, K=8, layers=4, heads=8, p_drop=0.1, p_in=0.2, head_hidden=1024, p_head=None):
         """dims: {"GEN": D, "CNV": D, "METH": D, "EXPR": D} (model-space feature counts)."""
         super().__init__()
         self.dims, self.d, self.K = dims, d, K
@@ -41,7 +41,7 @@ class OmicsBridge(nn.Module):
         self.trunk = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
         self.norm = nn.LayerNorm(d)
         out = {"GEN": dims["GEN"], "CNV": 5 * dims["CNV"], "METH": dims["METH"], "EXPR": dims["EXPR"]}
-        self.dec = nn.ModuleDict({m: Head(K * d, out[m], head_hidden, p_drop) for m in MODS})
+        self.dec = nn.ModuleDict({m: Head(K * d, out[m], head_hidden, p_drop if p_head is None else p_head) for m in MODS})
 
     def encode(self, x, roles):
         """x: {m: (B, D_m)}; roles: (B, 4) long. Returns token states (B, 4K, d) and pad mask."""

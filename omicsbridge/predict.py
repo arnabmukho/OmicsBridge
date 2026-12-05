@@ -39,9 +39,9 @@ def load(run="final", ckpt="best.pt", device="cuda"):
     if key not in _CACHE:
         ck = torch.load(ROOT / "artifacts/checkpoints" / run / ckpt, map_location=device, weights_only=False)
         c = json.loads((ROOT / "logs" / run / "config.json").read_text())
-        m = OmicsBridge(c["dims"], c["d"], c["K"], c["layers"], c["heads"], c["p_drop"], c["p_in"], c["head_hidden"]).to(device)
+        m = OmicsBridge(c["dims"], c["d"], c["K"], c["layers"], c["heads"], c["p_drop"], c["p_in"], c["head_hidden"], c.get("p_head")).to(device)
         m.load_state_dict(ck["state"]); m.eval()
-        _CACHE[key] = (m, OmicsData(device))
+        _CACHE[key] = (m, OmicsData(device, pw_cap=c.get("pw_cap", 30.0)))
     return _CACHE[key]
 
 
