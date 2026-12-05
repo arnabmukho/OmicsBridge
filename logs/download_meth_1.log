@@ -1,0 +1,8 @@
+          files  cases        GB
+modality                        
+CLIN        528    528  0.023020
+CNV_GENE   1572    525  3.861501
+EXPR        566    521  2.382678
+METH        580    528  7.576410
+MUT         511    509  0.029710
+METH: 10/113
