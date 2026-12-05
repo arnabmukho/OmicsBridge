@@ -1,0 +1,20 @@
+{
+ "best_criterion": Infinity,
+ "stop_on": "metric",
+ "best_epoch": 18,
+ "best_mod_epoch": {
+  "GEN": -1,
+  "CNV": -1,
+  "METH": -1,
+  "EXPR": -1
+ },
+ "best_mod_val_r": {
+  "GEN": -1.0,
+  "CNV": -1.0,
+  "METH": -1.0,
+  "EXPR": -1.0
+ },
+ "stopped_epoch": 18,
+ "n_params": 87163571,
+ "peak_vram_gb_max": 1.723179817199707
+}

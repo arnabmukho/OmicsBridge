@@ -33,9 +33,9 @@ E:\Anyomics\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:2129: Futu
           endpoint               features  n_train  n_test  pos_rate_test  test_auroc  ci_low  ci_high
 0          hpv_p16  OmicsBridge embedding       84      18          0.389       0.987   0.925    1.000
 1          hpv_p16       PCA-50 raw omics       84      18          0.389       1.000   1.000    1.000
-2         nodal_N+  OmicsBridge embedding      340      85          0.718       0.617   0.483    0.744
+2         nodal_N+  OmicsBridge embedding      340      85          0.718       0.651   0.518    0.776
 3         nodal_N+       PCA-50 raw omics      340      85          0.718       0.606   0.472    0.735
-4  new_tumor_event  OmicsBridge embedding      400      94          0.287       0.466   0.331    0.602
+4  new_tumor_event  OmicsBridge embedding      400      94          0.287       0.452   0.311    0.588
 5  new_tumor_event       PCA-50 raw omics      400      94          0.287       0.465   0.327    0.593
-6         death_2y  OmicsBridge embedding      183      35          0.600       0.694   0.510    0.852
+6         death_2y  OmicsBridge embedding      183      35          0.600       0.650   0.457    0.846
 7         death_2y       PCA-50 raw omics      183      35          0.600       0.707   0.482    0.878

@@ -109,12 +109,19 @@ def main():
     A("--cnv_ordinal", type=float, default=0.25); A("--recon_w", type=float, default=0.5)
     A("--arch", default="transformer", choices=["transformer", "mae"]); A("--stop_on", default="metric", choices=["metric", "loss"])
     A("--latent", type=int, default=128); A("--hidden", type=int, default=1024); A("--dec_hidden", type=int, default=None)
+    A("--train_split", default="train", choices=["train", "trainval"])
+    A("--save_epochs", default=None, help='JSON {"GEN":e,...}: refit mode, save best_mod_<M>.pt at these epochs, no early stopping')
     A("--beta", type=float, default=1e-3); A("--ridge_init", type=float, default=0.0); A("--align_w", type=float, default=0.1)
     A("--p_head", type=float, default=None); A("--skip_rank", type=int, default=0); A("--label_smooth", type=float, default=0.0); A("--pw_cap", type=float, default=30.0)
     a = vars(ap.parse_args())
     torch.manual_seed(a["seed"]); rng = np.random.default_rng(a["seed"])
     dev = "cuda"
     D = OmicsData(dev, pw_cap=a["pw_cap"]); R = task_roles(dev)
+    if a["train_split"] == "trainval":  # refit on all 400 development patients (val metrics become in-sample)
+        D.idx["train"] = torch.cat([D.idx["train"], D.idx["val"]])
+    save_ep = json.loads(a["save_epochs"]) if a["save_epochs"] else None
+    if save_ep:
+        a["max_epochs"] = max(save_ep.values())
     model = build_model(a, D.dims).to(dev)
     if a["ridge_init"] > 0 and a["skip_rank"]:
         from omicsbridge.ridge_init import ridge_init_skip
@@ -172,6 +179,10 @@ def main():
         mod_score = {m: float(np.mean([v[i][f"r_{m}"] for i in t1 if f"r_{m}" in v[i]])) for m in MODS}
         row.update({f"val_r_{m}": mod_score[m] for m in MODS}); row["val_r_mean"] = float(np.mean(list(mod_score.values())))
         for m in MODS:  # per-target-modality checkpoint selection on the per-gene metric
+            if save_ep:
+                if ep == save_ep[m]:
+                    torch.save({"state": model.state_dict(), "epoch": ep, "modality": m, "refit": True}, ckd / f"best_mod_{m}.pt")
+                continue
             if mod_score[m] > best_mod[m]:
                 best_mod[m], best_mod_ep[m] = mod_score[m], ep
                 torch.save({"state": model.state_dict(), "epoch": ep, "modality": m}, ckd / f"best_mod_{m}.pt")
@@ -193,6 +204,11 @@ def main():
                 best_task[i] = v[i]["loss"]
                 torch.save({"state": model.state_dict(), "epoch": ep, "task": TASKS[i]["name"]}, ckd / f"best_task{i:02d}.pt")
         crit = vl if a["stop_on"] == "loss" else -row["val_r_mean"]
+        if save_ep:
+            if ep == a["max_epochs"]:
+                torch.save({"state": model.state_dict(), "epoch": ep, "config": a, "dims": D.dims}, ckd / "best.pt")
+            best_ep = ep
+            continue
         if crit < best - 1e-4:
             best, best_ep, bad = crit, ep, 0
             torch.save({"state": model.state_dict(), "epoch": ep, "config": a, "dims": D.dims}, ckd / "best.pt")

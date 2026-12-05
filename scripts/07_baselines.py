@@ -79,7 +79,7 @@ def knn(t, k, idx):
     return {m: to_pred(m, targets_tensor(m, tr)[nn_idx].mean(1)) for m in t["targets"]}
 
 
-def ae(t, idx_eval, epochs=300, patience=20):
+def ae(t, idx_eval, epochs=300, patience=20, fixed_epochs=None):
     torch.manual_seed(0)
     din = sum(D.dims[m] for m in t["inputs"])
     douts = {m: (5 * D.dims[m] if m == "CNV" else D.dims[m]) for m in t["targets"]}
@@ -99,30 +99,53 @@ def ae(t, idx_eval, epochs=300, patience=20):
             else: l = l + ((o[m] - D.x[m][idx]) ** 2).mean()
         return l
 
-    best, bad, state = 1e9, 0, None
-    for ep in range(epochs):
+    best, bad, state, best_ep = 1e9, 0, None, 0
+    for ep in range(fixed_epochs or epochs):
         enc.train(); dec.train()
         for b in tr[torch.randperm(len(tr), device=dev)].split(64):
             opt.zero_grad(); loss(fwd(b), b).backward(); opt.step()
         enc.eval(); dec.eval()
+        if fixed_epochs:  # refit mode: no validation-based stopping
+            state = ({k: v.clone() for k, v in enc.state_dict().items()}, {k: v.clone() for k, v in dec.state_dict().items()}); best_ep = ep + 1
+            continue
         with torch.no_grad():
             vl = loss(fwd(va), va).item()
         if vl < best - 1e-4:
-            best, bad = vl, 0; state = ({k: v.clone() for k, v in enc.state_dict().items()}, {k: v.clone() for k, v in dec.state_dict().items()})
+            best, bad, best_ep = vl, 0, ep + 1; state = ({k: v.clone() for k, v in enc.state_dict().items()}, {k: v.clone() for k, v in dec.state_dict().items()})
         else:
             bad += 1
             if bad >= patience: break
     enc.load_state_dict(state[0]); dec.load_state_dict(state[1]); enc.eval(); dec.eval()
     with torch.no_grad():
         o = fwd(idx_eval)
+    ae.last_best_epoch = best_ep
     return {m: (o[m].view(len(idx_eval), -1, 5).softmax(-1).cpu().numpy() if m == "CNV" else
                 torch.sigmoid(o[m]).cpu().numpy() if m == "GEN" else o[m].cpu().numpy()) for m in t["targets"]}
 
 
 if __name__ == "__main__":
     split = sys.argv[1] if len(sys.argv) > 1 else "test"
+    refit = "--refit400" in sys.argv
     ev = D.idx[split]
     res = {}
+    if refit:
+        # hyper-parameters (alpha, k, AE epochs) chosen on VAL with 340-patient fits; then refit on 400
+        prev = json.loads((ROOT / "results/baselines_test.json").read_text())
+        ae_ep = {}
+        for t in TASKS:
+            if t["tier"] == 1:
+                ae(t, va); ae_ep[t["name"]] = ae.last_best_epoch
+        tr = torch.cat([D.idx["train"], D.idx["val"]])
+        for t in TASKS:
+            r = {"mean": headline(evaluate_preds(mean_baseline(t, ev), D, ev, scal))}
+            a_ = prev[t["name"]]["ridge"]["alpha"]; k_ = prev[t["name"]]["knn"]["k"]
+            r["ridge"] = headline(evaluate_preds(ridge(t, a_, ev), D, ev, scal)) | {"alpha": a_}
+            r["knn"] = headline(evaluate_preds(knn(t, k_, ev), D, ev, scal)) | {"k": k_}
+            if t["tier"] == 1:
+                r["vanilla_ae"] = headline(evaluate_preds(ae(t, ev, fixed_epochs=ae_ep[t["name"]]), D, ev, scal)) | {"epochs": ae_ep[t["name"]]}
+            res[t["name"]] = r; print(t["name"], json.dumps(r), flush=True)
+        (ROOT / f"results/baselines_{split}_refit400.json").write_text(json.dumps(res, indent=1))
+        sys.exit(0)
     for t in TASKS:
         r = {"mean": headline(evaluate_preds(mean_baseline(t, ev), D, ev, scal))}
         a_best = max([1e1, 1e2, 1e3, 1e4, 1e5], key=lambda a: score_val(t, ridge(t, a, va)))

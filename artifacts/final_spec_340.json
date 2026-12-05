@@ -1,0 +1,17 @@
+{
+ "description": "Final OmicsBridge = ensemble of 5 transformer seeds (r1 config) + 5 multi-autoencoder seeds (r3 config); each target modality uses that run's best_mod_<M>.pt; outputs averaged (z-scores / probabilities). Embeddings: runs[0] best.pt.",
+ "selection": "Validation Tier-1 mean per-gene Spearman 0.3802 (ridge reference 0.3764); results/sel_ens_seeds.csv. Test set not used.",
+ "runs": [
+  "r1_tf_ridge_lr1e4",
+  "r1_s1",
+  "r1_s2",
+  "r1_s3",
+  "r1_s4",
+  "r3_mae_ridge_lr1e4",
+  "r3_s1",
+  "r3_s2",
+  "r3_s3",
+  "r3_s4"
+ ],
+ "permod": true
+}
