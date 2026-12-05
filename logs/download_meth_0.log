@@ -9,3 +9,5 @@ METH: 10/110
 METH: 20/110
 METH: 30/110
 METH: 40/110
+METH: 50/110
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
