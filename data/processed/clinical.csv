@@ -1,0 +1,529 @@
+patient,vital_status,days_to_death,days_to_last_followup,hpv_p16,pathologic_N,stage,nte_any
+TCGA-BB-4217,Alive,,187,,N2c,Stage IVA,False
+TCGA-CV-6433,Alive,,405,,N0,Stage II,False
+TCGA-BA-A6DE,Alive,,182,Negative,N0,Stage II,False
+TCGA-BB-4227,Alive,,133,,N2b,Stage IVA,True
+TCGA-MT-A51X,Alive,,34,,N2b,Stage IVA,False
+TCGA-CV-5439,Dead,546,546,,N2b,Stage IVA,True
+TCGA-MT-A7BN,Alive,,51,,,Stage IVA,True
+TCGA-D6-A4Z9,Alive,,112,,N2,Stage IVA,False
+TCGA-CR-6471,Dead,1202,,,N1,Stage IVA,True
+TCGA-BA-5556,Alive,,179,,N0,Stage II,False
+TCGA-CR-7379,Alive,,1036,Negative,N2b,Stage IVA,False
+TCGA-CN-6023,Alive,,188,Negative,N2c,Stage IVA,False
+TCGA-P3-A6T5,Dead,882,,,N0,Stage IVA,True
+TCGA-MZ-A7D7,Alive,,240,Negative,N2b,Stage IVA,True
+TCGA-CV-7425,Dead,1718,,,NX,Stage III,False
+TCGA-CN-4725,Alive,,310,Negative,N0,Stage II,False
+TCGA-CQ-7069,Alive,,901,,N0,Stage II,False
+TCGA-QK-A6VC,Alive,,106,,N1,Stage IVA,False
+TCGA-CV-5971,Alive,,540,,N2a,Stage IVA,False
+TCGA-QK-A6IH,Alive,,228,,N2b,Stage IVB,True
+TCGA-UF-A7JF,Alive,,1266,,N2a,Stage IVA,False
+TCGA-CN-A6V1,Alive,,223,Positive,N2a,Stage IVA,False
+TCGA-CV-A45T,Dead,4856,,,N0,,False
+TCGA-CN-A49B,Alive,,447,Negative,N1,Stage III,False
+TCGA-CR-6472,Alive,,1050,,,,False
+TCGA-KU-A66S,Alive,,224,,N1,Stage III,True
+TCGA-CR-7401,Alive,,1077,,N0,Stage I,False
+TCGA-UF-A7J9,Alive,,1043,,N0,Stage IVA,False
+TCGA-HD-8634,Alive,,24,,N0,Stage I,False
+TCGA-BA-6868,Alive,,153,,NX,,True
+TCGA-CR-5247,Alive,,358,,NX,,False
+TCGA-QK-A8Z8,Dead,171,,,N1,Stage IVC,False
+TCGA-CQ-A4CB,Alive,,545,,N1,Stage III,False
+TCGA-MZ-A5BI,Dead,217,,Positive,,,False
+TCGA-CV-7255,Dead,64,,,N0,Stage IVA,False
+TCGA-CN-6995,Dead,112,,,N0,Stage IVA,False
+TCGA-CV-7435,Alive,,4335,,N2b,Stage IVA,False
+TCGA-CN-6996,Alive,,114,,N2b,Stage IVA,True
+TCGA-CQ-A4CE,Alive,,393,,N0,Stage II,False
+TCGA-BB-A5HY,Alive,,308,,N2b,Stage IVA,True
+TCGA-P3-A5Q5,Alive,,910,,N2,Stage IVA,False
+TCGA-BA-4076,Dead,415,,,NX,,True
+TCGA-CV-7416,Dead,763,,,,Stage IVA,False
+TCGA-QK-A6II,Alive,,225,,N2c,Stage IVA,True
+TCGA-CN-4730,Alive,,343,,N1,Stage IVA,False
+TCGA-BA-5558,Alive,,1636,,NX,,False
+TCGA-CR-7388,Dead,823,,,NX,,True
+TCGA-BA-A6DL,Alive,,294,Negative,N0,,False
+TCGA-CV-7432,Dead,2570,,,N0,Stage II,False
+TCGA-P3-A6SW,Alive,,1120,,N3,Stage IVB,False
+TCGA-CR-7390,Alive,,907,Negative,N0,Stage IVA,False
+TCGA-CQ-A4CI,Alive,,608,,N1,Stage III,True
+TCGA-BA-6871,Alive,,63,,NX,,False
+TCGA-CX-7086,Alive,,237,,N1,Stage III,False
+TCGA-CV-5966,Dead,545,,,N1,Stage IVA,False
+TCGA-CN-4739,Alive,,348,,N0,Stage IVA,True
+TCGA-CN-5365,Dead,351,,,N3,Stage IVB,False
+TCGA-CN-4733,Alive,,523,Negative,N1,Stage III,False
+TCGA-CV-A6JU,Alive,,110,,N0,Stage IVB,False
+TCGA-CV-7236,Dead,144,,,N2c,Stage IVA,False
+TCGA-CR-7402,Alive,,911,,NX,,False
+TCGA-BB-7871,Alive,,428,,N2c,Stage IVA,True
+TCGA-CN-A63U,Alive,,526,Negative,N2b,Stage IVA,False
+TCGA-CV-7568,Dead,927,,,NX,Stage IVA,False
+TCGA-F7-A622,Alive,,13,,NX,Stage III,True
+TCGA-CV-7422,Dead,1037,,,N1,Stage IVA,True
+TCGA-CV-7421,Dead,2,,,N0,Stage IVA,False
+TCGA-IQ-A61K,Dead,161,,,N2b,Stage IVA,False
+TCGA-CV-A45U,Dead,1079,,,N2b,Stage IVA,True
+TCGA-CV-7183,Alive,,3497,,N0,Stage II,False
+TCGA-QK-A6VB,Alive,,156,,N0,Stage IVA,True
+TCGA-CR-5243,Alive,,2562,,NX,,False
+TCGA-WA-A7H4,Alive,,153,,N0,Stage II,False
+TCGA-BB-7862,Alive,,536,,N2c,Stage IVA,False
+TCGA-CN-A6V7,Alive,,188,Positive,N2b,Stage IVA,False
+TCGA-CQ-6223,Alive,,1057,,N0,Stage II,False
+TCGA-H7-A76A,Alive,,206,Positive,N2b,,False
+TCGA-BB-7863,Alive,,423,,N0,Stage III,False
+TCGA-4P-AA8J,Alive,,102,Negative,N2c,Stage IVA,False
+TCGA-UF-A7JS,Alive,,413,,N2b,Stage IVA,True
+TCGA-CR-6482,Alive,,345,Positive,,,False
+TCGA-DQ-5630,Alive,,477,,NX,,False
+TCGA-BA-A4IH,Alive,,201,Positive,N1,,False
+TCGA-CR-6474,Dead,564,,,N2b,Stage IVA,True
+TCGA-D6-6516,Alive,,325,,N0,Stage I,False
+TCGA-CV-5976,Alive,,1478,,N2b,Stage IVA,False
+TCGA-CQ-7064,Alive,,1378,,N1,Stage III,False
+TCGA-UF-A7JJ,Alive,,214,,N0,Stage IVA,False
+TCGA-CN-A63Y,Alive,,175,Positive,N0,Stage II,False
+TCGA-CX-7085,Alive,,15,,N0,Stage I,True
+TCGA-CQ-7067,Alive,,509,,N0,Stage I,False
+TCGA-UF-A718,Alive,,1326,,N0,Stage IVA,False
+TCGA-CR-7369,Dead,1090,,,N2b,Stage IVA,False
+TCGA-KU-A6H7,Alive,,146,Positive,N2a,Stage IVA,False
+TCGA-D6-6823,Alive,,605,,N0,Stage II,False
+TCGA-CV-5436,Dead,584,584,,N2b,Stage IVA,False
+TCGA-CV-6948,Dead,1289,,,N3,Stage IVB,False
+TCGA-P3-A5QE,Alive,,721,,N1,Stage III,False
+TCGA-CN-5366,Dead,360,,,N2c,Stage IVA,True
+TCGA-CQ-7068,Alive,,693,,N0,Stage II,True
+TCGA-BB-A5HZ,Alive,,350,,N1,Stage IVA,True
+TCGA-BA-5149,Alive,,248,,N2c,Stage IVA,True
+TCGA-CN-A63T,Alive,,225,Negative,N2b,Stage IVA,False
+TCGA-CV-5440,Alive,,2732,,N2b,Stage IVA,False
+TCGA-HD-7831,Alive,,0,,N2,Stage IVA,True
+TCGA-TN-A7HL,Alive,,153,Positive,N2b,Stage IVA,False
+TCGA-CV-7235,Alive,,1724,,N0,Stage II,False
+TCGA-T2-A6WZ,Dead,484,,,N2b,,True
+TCGA-CV-A468,Dead,464,,,N2a,Stage IVA,False
+TCGA-UF-A71E,Alive,,1090,,N0,Stage IVA,False
+TCGA-DQ-7589,Alive,,575,Negative,NX,,False
+TCGA-CR-7386,Alive,,1430,,N2c,Stage IVA,True
+TCGA-UP-A6WW,Alive,,457,,,,False
+TCGA-CN-6022,Alive,,202,Negative,N1,Stage IVA,True
+TCGA-UF-A719,Alive,,1337,,N0,Stage II,False
+TCGA-DQ-7592,Alive,,299,Negative,NX,,False
+TCGA-CR-7395,Alive,,930,Negative,N0,Stage II,False
+TCGA-CV-7100,Dead,274,,,N1,Stage III,False
+TCGA-CV-6951,Dead,915,,,N2c,Stage IVA,False
+TCGA-CN-A6V6,Alive,,234,Positive,N2b,Stage IVA,False
+TCGA-CQ-5326,Dead,89,,,N2c,Stage IVA,False
+TCGA-CQ-5334,Dead,129,,,N2b,Stage IVA,True
+TCGA-CV-5973,Alive,,1737,,N1,Stage III,False
+TCGA-CN-5355,Alive,,279,,N0,Stage IVA,False
+TCGA-CV-7253,Dead,361,,,N0,Stage IVA,False
+TCGA-CV-7254,Dead,1459,,,NX,Stage II,False
+TCGA-CR-7373,Alive,,889,Negative,N1,Stage IVA,False
+TCGA-CQ-7063,Alive,,1461,,NX,Stage I,True
+TCGA-CV-6961,Dead,76,,,N0,Stage II,False
+TCGA-BA-5153,Dead,1762,,,NX,,True
+TCGA-CV-7247,Dead,577,,,N0,Stage III,False
+TCGA-F7-8298,Alive,,14,,N0,Stage I,False
+TCGA-D6-A6EN,Alive,,439,,N1,Stage III,False
+TCGA-HD-A634,Alive,,10,Positive,N2b,Stage IVA,False
+TCGA-QK-A6IF,Alive,,245,Positive,,,True
+TCGA-CV-A45O,Alive,,851,,,,False
+TCGA-F7-A61S,Alive,,3,,N0,Stage III,True
+TCGA-CV-A45P,Alive,,639,,N0,Stage I,True
+TCGA-F7-7848,Alive,,35,,N1,Stage IVA,False
+TCGA-CN-4742,Dead,397,,Negative,N2b,Stage IVA,False
+TCGA-KU-A6H8,Alive,,168,,N2b,Stage IVA,True
+TCGA-RS-A6TO,Alive,,272,Negative,N2c,Stage IVA,True
+TCGA-TN-A7HI,Alive,,146,Positive,N2b,Stage IVA,False
+TCGA-CN-5364,Dead,493,,,N2c,Stage IVA,False
+TCGA-BB-7870,Alive,,1153,,N0,Stage IVA,False
+TCGA-CV-7423,Dead,3059,,,NX,Stage II,False
+TCGA-CV-6962,Dead,126,,,NX,Stage IVA,False
+TCGA-CQ-A4CG,Alive,,391,,N0,Stage III,True
+TCGA-UF-A7JV,Dead,90,,,N2b,Stage IVA,True
+TCGA-CV-7102,Dead,56,,,N2,Stage IVA,False
+TCGA-CV-A463,Dead,23,,,N0,Stage IVA,False
+TCGA-CV-7242,Alive,,1095,,N0,Stage II,False
+TCGA-CV-7103,Dead,1591,,,N2b,Stage IVA,False
+TCGA-CN-A642,Dead,82,,Negative,N3,Stage IVB,False
+TCGA-BA-5152,Alive,,846,,N0,Stage IVA,False
+TCGA-CN-6989,Alive,,178,Negative,N2c,Stage IVA,True
+TCGA-IQ-A61I,Dead,2,,,N2b,Stage IVA,False
+TCGA-CV-A45V,Dead,32,,,N0,Stage IVA,False
+TCGA-MT-A67G,Alive,,189,,N2b,Stage IVA,False
+TCGA-CV-6943,Dead,602,,,NX,Stage III,False
+TCGA-HD-8635,Alive,,25,Negative,N1,Stage III,False
+TCGA-QK-AA3K,Alive,,168,Positive,N2b,Stage IVA,False
+TCGA-H7-7774,Alive,,30,,N0,Stage IVA,True
+TCGA-D6-8568,Alive,,106,,N0,Stage II,False
+TCGA-CR-5250,Alive,,799,Positive,NX,,False
+TCGA-BA-A6DA,Alive,,351,Positive,N2c,Stage IVA,False
+TCGA-QK-A8Z9,Alive,,149,,N2b,Stage IVA,True
+TCGA-F7-A620,Alive,,13,,N1,Stage III,False
+TCGA-CR-7367,Alive,,1440,,N1,Stage IVA,False
+TCGA-CV-7413,Dead,294,,,N0,Stage II,False
+TCGA-CN-4741,Alive,,876,,N0,Stage IVA,True
+TCGA-T2-A6X2,Alive,,987,,N0,Stage III,False
+TCGA-CN-4727,Alive,,194,Negative,N0,Stage IVA,False
+TCGA-CV-6952,Dead,185,,,N2b,Stage IVA,False
+TCGA-CN-A6UY,Alive,,307,Positive,N2b,Stage IVA,False
+TCGA-CV-7434,Dead,218,,,N1,Stage IVA,False
+TCGA-CQ-5324,Alive,,1207,,N0,Stage III,False
+TCGA-BA-A4II,Alive,,603,,N0,Stage II,True
+TCGA-WA-A7GZ,Alive,,335,,N0,,False
+TCGA-CQ-7071,Alive,,877,,N1,Stage III,False
+TCGA-C9-A480,Alive,,4,,N0,Stage III,False
+TCGA-CV-A6JN,Alive,,717,,,,False
+TCGA-UF-A71B,Alive,,1158,,N0,Stage IVA,False
+TCGA-CV-6938,Dead,144,,,NX,Stage II,False
+TCGA-QK-AA3J,Alive,,157,,N0,Stage I,False
+TCGA-CV-6942,Alive,,3835,,NX,Stage II,False
+TCGA-HD-7753,Alive,,5,,N0,Stage I,False
+TCGA-CV-A6K1,Alive,,527,,N0,Stage IVA,True
+TCGA-CV-5443,Alive,,2567,,N0,Stage III,False
+TCGA-IQ-A6SH,Alive,,471,,N1,Stage III,False
+TCGA-CR-6477,Alive,,514,Negative,,,False
+TCGA-DQ-7595,Alive,,324,Positive,NX,,False
+TCGA-IQ-A61L,Alive,,351,Negative,N0,Stage II,True
+TCGA-CV-7238,Alive,,1444,,N0,Stage II,False
+TCGA-CV-7252,Dead,151,,,N0,Stage IVA,False
+TCGA-CN-4728,Alive,,325,Negative,N2b,Stage IVA,False
+TCGA-BB-7866,Alive,,638,Positive,NX,,False
+TCGA-CN-5361,Alive,,194,,N2a,Stage IVA,True
+TCGA-CN-A63V,Alive,,484,Negative,N0,Stage IVA,False
+TCGA-IQ-7631,Alive,,122,,N0,Stage II,False
+TCGA-CQ-A4C9,Alive,,613,,N1,Stage III,True
+TCGA-BA-5151,Alive,,190,,N0,Stage IVA,True
+TCGA-CQ-6219,Dead,479,,,N2a,Stage IVA,True
+TCGA-CR-6488,Alive,,379,,N0,Stage II,False
+TCGA-CV-A461,Dead,2064,,,,,False
+TCGA-CR-7377,Dead,279,,,N2c,Stage IVA,False
+TCGA-HD-8224,Alive,,55,Negative,N2c,Stage IVA,True
+TCGA-F7-A623,Alive,,6,,N2b,Stage IVA,False
+TCGA-CQ-5333,Dead,341,,,N0,Stage II,True
+TCGA-D6-8569,Alive,,128,,N0,Stage II,False
+TCGA-CR-6470,Alive,,1521,,N0,Stage II,False
+TCGA-CV-7248,Dead,521,,,N2c,Stage IVA,False
+TCGA-MZ-A6I9,Alive,,254,Positive,,,True
+TCGA-CN-4723,Alive,,412,,N0,Stage IVA,False
+TCGA-C9-A47Z,Alive,,5,,N1,Stage III,False
+TCGA-F7-A61V,Alive,,9,Negative,N0,Stage II,False
+TCGA-P3-A5Q6,Dead,480,,,N2b,Stage IVA,True
+TCGA-D6-6826,Alive,,154,,N2b,Stage IVA,False
+TCGA-CV-6934,Dead,65,,,N2b,Stage IVA,False
+TCGA-CV-6935,Dead,295,,,N2c,Stage IVA,False
+TCGA-HD-A633,Alive,,49,,N0,Stage IVA,True
+TCGA-F7-8489,Alive,,14,,N0,Stage II,False
+TCGA-IQ-7630,Alive,,160,,N0,Stage II,False
+TCGA-CR-7370,Alive,,105,,NX,,False
+TCGA-CN-A49C,Alive,,190,Positive,NX,,False
+TCGA-F7-A61W,Alive,,14,,N2b,Stage IVA,False
+TCGA-CV-A465,Dead,215,,,N0,Stage III,False
+TCGA-CQ-6228,Dead,456,,,N2b,Stage IVA,True
+TCGA-BB-7864,Alive,,687,,N2c,Stage IVA,False
+TCGA-CQ-6222,Alive,,1160,,N2b,Stage IVA,False
+TCGA-CN-6010,Alive,,207,Negative,N2c,Stage IVA,True
+TCGA-QK-A64Z,Alive,,553,,NX,Stage IVA,True
+TCGA-CV-6960,Dead,862,,,N0,Stage III,False
+TCGA-IQ-A61J,Alive,,440,,N2b,Stage IVA,False
+TCGA-CN-4734,Alive,,227,Negative,N0,Stage II,False
+TCGA-CV-7440,Dead,675,,,NX,Stage II,False
+TCGA-QK-A6V9,Alive,,567,Positive,NX,Stage II,False
+TCGA-CV-7245,Alive,,797,,N0,Stage IVA,False
+TCGA-CV-6954,Dead,2002,,,NX,Stage IVA,False
+TCGA-CV-7418,Dead,789,,,N2b,Stage IVA,True
+TCGA-RS-A6TP,Alive,,236,Positive,N0,Stage II,False
+TCGA-CN-6019,Alive,,135,Negative,N0,Stage IVA,False
+TCGA-P3-A5QA,Alive,,1652,,NX,Stage I,True
+TCGA-CR-7383,Dead,521,,,N0,Stage I,True
+TCGA-CN-A63W,Alive,,348,Negative,N2c,Stage IVA,False
+TCGA-CV-7446,Dead,1093,,,N2b,Stage IVA,False
+TCGA-CR-7393,Alive,,908,Negative,N1,Stage III,False
+TCGA-CN-6017,Alive,,160,Negative,N2b,Stage IVA,False
+TCGA-P3-A6T0,Alive,,578,,N0,Stage IVA,True
+TCGA-CN-A640,Dead,134,,Positive,N2b,Stage IVA,False
+TCGA-DQ-5625,Alive,,1058,,NX,,True
+TCGA-CN-A641,Alive,,367,Positive,N2b,Stage IVA,False
+TCGA-CR-7398,Alive,,156,,N0,Stage II,False
+TCGA-BA-6869,Alive,,244,,N0,Stage III,False
+TCGA-CQ-6227,Dead,129,,,N2c,Stage IVA,False
+TCGA-CV-7178,Dead,2166,,,N2,Stage IVA,False
+TCGA-P3-A6T3,Dead,577,,,N2,Stage IVA,True
+TCGA-CQ-7065,Alive,,1007,,N0,Stage II,True
+TCGA-CN-4731,Alive,,383,Negative,N2c,Stage IVA,True
+TCGA-CV-A6K0,Alive,,606,,N0,Stage I,True
+TCGA-CQ-A4CD,Alive,,548,,N0,Stage IVA,False
+TCGA-CR-7404,Alive,,1472,Positive,NX,,True
+TCGA-CN-5359,Dead,377,,Negative,N2b,Stage IVA,True
+TCGA-BB-4223,Alive,,2878,,N2b,Stage IVA,False
+TCGA-BB-7861,Alive,,310,Positive,N1,Stage III,False
+TCGA-H7-A6C4,Alive,,414,Negative,N2b,Stage IVA,True
+TCGA-BA-A4IF,Alive,,523,Negative,NX,,True
+TCGA-CQ-6218,Alive,,870,,N2b,Stage IVA,False
+TCGA-UF-A71A,Dead,86,,,N2c,Stage IVA,False
+TCGA-CV-A6K2,Dead,317,,,N0,Stage IVA,True
+TCGA-T2-A6WX,Dead,209,,,,,False
+TCGA-CQ-6225,Dead,403,,,N0,Stage III,True
+TCGA-P3-A6T7,Dead,487,,,N2b,Stage IVA,False
+TCGA-D6-A6EQ,Alive,,368,,N1,Stage IVA,False
+TCGA-CV-5435,Dead,2319,1438,,N2b,Stage IVA,True
+TCGA-CX-A4AQ,Alive,,1555,,N2b,Stage IVA,False
+TCGA-CV-6940,Dead,804,,,N1,Stage III,False
+TCGA-CR-7376,Alive,,972,Negative,N1,Stage III,False
+TCGA-CV-6950,Dead,459,,,N2c,Stage IVA,True
+TCGA-CN-A497,Alive,,490,Negative,N1,Stage III,False
+TCGA-IQ-A6SG,Alive,,579,,N0,Stage III,False
+TCGA-DQ-7593,Alive,,369,Positive,NX,,False
+TCGA-CQ-A4C7,Dead,353,,,N1,Stage III,True
+TCGA-CV-5430,Alive,,4115,,N2a,Stage IVA,True
+TCGA-MT-A67A,Alive,,392,,N0,Stage I,False
+TCGA-CV-5444,Alive,,1969,,N1,Stage IVA,False
+TCGA-CN-4729,Alive,,156,,N1,Stage III,False
+TCGA-CN-6997,Alive,,100,Negative,N2c,Stage IVA,True
+TCGA-CV-7099,Dead,243,,,NX,Stage II,False
+TCGA-CV-A45R,Alive,,5480,,N1,Stage III,False
+TCGA-CN-4740,Alive,,811,,N0,Stage IVA,True
+TCGA-CN-5356,Alive,,289,,N0,Stage III,False
+TCGA-CX-7082,Dead,11,,,N2b,Stage IVA,False
+TCGA-CR-7397,Alive,,216,,N2b,Stage IVA,False
+TCGA-H7-A6C5,Alive,,403,,N0,Stage II,False
+TCGA-QK-A6IG,Alive,,218,,N1,Stage III,True
+TCGA-CV-6441,Dead,292,,,N0,Stage III,True
+TCGA-CQ-6224,Alive,,985,,N2b,Stage IVA,False
+TCGA-CV-5970,Dead,406,406,,N2b,Stage IVA,False
+TCGA-CV-7180,Dead,327,,,NX,Stage II,False
+TCGA-BA-A6DJ,Alive,,314,Negative,N2c,Stage IVA,True
+TCGA-BA-6873,Alive,,113,,N2b,Stage IVA,True
+TCGA-UF-A7JA,Alive,,1894,,N1,Stage IVA,False
+TCGA-QK-A8ZB,Alive,,135,,N0,Stage IVA,False
+TCGA-CV-7438,Dead,194,,,NX,Stage I,False
+TCGA-CV-5441,Alive,,2663,,N2b,Stage IVA,False
+TCGA-CV-A6JO,Dead,197,,,N2c,Stage IVA,True
+TCGA-CV-A6JE,Alive,,750,,,,False
+TCGA-CN-6998,Alive,,46,Negative,N2b,Stage IVA,True
+TCGA-BA-A6D8,Alive,,513,Negative,N2c,Stage IVA,True
+TCGA-CX-7219,Alive,,828,,N2c,Stage IVA,False
+TCGA-BA-5555,Alive,,186,,N2c,Stage IVA,True
+TCGA-CV-7243,Alive,,954,,N1,Stage III,False
+TCGA-CV-A45W,Dead,1398,,,N0,Stage II,False
+TCGA-CR-6467,Alive,,1777,,N1,Stage III,False
+TCGA-CR-6481,Alive,,311,Positive,,,False
+TCGA-D6-A6EM,Alive,,232,,N1,Stage III,True
+TCGA-CR-7399,Alive,,181,,N2c,Stage IVA,False
+TCGA-DQ-7588,Dead,427,,Negative,NX,,True
+TCGA-CV-7261,Alive,,1099,,N0,Stage IVA,False
+TCGA-CR-7391,Alive,,913,Negative,N0,Stage I,False
+TCGA-QK-A8Z7,Alive,,23,,N2c,Stage IVA,False
+TCGA-CV-7414,Dead,14,,,N2b,Stage IVA,False
+TCGA-BA-5557,Alive,,242,,N1,Stage III,False
+TCGA-CN-6018,Alive,,45,,N2b,Stage IVA,False
+TCGA-CR-5249,Alive,,1152,,N0,Stage II,False
+TCGA-HD-A6HZ,Alive,,111,,N1,Stage III,False
+TCGA-BB-7872,Alive,,436,Positive,N0,Stage I,False
+TCGA-UF-A7JK,Dead,424,,,N2b,Stage IVA,True
+TCGA-CR-6492,Alive,,479,Negative,N1,Stage III,False
+TCGA-F7-A50I,Alive,,92,,N0,Stage IVA,False
+TCGA-CQ-6221,Alive,,1000,,NX,,False
+TCGA-F7-A624,Alive,,0,,NX,Stage II,False
+TCGA-QK-A8ZA,Alive,,135,Positive,N2b,,False
+TCGA-CV-A464,Alive,,1722,,N0,Stage III,True
+TCGA-CN-6992,Alive,,83,Negative,N2b,Stage IVA,False
+TCGA-UF-A7JD,Alive,,653,,N2b,Stage IVA,False
+TCGA-DQ-5624,Alive,,1149,,NX,,False
+TCGA-CN-A498,Alive,,443,,N0,Stage III,True
+TCGA-CN-5360,Alive,,867,,N0,Stage IVA,False
+TCGA-CV-7091,Alive,,3381,,N0,Stage I,False
+TCGA-D6-6824,Alive,,77,,N0,Stage IVA,False
+TCGA-HL-7533,Alive,,692,,,,False
+TCGA-CR-6493,Dead,282,,,N2b,Stage IVA,True
+TCGA-CR-6491,Alive,,350,Negative,N2b,Stage IVA,True
+TCGA-CN-4738,Dead,436,,,N0,Stage IVA,False
+TCGA-HD-7754,Alive,,25,,N2b,Stage IVA,False
+TCGA-CV-A45X,Dead,198,,,N2b,Stage IVA,False
+TCGA-CN-4736,Dead,395,,,NX,,True
+TCGA-CV-7424,Dead,453,,,N2b,Stage IVA,False
+TCGA-CQ-A4C6,Alive,,968,,N0,Stage II,False
+TCGA-CQ-7072,Alive,,1950,,N0,Stage II,False
+TCGA-D6-6827,Alive,,128,,N0,Stage I,False
+TCGA-IQ-A61E,Alive,,588,,N0,Stage III,False
+TCGA-CR-5248,Alive,,1663,,NX,,True
+TCGA-CR-6473,Alive,,1125,,,,False
+TCGA-D6-A6EK,Alive,,483,,N1,Stage III,False
+TCGA-DQ-5629,Alive,,516,Negative,NX,,False
+TCGA-BA-A6DG,Dead,69,,Negative,NX,,False
+TCGA-QK-A6IJ,Alive,,64,,N1,Stage III,False
+TCGA-DQ-7590,Alive,,661,Positive,NX,,False
+TCGA-CR-7371,Dead,94,,,N1,Stage III,False
+TCGA-CV-A6JT,Alive,,670,,N0,Stage II,False
+TCGA-CQ-A4CH,Alive,,303,,N0,Stage II,True
+TCGA-CV-5432,Alive,,3930,,N0,Stage III,False
+TCGA-CV-5434,Dead,3314,,,N2b,Stage IVA,True
+TCGA-CV-A45Q,Dead,5152,,,,,False
+TCGA-BA-4078,Dead,276,,,,,True
+TCGA-BA-A6DB,Alive,,216,Negative,N0,Stage I,True
+TCGA-CV-A460,Dead,1838,,,N2,,True
+TCGA-CN-6013,Alive,,155,Negative,N2b,Stage IVA,True
+TCGA-CR-7372,Alive,,759,Negative,N0,Stage I,False
+TCGA-CQ-5327,Alive,,1184,,N2c,Stage IVA,False
+TCGA-D6-6825,Alive,,153,,N0,Stage I,False
+TCGA-D6-A6ES,Alive,,24,,N0,Stage IVA,False
+TCGA-BA-6872,Dead,384,,,NX,,False
+TCGA-HD-8314,Alive,,44,Positive,N1,Stage III,False
+TCGA-CR-7385,Alive,,997,,NX,,False
+TCGA-CQ-5330,Alive,,896,,N2b,Stage IVA,False
+TCGA-CR-6478,Dead,183,,,,,False
+TCGA-QK-A652,Alive,,259,,N1,Stage III,False
+TCGA-CV-5978,Dead,215,215,,N3,Stage IVB,False
+TCGA-UF-A71D,Alive,,986,,N0,Stage IVA,False
+TCGA-BB-8601,Alive,,624,,N1,Stage III,True
+TCGA-CN-4737,Alive,,240,Negative,N2b,Stage IVA,False
+TCGA-P3-A6T6,Dead,395,,,NX,Stage IVA,True
+TCGA-CV-6436,Alive,,743,,N0,Stage IVA,False
+TCGA-D6-A6EP,Alive,,424,,N0,Stage III,False
+TCGA-BA-7269,Alive,,236,,N1,Stage III,False
+TCGA-CN-5373,Alive,,413,Negative,N0,Stage I,False
+TCGA-D6-A4ZB,Alive,,104,,N0,Stage III,False
+TCGA-BA-4075,Dead,283,,,N0,Stage III,True
+TCGA-BA-A8YP,Alive,,142,Negative,N3,Stage IVB,False
+TCGA-CN-6011,Alive,,228,,N0,Stage IVA,False
+TCGA-CV-6939,Dead,666,,,N2b,Stage IVA,False
+TCGA-CV-7430,Dead,495,,,N0,Stage IVA,False
+TCGA-CR-7374,Alive,,30,,NX,,False
+TCGA-BB-A5HU,Alive,,383,,N2b,Stage IVA,False
+TCGA-CV-7263,Dead,560,,,NX,Stage II,False
+TCGA-MT-A67D,Alive,,56,,N0,Stage II,False
+TCGA-HD-7917,Alive,,37,,N0,Stage II,False
+TCGA-IQ-A61O,Alive,,360,,N2b,Stage IVA,False
+TCGA-D6-A6EO,Alive,,429,,N0,Stage IVA,False
+TCGA-CR-7382,Alive,,796,,N2c,Stage IVA,True
+TCGA-CV-6936,Dead,166,,,N2c,Stage IVA,True
+TCGA-CV-7407,Dead,1081,,,NX,Stage II,False
+TCGA-CV-7089,Dead,1972,,,N2c,Stage IVA,False
+TCGA-DQ-5631,Dead,548,548,,NX,,True
+TCGA-CN-5369,Dead,1,,,N0,Stage IVA,False
+TCGA-BA-A6DD,Dead,173,,Negative,N2c,Stage IVA,True
+TCGA-BA-5559,Alive,,1747,,NX,,True
+TCGA-CV-6955,Dead,334,,,NX,Stage II,False
+TCGA-IQ-A61G,Alive,,360,,N2c,Stage IVA,True
+TCGA-BB-A6UM,Alive,,393,Positive,N2,Stage III,False
+TCGA-DQ-7591,Alive,,360,Positive,NX,,False
+TCGA-CV-5431,Dead,522,522,,N2c,Stage IVA,False
+TCGA-CV-A6JY,Alive,,646,,N0,Stage IVA,False
+TCGA-CQ-6229,Alive,,815,,N0,Stage II,False
+TCGA-CQ-6220,Dead,985,,,N0,Stage III,False
+TCGA-CV-7411,Dead,2717,,,N0,Stage IVA,False
+TCGA-BA-A6DF,Dead,238,,Positive,N0,Stage IVA,False
+TCGA-CR-7394,Alive,,898,Negative,N0,Stage IVA,False
+TCGA-CN-A49A,Alive,,391,,N0,Stage IVB,True
+TCGA-D6-A74Q,Alive,,338,,N0,Stage IVA,True
+TCGA-CV-7177,Dead,663,,,NX,Stage II,False
+TCGA-BA-6870,Dead,451,,,NX,,False
+TCGA-P3-A6T8,Alive,,400,,N2,Stage IVA,False
+TCGA-IQ-A61H,Alive,,412,,N0,Stage II,False
+TCGA-CQ-5329,Alive,,841,,N0,Stage II,False
+TCGA-D6-6515,Dead,403,,,N0,Stage II,True
+TCGA-CN-6994,Alive,,119,,N0,Stage IVA,False
+TCGA-TN-A7HJ,Alive,,184,,N2b,Stage IVA,False
+TCGA-CV-A45Z,Dead,1466,,,N0,,True
+TCGA-D6-6517,Alive,,250,,N0,Stage III,True
+TCGA-CR-7380,Dead,606,,,N0,Stage IVB,True
+TCGA-UF-A7JO,Dead,631,,,N0,Stage IVA,True
+TCGA-CV-7095,Dead,572,,,NX,Stage II,False
+TCGA-CV-A6JZ,Alive,,680,,N0,Stage II,True
+TCGA-CV-7090,Alive,,3837,,NX,Stage II,False
+TCGA-CR-6484,Alive,,354,Negative,N2,Stage IVA,False
+TCGA-CN-6020,Alive,,98,Negative,N1,Stage III,False
+TCGA-CV-7406,Dead,1748,,,N0,Stage II,False
+TCGA-CV-6945,Dead,366,,,N2,Stage IVA,False
+TCGA-CR-7364,Alive,,1435,,N0,Stage III,False
+TCGA-BA-4077,Dead,1134,,,N0,Stage IVA,False
+TCGA-CV-7097,Dead,385,,,NX,Stage II,False
+TCGA-CQ-5331,Alive,,1028,,NX,,False
+TCGA-CN-A499,Alive,,388,Positive,N0,Stage II,False
+TCGA-CN-5358,Alive,,173,Negative,N0,Stage II,True
+TCGA-CN-A6V3,Alive,,298,,N2b,Stage IVA,False
+TCGA-CN-4722,Alive,,193,,N0,Stage II,False
+TCGA-T2-A6X0,Alive,,216,,,,False
+TCGA-BA-A4IG,Alive,,519,,NX,,False
+TCGA-KU-A66T,Alive,,210,,N0,Stage IVA,True
+TCGA-P3-A5QF,Dead,330,,,N2b,Stage IVA,True
+TCGA-T3-A92N,Alive,,-2,,N2c,Stage IVA,True
+TCGA-MT-A51W,Alive,,14,Negative,N0,Stage I,False
+TCGA-HD-7832,Alive,,0,,N0,Stage IVA,False
+TCGA-P3-A6T2,Alive,,1917,,N2b,Stage IVA,False
+TCGA-IQ-7632,Alive,,113,,N0,Stage IVA,False
+TCGA-F7-A50G,Alive,,15,,N1,Stage III,False
+TCGA-CR-7392,Alive,,946,Negative,N2b,Stage IVA,False
+TCGA-CQ-5323,Alive,,1466,,N0,Stage I,False
+TCGA-CV-7437,Dead,506,,,NX,Stage II,False
+TCGA-HD-A6I0,Alive,,33,,N1,Stage IVA,False
+TCGA-CN-5363,Dead,253,,,N3,Stage IVB,True
+TCGA-CV-6953,Dead,1641,,,N0,Stage III,True
+TCGA-CN-6012,Alive,,144,Negative,N2c,Stage IVA,False
+TCGA-P3-A6T4,Dead,62,,,N1,Stage IVA,False
+TCGA-CV-6003,Alive,,1246,,N1,Stage III,False
+TCGA-CV-5979,Alive,,1315,,N2b,Stage IVA,False
+TCGA-BB-4224,Alive,,278,,N2b,Stage IVA,True
+TCGA-CV-A6JM,Dead,194,,,,,True
+TCGA-CN-6021,Dead,276,,,NX,,False
+TCGA-CN-5374,Alive,,290,,N2,Stage IVA,True
+TCGA-DQ-7594,Alive,,368,Positive,NX,,True
+TCGA-CV-6941,Dead,342,,,N0,Stage III,False
+TCGA-CN-6024,Alive,,224,Negative,N2c,Stage IVA,True
+TCGA-BA-A6DI,Dead,336,,Negative,NX,,True
+TCGA-CN-6016,Alive,,202,Negative,N1,Stage IVA,False
+TCGA-BB-A6UO,Dead,268,,,N2b,Stage IVA,True
+TCGA-DQ-7596,Alive,,340,,,,True
+TCGA-CR-7368,Alive,,1245,,N1,Stage IVA,False
+TCGA-CN-6988,Alive,,43,Negative,N2b,Stage IVA,False
+TCGA-CQ-5325,Dead,654,,,N0,Stage I,True
+TCGA-BB-4225,Alive,,140,,NX,,False
+TCGA-CV-A6JD,Dead,182,,,,,False
+TCGA-CQ-A4CA,Alive,,,,N0,Stage II,False
+TCGA-CV-6959,Dead,256,,,N0,Stage III,True
+TCGA-CV-7428,Dead,1671,,,N2b,Stage IVA,False
+TCGA-CV-7415,Dead,695,,,N2c,Stage IVA,False
+TCGA-CR-7389,Alive,,392,,NX,,False
+TCGA-CV-7429,Dead,107,,,N2b,Stage IVA,False
+TCGA-P3-A6SX,Dead,1430,,,N1,Stage III,False
+TCGA-CV-7410,Dead,6417,,,N1,Stage III,False
+TCGA-CV-7427,Dead,4760,,,NX,Stage II,True
+TCGA-UF-A7JT,Dead,993,,,N0,Stage IVA,True
+TCGA-T3-A92M,Alive,,0,,N2c,Stage IVA,True
+TCGA-MT-A67F,Alive,,111,,N0,Stage IVA,False
+TCGA-CR-7365,Alive,,1191,,N0,Stage IVA,False
+TCGA-F7-A50J,Alive,,156,,N0,Stage III,False
+TCGA-UF-A7JH,Alive,,469,,N0,Stage IVA,False
+TCGA-CN-5370,Dead,259,,Negative,N1,Stage III,True
+TCGA-CV-7104,Dead,393,,,N2b,Stage IVA,False
+TCGA-CV-7433,Dead,601,,,N2b,Stage IVA,True
+TCGA-CV-7101,Dead,160,,,NX,Stage II,False
+TCGA-HD-A4C1,Alive,,11,Negative,N2b,Stage IVA,False
+TCGA-UF-A7JC,Alive,,484,,N2b,Stage IVA,True
+TCGA-CN-5367,Dead,352,,,N2b,Stage IVA,False
+TCGA-CR-6487,Alive,,234,Positive,N0,Stage I,False
+TCGA-CV-A45Y,Dead,2703,,,N0,Stage IVA,True
+TCGA-CV-7409,Dead,543,,,N3,Stage IVB,False
+TCGA-BB-8596,Alive,,2161,,NX,Stage IVA,False
+TCGA-CR-6480,Alive,,362,Positive,,,False
+TCGA-CN-4735,Alive,,369,Negative,N2b,Stage IVA,False
+TCGA-CV-6933,Dead,2741,,,N1,Stage III,False
+TCGA-CV-7250,Dead,2900,,,N0,Stage IVA,True
+TCGA-BA-4074,Dead,462,,,N2c,Stage IVA,True
+TCGA-BB-4228,Alive,,558,Positive,NX,Stage III,False
+TCGA-H7-8502,Alive,,133,,N2b,Stage IVA,False
+TCGA-CN-4726,Dead,142,,Negative,N2b,Stage IVA,True
+TCGA-HD-7229,Alive,,2,,N0,Stage IVA,True
+TCGA-CV-5442,Alive,,2327,,N2b,Stage IVA,False
+TCGA-CV-5977,Alive,,1007,,N2b,Stage IVA,False
+TCGA-CV-6937,Dead,624,,,N0,Stage II,False
+TCGA-CQ-5332,Dead,317,,,N0,Stage III,False
+TCGA-CV-6956,Dead,217,,,N1,Stage III,False
+TCGA-H7-8501,Alive,,58,,N1,Stage IVA,False
