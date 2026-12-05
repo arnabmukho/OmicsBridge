@@ -134,3 +134,67 @@ E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice
   "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
 CNV->GEN+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "GEN_auroc": 0.5}, "ridge": {"EXPR_gene_r(TPM)": 0.23486031098430002, "EXPR_patient_r(TPM)": 0.7783265690261276, "GEN_auroc": 0.5194444444444444, "alpha": 10000.0}, "knn": {"EXPR_gene_r(TPM)": 0.1963134255250079, "EXPR_patient_r(TPM)": 0.7718745969301812, "GEN_auroc": 0.5111111111111111, "k": 40}}
 CNV->GEN {"mean": {"GEN_auroc": 0.5}, "ridge": {"GEN_auroc": 0.5258426966292136, "alpha": 1000.0}, "knn": {"GEN_auroc": 0.5111111111111111, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+METH+EXPR->GEN+CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN, "GEN_auroc": 0.5}, "ridge": {"CNV_bacc5": 0.3567996137849079, "CNV_gene_rho": 0.5587112479703474, "GEN_auroc": 0.6079545454545454, "alpha": 10000.0}, "knn": {"CNV_bacc5": 0.3110104456616084, "CNV_gene_rho": 0.31679288040120424, "GEN_auroc": 0.5763888888888888, "k": 20}, "vanilla_ae": {"CNV_bacc5": 0.29901264483065954, "CNV_gene_rho": 0.23915399042602425, "GEN_auroc": 0.6358695652173914}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+METH->GEN+CNV+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN, "GEN_auroc": 0.5}, "ridge": {"EXPR_gene_r(TPM)": 0.5568545762362298, "EXPR_patient_r(TPM)": 0.8706922500609218, "CNV_bacc5": 0.3707512533041655, "CNV_gene_rho": 0.5555533162001347, "GEN_auroc": 0.5879120879120878, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.3665125984402793, "EXPR_patient_r(TPM)": 0.822688738840299, "CNV_bacc5": 0.3001623376623377, "CNV_gene_rho": 0.29639080245323746, "GEN_auroc": 0.5915750915750916, "k": 20}, "vanilla_ae": {"EXPR_gene_r(TPM)": 0.3939373166638932, "EXPR_patient_r(TPM)": 0.8489624571082559, "CNV_bacc5": 0.3145292207792208, "CNV_gene_rho": 0.29354743532434824, "GEN_auroc": 0.6497093023255814}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+METH->GEN+CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN, "GEN_auroc": 0.5}, "ridge": {"CNV_bacc5": 0.33740091781393405, "CNV_gene_rho": 0.5178014266592101, "GEN_auroc": 0.6169934640522876, "alpha": 10000.0}, "knn": {"CNV_bacc5": 0.3001623376623377, "CNV_gene_rho": 0.29639080245323746, "GEN_auroc": 0.5915750915750916, "k": 20}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+EXPR->GEN+CNV+METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN, "GEN_auroc": 0.5}, "ridge": {"METH_promoter_gene_r(beta)": 0.6652704314096383, "METH_body_gene_r(beta)": 0.6304076122653468, "CNV_bacc5": 0.3699874686716792, "CNV_gene_rho": 0.5941275622250015, "GEN_auroc": 0.586080586080586, "alpha": 1000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.4940382009729363, "METH_body_gene_r(beta)": 0.46118084131040743, "CNV_bacc5": 0.29667919799498743, "CNV_gene_rho": 0.29411280616044855, "GEN_auroc": 0.5685393258426967, "k": 20}, "vanilla_ae": {"METH_promoter_gene_r(beta)": 0.5785068807603059, "METH_body_gene_r(beta)": 0.5312207670611269, "CNV_bacc5": 0.3148644475679359, "CNV_gene_rho": 0.2814927753936201, "GEN_auroc": 0.6467391304347826}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+EXPR->GEN+CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN, "GEN_auroc": 0.5}, "ridge": {"CNV_bacc5": 0.336452497665733, "CNV_gene_rho": 0.5229473772567075, "GEN_auroc": 0.6086956521739131, "alpha": 10000.0}, "knn": {"CNV_bacc5": 0.28188552188552185, "CNV_gene_rho": 0.2961985504059696, "GEN_auroc": 0.5972222222222222, "k": 40}}
+METH+EXPR->GEN {"mean": {"GEN_auroc": 0.5}, "ridge": {"GEN_auroc": 0.6157303370786517, "alpha": 100000.0}, "knn": {"GEN_auroc": 0.5763888888888888, "k": 20}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+METH->GEN+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "GEN_auroc": 0.5}, "ridge": {"EXPR_gene_r(TPM)": 0.5568545762362298, "EXPR_patient_r(TPM)": 0.8706922500609218, "GEN_auroc": 0.5879120879120878, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.3665125984402793, "EXPR_patient_r(TPM)": 0.822688738840299, "GEN_auroc": 0.5915750915750916, "k": 20}}
+METH->GEN {"mean": {"GEN_auroc": 0.5}, "ridge": {"GEN_auroc": 0.6169934640522876, "alpha": 10000.0}, "knn": {"GEN_auroc": 0.5915750915750916, "k": 20}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+EXPR->GEN+METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "GEN_auroc": 0.5}, "ridge": {"METH_promoter_gene_r(beta)": 0.6652704314096383, "METH_body_gene_r(beta)": 0.6304076122653468, "GEN_auroc": 0.586080586080586, "alpha": 1000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.4940382009729363, "METH_body_gene_r(beta)": 0.46118084131040743, "GEN_auroc": 0.5685393258426967, "k": 20}}
+EXPR->GEN {"mean": {"GEN_auroc": 0.5}, "ridge": {"GEN_auroc": 0.6086956521739131, "alpha": 10000.0}, "knn": {"GEN_auroc": 0.5972222222222222, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+CNV+METH->EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914}, "ridge": {"EXPR_gene_r(TPM)": 0.5562602162448183, "EXPR_patient_r(TPM)": 0.8804690253731822, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.3732205363295428, "EXPR_patient_r(TPM)": 0.8255324597929566, "k": 20}}
+CNV+EXPR->METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN}, "ridge": {"METH_promoter_gene_r(beta)": 0.6614551397826831, "METH_body_gene_r(beta)": 0.6260801502180701, "alpha": 1000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.5120983182767473, "METH_body_gene_r(beta)": 0.4761975122197151, "k": 20}}
+CNV->METH+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN}, "ridge": {"EXPR_gene_r(TPM)": 0.23486031098430002, "EXPR_patient_r(TPM)": 0.7783265690261276, "METH_promoter_gene_r(beta)": 0.34193697385254407, "METH_body_gene_r(beta)": 0.3055117071886895, "alpha": 10000.0}, "knn": {"EXPR_gene_r(TPM)": 0.1963134255250079, "EXPR_patient_r(TPM)": 0.7718745969301812, "METH_promoter_gene_r(beta)": 0.3364882985418582, "METH_body_gene_r(beta)": 0.2865553968650114, "k": 40}}
+CNV->METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN}, "ridge": {"METH_promoter_gene_r(beta)": 0.3216968418096571, "METH_body_gene_r(beta)": 0.289773506215139, "alpha": 100000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.3364882985418582, "METH_body_gene_r(beta)": 0.2865553968650114, "k": 40}}
+CNV->EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914}, "ridge": {"EXPR_gene_r(TPM)": 0.23486031098430002, "EXPR_patient_r(TPM)": 0.7783265690261276, "alpha": 10000.0}, "knn": {"EXPR_gene_r(TPM)": 0.1963134255250079, "EXPR_patient_r(TPM)": 0.7718745969301812, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+METH+EXPR->CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"CNV_bacc5": 0.3882997396632796, "CNV_gene_rho": 0.5911636107795183, "alpha": 1000.0}, "knn": {"CNV_bacc5": 0.3110104456616084, "CNV_gene_rho": 0.31679288040120424, "k": 20}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+METH->CNV+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"EXPR_gene_r(TPM)": 0.5568545762362298, "EXPR_patient_r(TPM)": 0.8706922500609218, "CNV_bacc5": 0.3707512533041655, "CNV_gene_rho": 0.5555533162001347, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.3665125984402793, "EXPR_patient_r(TPM)": 0.822688738840299, "CNV_bacc5": 0.3001623376623377, "CNV_gene_rho": 0.29639080245323746, "k": 20}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+METH->CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"CNV_bacc5": 0.3707512533041655, "CNV_gene_rho": 0.5555533162001347, "alpha": 1000.0}, "knn": {"CNV_bacc5": 0.28908692933083174, "CNV_gene_rho": 0.2679487310910099, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+EXPR->CNV+METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"METH_promoter_gene_r(beta)": 0.6652704314096383, "METH_body_gene_r(beta)": 0.6304076122653468, "CNV_bacc5": 0.3699874686716792, "CNV_gene_rho": 0.5941275622250015, "alpha": 1000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.4940382009729363, "METH_body_gene_r(beta)": 0.46118084131040743, "CNV_bacc5": 0.29667919799498743, "CNV_gene_rho": 0.29411280616044855, "k": 20}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+EXPR->CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"CNV_bacc5": 0.3699874686716792, "CNV_gene_rho": 0.5941275622250015, "alpha": 1000.0}, "knn": {"CNV_bacc5": 0.28188552188552185, "CNV_gene_rho": 0.2961985504059696, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+METH->EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914}, "ridge": {"EXPR_gene_r(TPM)": 0.5568545762362298, "EXPR_patient_r(TPM)": 0.8706922500609218, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.3665125984402793, "EXPR_patient_r(TPM)": 0.822688738840299, "k": 20}}
+EXPR->METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN}, "ridge": {"METH_promoter_gene_r(beta)": 0.6652704314096383, "METH_body_gene_r(beta)": 0.6304076122653468, "alpha": 1000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.4940382009729363, "METH_body_gene_r(beta)": 0.46118084131040743, "k": 20}}
