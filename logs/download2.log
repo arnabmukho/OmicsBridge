@@ -1,0 +1,21 @@
+          files  cases        GB
+modality                        
+CLIN        528    528  0.023020
+CNV_GENE   1572    525  3.861501
+EXPR        566    521  2.382678
+METH        580    528  7.576410
+MUT         511    509  0.029710
+EXPR: 10/566
+EXPR: 20/566
+EXPR: 30/566
+EXPR: 40/566
+EXPR: 50/566
+EXPR: 60/566
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+EXPR: 70/566
+EXPR: 80/566
+EXPR: 90/566
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+EXPR: 100/566
+EXPR: 110/566
+EXPR: 120/566
