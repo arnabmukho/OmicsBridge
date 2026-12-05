@@ -27,6 +27,9 @@ stats = json.loads((OUT / "harmonisation_stats.json").read_text()) if (OUT / "ha
 def pick_files(mod):
     m = MAN[(MAN.modality == mod) & (MAN["sample"].str[13:15] == "01")].copy()
     m["patient"] = m["sample"].str[:12]
+    ffpe = pd.read_csv(OUT / "gdc_sample_ffpe.csv")           # from GDC /cases (preservation_method)
+    ffpe = set(ffpe.loc[ffpe.preservation == "FFPE", "sample"])
+    m = m[~m["sample"].isin(ffpe) & (m["sample"].str[15] != "Z")]  # exclude FFPE samples
     m = m.sort_values(["patient", "sample", "file_name"]).drop_duplicates("patient")
     m.to_csv(OUT / f"sample_choice_{mod}.csv", index=False)
     return m
