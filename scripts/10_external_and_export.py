@@ -23,7 +23,7 @@ from omicsbridge.evaluate import evaluate_preds, headline  # noqa: E402
 from importlib import import_module  # noqa: E402
 T = import_module("06_train")
 
-run = sys.argv[1] if len(sys.argv) > 1 else "final"
+run = next((a for a in sys.argv[1:] if not a.startswith("--")), "final")
 model, D = load(run)
 cfg = json.loads((ROOT / "logs" / run / "config.json").read_text())
 scal = dict(np.load(ROOT / "artifacts/scalers.npz"))
@@ -76,11 +76,38 @@ def evaluate_all(mdl, Dx, idx, label):
     return pd.DataFrame(rows)
 
 
-export(D, D.idx["test"], "tcga_test", model)
-export(C, C.idx["all"], "cptac_hnsc", model)
+if "--no-export" not in sys.argv:
+    export(D, D.idx["test"], "tcga_test", model)
+    export(C, C.idx["all"], "cptac_hnsc", model)
 
 zs = evaluate_all(model, C, C.idx["all"], "zero-shot (all 108)")
-zs.to_csv(ROOT / "results/cptac_zeroshot.csv", index=False)
+
+
+class Renorm(CptacData):
+    """Zero-shot + cohort re-standardisation of continuous INPUT blocks (EXPR, METH) with CPTAC's
+    own per-gene mean/sd (label-free; target statistics are never used: evaluation compares
+    against the original TCGA-scaled observed values)."""
+    def __init__(self):
+        super().__init__()
+        self.x_obs = {m: v.clone() for m, v in self.x.items()}
+        for m in ("EXPR", "METH"):
+            v = self.x[m]; self.x[m] = (v - v.mean(0)) / v.std(0).clamp(min=1e-3)
+
+    def batch(self, idx, observed=False):
+        src = self.x_obs if observed else self.x
+        return {m: src[m][idx] for m in MODS}
+
+
+import omicsbridge.evaluate as EV  # noqa: E402
+Cr = Renorm()
+_orig = EV.observed_model_space
+EV.observed_model_space = lambda Dx, idx: _orig(Dx, idx) if not isinstance(Dx, Renorm) else {
+    "GEN": Dx.x_obs["GEN"][idx].cpu().numpy(), "CNV": Dx.cnv_class[idx].cpu().numpy(),
+    "METH": Dx.x_obs["METH"][idx].cpu().numpy(), "EXPR": Dx.x_obs["EXPR"][idx].cpu().numpy()}
+zr = evaluate_all(model, Cr, Cr.idx["all"], "zero-shot + input re-standardisation (all 108)")
+zs = pd.concat([zs, zr]); zs.to_csv(ROOT / "results/cptac_zeroshot.csv", index=False)
+cols0 = [c for c in zs.columns if c not in ("task", "tier", "setting")]
+print(zs[zs.tier == 1].groupby("setting")[cols0].median().round(3).T.to_string())
 
 # light fine-tuning on half, evaluate on the other half
 ft = copy.deepcopy(model); ft.train()

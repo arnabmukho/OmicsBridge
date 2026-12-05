@@ -1,5 +1,5 @@
 {
- "run": "a1_corr_only",
+ "run": "k5_pin0",
  "seed": 0,
  "d": 64,
  "K": 8,
@@ -7,7 +7,7 @@
  "heads": 8,
  "head_hidden": 256,
  "p_drop": 0.1,
- "p_in": 0.2,
+ "p_in": 0.0,
  "lr": 0.0003,
  "wd": 0.05,
  "bs": 64,
@@ -22,9 +22,10 @@
  "cnv_ordinal": 0.25,
  "recon_w": 0.5,
  "p_head": 0.3,
+ "skip_rank": 128,
  "label_smooth": 0.1,
  "pw_cap": 5.0,
- "n_params": 21439923,
+ "n_params": 44764851,
  "dims": {
   "GEN": 371,
   "CNV": 5000,
