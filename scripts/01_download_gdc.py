@@ -51,13 +51,13 @@ def query(mod):
     return pd.DataFrame(rows)
 
 
-def download(ids, dest, chunk=10):
+def download(ids, dest, chunk=10, tag=""):
     dest.mkdir(parents=True, exist_ok=True)
     todo = [i for i in ids if not (dest / i).exists()]
     for k in range(0, len(todo), chunk):
         batch = todo[k:k + chunk]
         for attempt in range(8):
-            tmp = dest.parent / f".tmp_{dest.name}"
+            tmp = dest.parent / f".tmp_{dest.name}{tag}"
             shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
             try:
                 with requests.post(f"{GDC}/data", json={"ids": batch}, timeout=900, stream=True) as r:
@@ -92,6 +92,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="data/raw")
     ap.add_argument("--manifest-only", action="store_true")
     ap.add_argument("--only", nargs="*", default=list(QUERIES))
+    ap.add_argument("--shard", default="0/1", help="i/n: download every n-th file starting at i (parallel runs)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     man = pd.concat([query(m) for m in QUERIES], ignore_index=True)
@@ -100,4 +101,6 @@ if __name__ == "__main__":
                                       GB=("file_size", lambda s: s.drop_duplicates().sum() / 1e9)))
     if not a.manifest_only:
         for m in a.only:
-            download(man.loc[man.modality == m, "file_id"].unique().tolist(), out / m)
+            i, n = map(int, a.shard.split("/"))
+            ids = sorted(man.loc[man.modality == m, "file_id"].unique())[i::n]
+            download(ids, out / m, tag=f"_{i}")

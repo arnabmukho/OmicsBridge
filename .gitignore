@@ -7,3 +7,4 @@ artifacts/checkpoints/
 logs/tensorboard/
 *.tar.gz
 data/annotation/dl/
+data/raw_cptac/
