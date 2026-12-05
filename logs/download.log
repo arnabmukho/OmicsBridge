@@ -1,0 +1,83 @@
+          files  cases        GB
+modality                        
+CLIN        528    528  0.023020
+CNV_GENE   1572    525  3.861501
+EXPR        566    521  2.382678
+METH        580    528  7.576410
+MUT         511    509  0.029710
+MUT: 40/511
+retry 0 ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+MUT: 80/511
+MUT: 120/511
+MUT: 160/511
+MUT: 200/511
+retry 0 ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+MUT: 240/511
+MUT: 280/511
+MUT: 320/511
+MUT: 360/511
+MUT: 400/511
+MUT: 440/511
+retry 0 ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+MUT: 480/511
+MUT: 511/511
+retry 0 ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+CLIN: 40/528
+CLIN: 80/528
+CLIN: 120/528
+CLIN: 160/528
+CLIN: 200/528
+retry 0 ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+retry 1 ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+CLIN: 240/528
+retry 0 ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+CLIN: 280/528
+CLIN: 320/528
+CLIN: 360/528
+CLIN: 400/528
+CLIN: 440/528
+CLIN: 480/528
+CLIN: 520/528
+CLIN: 528/528
+Traceback (most recent call last):
+  File "e:\Anyomics\OmicsBridge\scripts\01_download_gdc.py", line 90, in <module>
+    download(man.loc[man.modality == m, "file_id"].unique().tolist(), out / m)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "e:\Anyomics\OmicsBridge\scripts\01_download_gdc.py", line 73, in download
+    tf.extractall(dest, filter="data")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\tarfile.py", line 2352, in extractall
+    self._extract_one(tarinfo, path, set_attrs=not tarinfo.isdir(),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      numeric_owner=numeric_owner,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      filter_function=filter_function)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\tarfile.py", line 2455, in _extract_one
+    self._extract_member(tarinfo, os.path.join(path, tarinfo.name),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         set_attrs=set_attrs,
+                         ^^^^^^^^^^^^^^^^^^^^
+                         numeric_owner=numeric_owner,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         filter_function=filter_function,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         extraction_root=path)
+                         ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\tarfile.py", line 2544, in _extract_member
+    self.makefile(tarinfo, targetpath)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\tarfile.py", line 2601, in makefile
+    copyfileobj(source, target, tarinfo.size, ReadError, bufsize)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\tarfile.py", line 250, in copyfileobj
+    buf = src.read(bufsize)
+  File "C:\Python313\Lib\gzip.py", line 340, in read
+    return self._buffer.read(size)
+           ~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\_compression.py", line 68, in readinto
+    data = self.read(len(byte_view))
+  File "C:\Python313\Lib\gzip.py", line 566, in read
+    raise EOFError("Compressed file ended before the "
+                   "end-of-stream marker was reached")
+EOFError: Compressed file ended before the end-of-stream marker was reached
