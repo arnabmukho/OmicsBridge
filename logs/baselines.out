@@ -9,3 +9,128 @@ GEN+CNV->METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(bet
 GEN+CNV->EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914}, "ridge": {"EXPR_gene_r(TPM)": 0.23691183712645142, "EXPR_patient_r(TPM)": 0.7792894346951216, "alpha": 10000.0}, "knn": {"EXPR_gene_r(TPM)": 0.2035897811597183, "EXPR_patient_r(TPM)": 0.7793943593645716, "k": 40}}
 E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
   "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+GEN+METH+EXPR->CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"CNV_bacc5": 0.38878950506857485, "CNV_gene_rho": 0.5915085561602456, "alpha": 1000.0}, "knn": {"CNV_bacc5": 0.31008921112304566, "CNV_gene_rho": 0.3159290751041321, "k": 20}, "vanilla_ae": {"CNV_bacc5": 0.3357094463801781, "CNV_gene_rho": 0.3977245047226386}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+GEN+METH->CNV+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"EXPR_gene_r(TPM)": 0.5571439913405076, "EXPR_patient_r(TPM)": 0.8708597130982059, "CNV_bacc5": 0.37092391304347827, "CNV_gene_rho": 0.5555585983188459, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.36661313328955364, "EXPR_patient_r(TPM)": 0.822688738840299, "CNV_bacc5": 0.3001623376623377, "CNV_gene_rho": 0.2949451648121106, "k": 20}, "vanilla_ae": {"EXPR_gene_r(TPM)": 0.48038915844374835, "EXPR_patient_r(TPM)": 0.8647799042955207, "CNV_bacc5": 0.34184102934102933, "CNV_gene_rho": 0.4052761376429978}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+GEN+METH->CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"CNV_bacc5": 0.37092391304347827, "CNV_gene_rho": 0.5555585983188459, "alpha": 1000.0}, "knn": {"CNV_bacc5": 0.28908692933083174, "CNV_gene_rho": 0.2703082045570253, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+GEN+EXPR->CNV+METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"METH_promoter_gene_r(beta)": 0.6649755955262371, "METH_body_gene_r(beta)": 0.6304293176494031, "CNV_bacc5": 0.3699874686716792, "CNV_gene_rho": 0.5937142815647479, "alpha": 1000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.49337969686357885, "METH_body_gene_r(beta)": 0.4605130313391426, "CNV_bacc5": 0.2969187675070028, "CNV_gene_rho": 0.29391789499192944, "k": 20}, "vanilla_ae": {"METH_promoter_gene_r(beta)": 0.6177280521914709, "METH_body_gene_r(beta)": 0.5824336984348242, "CNV_bacc5": 0.36199204021784664, "CNV_gene_rho": 0.4222641945279245}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+GEN->CNV+METH+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"EXPR_gene_r(TPM)": 0.1334451552086873, "EXPR_patient_r(TPM)": 0.768878340178793, "METH_promoter_gene_r(beta)": 0.2886690409495817, "METH_body_gene_r(beta)": 0.24030090623559341, "CNV_bacc5": 0.25, "CNV_gene_rho": 0.06267861777567034, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.11521300997778126, "EXPR_patient_r(TPM)": 0.7721089917371933, "METH_promoter_gene_r(beta)": 0.22276498964851438, "METH_body_gene_r(beta)": 0.1673467924347432, "CNV_bacc5": 0.2580749354005168, "CNV_gene_rho": 0.04360808125253752, "k": 20}, "vanilla_ae": {"EXPR_gene_r(TPM)": 0.15096684335212357, "EXPR_patient_r(TPM)": 0.7588044752806249, "METH_promoter_gene_r(beta)": 0.26197518256597724, "METH_body_gene_r(beta)": 0.20342678337158568, "CNV_bacc5": 0.2623752475505524, "CNV_gene_rho": 0.11055634552928684}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+GEN->CNV+METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"METH_promoter_gene_r(beta)": 0.28889351859735835, "METH_body_gene_r(beta)": 0.2373249391112461, "CNV_bacc5": 0.2585978835978836, "CNV_gene_rho": 0.06014060172650723, "alpha": 100.0}, "knn": {"METH_promoter_gene_r(beta)": 0.22276498964851438, "METH_body_gene_r(beta)": 0.1673467924347432, "CNV_bacc5": 0.2580749354005168, "CNV_gene_rho": 0.04360808125253752, "k": 20}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\.venv\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+GEN+EXPR->CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"CNV_bacc5": 0.3699874686716792, "CNV_gene_rho": 0.5937142815647479, "alpha": 1000.0}, "knn": {"CNV_bacc5": 0.2820855614973262, "CNV_gene_rho": 0.29377046348472036, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+GEN->CNV+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"EXPR_gene_r(TPM)": 0.1334451552086873, "EXPR_patient_r(TPM)": 0.768878340178793, "CNV_bacc5": 0.25, "CNV_gene_rho": 0.06267861777567034, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.1092807582798605, "EXPR_patient_r(TPM)": 0.7717274337412212, "CNV_bacc5": 0.25, "CNV_gene_rho": 0.050293115361036644, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+GEN->CNV {"mean": {"CNV_bacc5": 0.25, "CNV_gene_rho": NaN}, "ridge": {"CNV_bacc5": 0.25, "CNV_gene_rho": 0.06267861777567034, "alpha": 1000.0}, "knn": {"CNV_bacc5": 0.25, "CNV_gene_rho": 0.050293115361036644, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+GEN+METH->EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914}, "ridge": {"EXPR_gene_r(TPM)": 0.5571439913405076, "EXPR_patient_r(TPM)": 0.8708597130982059, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.36661313328955364, "EXPR_patient_r(TPM)": 0.822688738840299, "k": 20}}
+GEN+EXPR->METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN}, "ridge": {"METH_promoter_gene_r(beta)": 0.6649755955262371, "METH_body_gene_r(beta)": 0.6304293176494031, "alpha": 1000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.49337969686357885, "METH_body_gene_r(beta)": 0.4605130313391426, "k": 20}}
+GEN->METH+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN}, "ridge": {"EXPR_gene_r(TPM)": 0.12544711131851144, "EXPR_patient_r(TPM)": 0.7737397727562962, "METH_promoter_gene_r(beta)": 0.28889351859735835, "METH_body_gene_r(beta)": 0.2373249391112461, "alpha": 100.0}, "knn": {"EXPR_gene_r(TPM)": 0.11521300997778126, "EXPR_patient_r(TPM)": 0.7721089917371933, "METH_promoter_gene_r(beta)": 0.22276498964851438, "METH_body_gene_r(beta)": 0.1673467924347432, "k": 20}}
+GEN->METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN}, "ridge": {"METH_promoter_gene_r(beta)": 0.28889351859735835, "METH_body_gene_r(beta)": 0.2373249391112461, "alpha": 100.0}, "knn": {"METH_promoter_gene_r(beta)": 0.22276498964851438, "METH_body_gene_r(beta)": 0.1673467924347432, "k": 20}}
+GEN->EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914}, "ridge": {"EXPR_gene_r(TPM)": 0.1334451552086873, "EXPR_patient_r(TPM)": 0.768878340178793, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.11521300997778126, "EXPR_patient_r(TPM)": 0.7721089917371933, "k": 20}}
+CNV+METH+EXPR->GEN {"mean": {"GEN_auroc": 0.5}, "ridge": {"GEN_auroc": 0.6112359550561798, "alpha": 100000.0}, "knn": {"GEN_auroc": 0.5959302325581396, "k": 40}, "vanilla_ae": {"GEN_auroc": 0.615530303030303}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+CNV+METH->GEN+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "GEN_auroc": 0.5}, "ridge": {"EXPR_gene_r(TPM)": 0.5562602162448183, "EXPR_patient_r(TPM)": 0.8804690253731822, "GEN_auroc": 0.5795454545454546, "alpha": 1000.0}, "knn": {"EXPR_gene_r(TPM)": 0.3732205363295428, "EXPR_patient_r(TPM)": 0.8255324597929566, "GEN_auroc": 0.5775280898876405, "k": 20}, "vanilla_ae": {"EXPR_gene_r(TPM)": 0.3841670886912003, "EXPR_patient_r(TPM)": 0.826081558272926, "GEN_auroc": 0.6630434782608696}}
+CNV+METH->GEN {"mean": {"GEN_auroc": 0.5}, "ridge": {"GEN_auroc": 0.6089887640449438, "alpha": 10000.0}, "knn": {"GEN_auroc": 0.5775280898876405, "k": 20}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+CNV+EXPR->GEN+METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "GEN_auroc": 0.5}, "ridge": {"METH_promoter_gene_r(beta)": 0.6614551397826831, "METH_body_gene_r(beta)": 0.6260801502180701, "GEN_auroc": 0.5775280898876405, "alpha": 1000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.5120983182767473, "METH_body_gene_r(beta)": 0.4761975122197151, "GEN_auroc": 0.5695970695970696, "k": 20}, "vanilla_ae": {"METH_promoter_gene_r(beta)": 0.5383753931661353, "METH_body_gene_r(beta)": 0.492289511197048, "GEN_auroc": 0.6444444444444445}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+CNV->GEN+METH+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "GEN_auroc": 0.5}, "ridge": {"EXPR_gene_r(TPM)": 0.23486031098430002, "EXPR_patient_r(TPM)": 0.7783265690261276, "METH_promoter_gene_r(beta)": 0.34193697385254407, "METH_body_gene_r(beta)": 0.3055117071886895, "GEN_auroc": 0.5194444444444444, "alpha": 10000.0}, "knn": {"EXPR_gene_r(TPM)": 0.1963134255250079, "EXPR_patient_r(TPM)": 0.7718745969301812, "METH_promoter_gene_r(beta)": 0.3364882985418582, "METH_body_gene_r(beta)": 0.2865553968650114, "GEN_auroc": 0.5111111111111111, "k": 40}, "vanilla_ae": {"EXPR_gene_r(TPM)": 0.20326345736704882, "EXPR_patient_r(TPM)": 0.7738058729605237, "METH_promoter_gene_r(beta)": 0.3549866622603306, "METH_body_gene_r(beta)": 0.3150494517124032, "GEN_auroc": 0.5416666666666667}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+CNV->GEN+METH {"mean": {"METH_promoter_gene_r(beta)": NaN, "METH_body_gene_r(beta)": NaN, "GEN_auroc": 0.5}, "ridge": {"METH_promoter_gene_r(beta)": 0.34193697385254407, "METH_body_gene_r(beta)": 0.3055117071886895, "GEN_auroc": 0.5194444444444444, "alpha": 10000.0}, "knn": {"METH_promoter_gene_r(beta)": 0.3364882985418582, "METH_body_gene_r(beta)": 0.2865553968650114, "GEN_auroc": 0.5111111111111111, "k": 40}}
+CNV+EXPR->GEN {"mean": {"GEN_auroc": 0.5}, "ridge": {"GEN_auroc": 0.6, "alpha": 10000.0}, "knn": {"GEN_auroc": 0.5960591133004925, "k": 40}}
+E:\Anyomics\OmicsBridge\omicsbridge\metrics.py:33: RuntimeWarning: All-NaN slice encountered
+  "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
+CNV->GEN+EXPR {"mean": {"EXPR_gene_r(TPM)": NaN, "EXPR_patient_r(TPM)": 0.7674475121645914, "GEN_auroc": 0.5}, "ridge": {"EXPR_gene_r(TPM)": 0.23486031098430002, "EXPR_patient_r(TPM)": 0.7783265690261276, "GEN_auroc": 0.5194444444444444, "alpha": 10000.0}, "knn": {"EXPR_gene_r(TPM)": 0.1963134255250079, "EXPR_patient_r(TPM)": 0.7718745969301812, "GEN_auroc": 0.5111111111111111, "k": 40}}
+CNV->GEN {"mean": {"GEN_auroc": 0.5}, "ridge": {"GEN_auroc": 0.5258426966292136, "alpha": 1000.0}, "knn": {"GEN_auroc": 0.5111111111111111, "k": 40}}

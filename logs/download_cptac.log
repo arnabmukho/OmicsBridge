@@ -79,3 +79,10 @@ CNV: 90/108
 CNV: 100/108
 CNV: 108/108
 METH: 10/148
+METH: 20/148
+METH: 30/148
+METH: 40/148
+METH: 50/148
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+METH: 60/148
+METH: 70/148
