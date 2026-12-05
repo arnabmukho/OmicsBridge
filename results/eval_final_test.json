@@ -2,812 +2,812 @@
  "GEN+CNV+METH->EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.5297043499628449,
-    "per_gene_spearman_median": 0.6084745150453347,
-    "per_patient_pearson_median": 0.8222612928234445,
-    "per_patient_spearman_median": 0.8711472429203322,
-    "per_gene_rmse_median": 11.532816727493282,
-    "per_gene_r2_median": 0.11959597982844178,
-    "r2_global": -2.7443609069190353,
-    "frac_genes_r_gt_0.3": 0.8656
+    "per_gene_pearson_median": 0.5391386966634826,
+    "per_gene_spearman_median": 0.6191789530945937,
+    "per_patient_pearson_median": 0.826774654503743,
+    "per_patient_spearman_median": 0.8745533836804082,
+    "per_gene_rmse_median": 11.252819076276756,
+    "per_gene_r2_median": 0.14479225786563454,
+    "r2_global": -2.0485233839780403,
+    "frac_genes_r_gt_0.3": 0.87
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.6232100955217098,
-    "per_gene_spearman_median": 0.6083372466856916,
-    "per_patient_pearson_median": 0.8908925190327748,
-    "per_patient_spearman_median": 0.8711279102308578,
-    "per_gene_rmse_median": 0.9787211109259117,
-    "per_gene_r2_median": 0.29995651968150555,
-    "r2_global": 0.7665983631532106,
-    "frac_genes_r_gt_0.3": 0.9594
+    "per_gene_pearson_median": 0.6314060889517213,
+    "per_gene_spearman_median": 0.6190851976559925,
+    "per_patient_pearson_median": 0.8942544602387728,
+    "per_patient_spearman_median": 0.8747612149840207,
+    "per_gene_rmse_median": 0.9630568974676694,
+    "per_gene_r2_median": 0.32313845837509886,
+    "r2_global": 0.7736222697441906,
+    "frac_genes_r_gt_0.3": 0.9622
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6232100916268015,
-    "per_gene_spearman_median": 0.6083372466856916,
-    "per_patient_pearson_median": 0.6029862983117524,
-    "per_patient_spearman_median": 0.5921970544558821,
-    "per_gene_rmse_median": 0.8442058983614119,
-    "per_gene_r2_median": 0.29995651644940197,
-    "r2_global": 0.29370399739041697,
-    "frac_genes_r_gt_0.3": 0.9594
+    "per_gene_pearson_median": 0.6314061037214636,
+    "per_gene_spearman_median": 0.6190851976559925,
+    "per_patient_pearson_median": 0.6103763229184911,
+    "per_patient_spearman_median": 0.598582938358529,
+    "per_gene_rmse_median": 0.8281376623581036,
+    "per_gene_r2_median": 0.3231384635691253,
+    "r2_global": 0.3149965999059924,
+    "frac_genes_r_gt_0.3": 0.9622
    }
   }
  },
  "GEN+CNV+EXPR->METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6370614526763634,
-    "per_gene_spearman_median": 0.6167467398764584,
-    "per_patient_pearson_median": 0.936388625296876,
-    "per_patient_spearman_median": 0.9351601690509193,
-    "per_gene_rmse_median": 0.09479973252261537,
-    "per_gene_r2_median": 0.33916770661226386,
-    "r2_global": 0.8537413504994891,
-    "frac_genes_r_gt_0.3": 0.9668
+    "per_gene_pearson_median": 0.6479581665518017,
+    "per_gene_spearman_median": 0.6303435321316331,
+    "per_patient_pearson_median": 0.9384916333243479,
+    "per_patient_spearman_median": 0.9377387227981848,
+    "per_gene_rmse_median": 0.09306056128526097,
+    "per_gene_r2_median": 0.36103759175458866,
+    "r2_global": 0.8590559087891209,
+    "frac_genes_r_gt_0.3": 0.9708
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6374435159415341,
-    "per_gene_spearman_median": 0.6167467398764584,
-    "per_patient_pearson_median": 0.5533496429073643,
-    "per_patient_spearman_median": 0.5609464239170067,
-    "per_gene_rmse_median": 0.8366573143693259,
-    "per_gene_r2_median": 0.33938323967866857,
-    "r2_global": 0.3439495480899064,
-    "frac_genes_r_gt_0.3": 0.9722
+    "per_gene_pearson_median": 0.6491985845571655,
+    "per_gene_spearman_median": 0.6303435321316331,
+    "per_patient_pearson_median": 0.5603438789136397,
+    "per_patient_spearman_median": 0.5663878599378989,
+    "per_gene_rmse_median": 0.8216096894046658,
+    "per_gene_r2_median": 0.36206083065039746,
+    "r2_global": 0.36531476111476413,
+    "frac_genes_r_gt_0.3": 0.9746
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.5977780210553008,
-    "per_gene_spearman_median": 0.5715493263013401,
-    "per_patient_pearson_median": 0.9259513517050658,
-    "per_patient_spearman_median": 0.9179920839108993,
-    "per_gene_rmse_median": 0.09381522882013445,
-    "per_gene_r2_median": 0.282990906080833,
-    "r2_global": 0.8308120812608615,
-    "frac_genes_r_gt_0.3": 0.9264
+    "per_gene_pearson_median": 0.6093111463274161,
+    "per_gene_spearman_median": 0.5865910486580211,
+    "per_patient_pearson_median": 0.9299065486620299,
+    "per_patient_spearman_median": 0.9207130077980543,
+    "per_gene_rmse_median": 0.09209789427562108,
+    "per_gene_r2_median": 0.3057793875481231,
+    "r2_global": 0.836733064304186,
+    "frac_genes_r_gt_0.3": 0.934
    },
    "model_z": {
-    "per_gene_pearson_median": 0.5951696246810906,
-    "per_gene_spearman_median": 0.5715493263013401,
-    "per_patient_pearson_median": 0.5291647042549119,
-    "per_patient_spearman_median": 0.531092211157089,
-    "per_gene_rmse_median": 0.8627446457920578,
-    "per_gene_r2_median": 0.2789553891407044,
-    "r2_global": 0.2808079422500679,
-    "frac_genes_r_gt_0.3": 0.9318
+    "per_gene_pearson_median": 0.6063228462298936,
+    "per_gene_spearman_median": 0.5865910486580211,
+    "per_patient_pearson_median": 0.5466190979144185,
+    "per_patient_spearman_median": 0.5352792475265566,
+    "per_gene_rmse_median": 0.8482139983193154,
+    "per_gene_r2_median": 0.3007760835155169,
+    "r2_global": 0.3039513760626824,
+    "frac_genes_r_gt_0.3": 0.9416
    }
   }
  },
  "GEN+CNV->METH+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.27376242015658764,
-    "per_gene_spearman_median": 0.32966080265867137,
-    "per_patient_pearson_median": 0.7766049098475254,
-    "per_patient_spearman_median": 0.8250445752385236,
-    "per_gene_rmse_median": 12.372108341247957,
-    "per_gene_r2_median": -0.012342676403222841,
-    "r2_global": 0.3315123030733441,
-    "frac_genes_r_gt_0.3": 0.4388
+    "per_gene_pearson_median": 0.2742786380105536,
+    "per_gene_spearman_median": 0.33895892786186466,
+    "per_patient_pearson_median": 0.7873672140884352,
+    "per_patient_spearman_median": 0.8272203014647975,
+    "per_gene_rmse_median": 12.345671201499195,
+    "per_gene_r2_median": -0.00873314820855231,
+    "r2_global": 0.31228318731589433,
+    "frac_genes_r_gt_0.3": 0.4422
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.33834840421158413,
-    "per_gene_spearman_median": 0.32966080265867137,
-    "per_patient_pearson_median": 0.851366404872459,
-    "per_patient_spearman_median": 0.8249510730873633,
-    "per_gene_rmse_median": 1.0998525362522318,
-    "per_gene_r2_median": 0.0881028443523178,
-    "r2_global": 0.6966981299822388,
-    "frac_genes_r_gt_0.3": 0.6044
+    "per_gene_pearson_median": 0.34479382681241516,
+    "per_gene_spearman_median": 0.338922804609327,
+    "per_patient_pearson_median": 0.8547373783428649,
+    "per_patient_spearman_median": 0.8271672680283355,
+    "per_gene_rmse_median": 1.0974980904418188,
+    "per_gene_r2_median": 0.09163118756094518,
+    "r2_global": 0.6981227922479593,
+    "frac_genes_r_gt_0.3": 0.617
    },
    "model_z": {
-    "per_gene_pearson_median": 0.33834840964577545,
-    "per_gene_spearman_median": 0.32966080265867137,
-    "per_patient_pearson_median": 0.32627467653934483,
-    "per_patient_spearman_median": 0.3212948703717948,
-    "per_gene_rmse_median": 0.9584260329557566,
-    "per_gene_r2_median": 0.08810283686266684,
-    "r2_global": 0.10832170707049293,
-    "frac_genes_r_gt_0.3": 0.6044
+    "per_gene_pearson_median": 0.34479382360081956,
+    "per_gene_spearman_median": 0.338922804609327,
+    "per_patient_pearson_median": 0.33521528334823014,
+    "per_patient_spearman_median": 0.3478541707664201,
+    "per_gene_rmse_median": 0.9553162106633702,
+    "per_gene_r2_median": 0.091631193755154,
+    "r2_global": 0.11208662561361893,
+    "frac_genes_r_gt_0.3": 0.617
    }
   },
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.3866090435610532,
-    "per_gene_spearman_median": 0.3468337969150742,
-    "per_patient_pearson_median": 0.9291475663004225,
-    "per_patient_spearman_median": 0.9297832484238914,
-    "per_gene_rmse_median": 0.11424008522566179,
-    "per_gene_r2_median": 0.11471628828407687,
-    "r2_global": 0.8060451930518131,
-    "frac_genes_r_gt_0.3": 0.699
+    "per_gene_pearson_median": 0.410053578084702,
+    "per_gene_spearman_median": 0.37735072065888814,
+    "per_patient_pearson_median": 0.9286145131262769,
+    "per_patient_spearman_median": 0.9286738050868322,
+    "per_gene_rmse_median": 0.11217853550921617,
+    "per_gene_r2_median": 0.13888205747153964,
+    "r2_global": 0.811925137591244,
+    "frac_genes_r_gt_0.3": 0.7478
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3860340595705881,
-    "per_gene_spearman_median": 0.3468337969150742,
-    "per_patient_pearson_median": 0.3307838731140501,
-    "per_patient_spearman_median": 0.33010911126333464,
-    "per_gene_rmse_median": 0.9639009377713199,
-    "per_gene_r2_median": 0.12689958463847428,
-    "r2_global": 0.14085333165635605,
-    "frac_genes_r_gt_0.3": 0.7008
+    "per_gene_pearson_median": 0.4096068052590993,
+    "per_gene_spearman_median": 0.37735072065888814,
+    "per_patient_pearson_median": 0.35308532910874446,
+    "per_patient_spearman_median": 0.35419356956459225,
+    "per_gene_rmse_median": 0.9491565085506972,
+    "per_gene_r2_median": 0.14907101440313109,
+    "r2_global": 0.16598338393406054,
+    "frac_genes_r_gt_0.3": 0.75
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.33291654070151033,
-    "per_gene_spearman_median": 0.3040999891630243,
-    "per_patient_pearson_median": 0.9168798374734138,
-    "per_patient_spearman_median": 0.9048414042010968,
-    "per_gene_rmse_median": 0.10977736690552639,
-    "per_gene_r2_median": 0.06861186334940439,
-    "r2_global": 0.7820172324656577,
-    "frac_genes_r_gt_0.3": 0.5788
+    "per_gene_pearson_median": 0.35676913070612776,
+    "per_gene_spearman_median": 0.33398114366217535,
+    "per_patient_pearson_median": 0.9166282799094173,
+    "per_patient_spearman_median": 0.9088083387653905,
+    "per_gene_rmse_median": 0.10780157072125213,
+    "per_gene_r2_median": 0.091645029977999,
+    "r2_global": 0.7880631293264658,
+    "frac_genes_r_gt_0.3": 0.6274
    },
    "model_z": {
-    "per_gene_pearson_median": 0.33100574404459354,
-    "per_gene_spearman_median": 0.3040999891630243,
-    "per_patient_pearson_median": 0.3067604019496053,
-    "per_patient_spearman_median": 0.3033813327876591,
-    "per_gene_rmse_median": 0.9743716381442329,
-    "per_gene_r2_median": 0.07968058199529432,
-    "r2_global": 0.10160253503939953,
-    "frac_genes_r_gt_0.3": 0.5794
+    "per_gene_pearson_median": 0.356442749770561,
+    "per_gene_spearman_median": 0.33398114366217535,
+    "per_patient_pearson_median": 0.3226709228733353,
+    "per_patient_spearman_median": 0.33213076264909647,
+    "per_gene_rmse_median": 0.9607027478892991,
+    "per_gene_r2_median": 0.10306339823067534,
+    "r2_global": 0.12534135464091667,
+    "frac_genes_r_gt_0.3": 0.6306
    }
   }
  },
  "GEN+CNV->METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.3848356260823633,
-    "per_gene_spearman_median": 0.34621970162193405,
-    "per_patient_pearson_median": 0.9301769882716241,
-    "per_patient_spearman_median": 0.9299625998698838,
-    "per_gene_rmse_median": 0.11419286935812539,
-    "per_gene_r2_median": 0.11556224882458804,
-    "r2_global": 0.8061146281045471,
-    "frac_genes_r_gt_0.3": 0.696
+    "per_gene_pearson_median": 0.40667617368036824,
+    "per_gene_spearman_median": 0.3740273814254236,
+    "per_patient_pearson_median": 0.9287914801193777,
+    "per_patient_spearman_median": 0.929266612527468,
+    "per_gene_rmse_median": 0.11229547466754242,
+    "per_gene_r2_median": 0.13846851355876422,
+    "r2_global": 0.8116505706693948,
+    "frac_genes_r_gt_0.3": 0.7406
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3843150354967076,
-    "per_gene_spearman_median": 0.34621970162193405,
-    "per_patient_pearson_median": 0.3275145189589441,
-    "per_patient_spearman_median": 0.3286525821148013,
-    "per_gene_rmse_median": 0.9636941675346881,
-    "per_gene_r2_median": 0.12708158150201904,
-    "r2_global": 0.14164964766056665,
-    "frac_genes_r_gt_0.3": 0.6984
+    "per_gene_pearson_median": 0.40730287732681725,
+    "per_gene_spearman_median": 0.3740273814254236,
+    "per_patient_pearson_median": 0.3502162663664005,
+    "per_patient_spearman_median": 0.3544951226128173,
+    "per_gene_rmse_median": 0.949703067578724,
+    "per_gene_r2_median": 0.14869813106317553,
+    "r2_global": 0.16525893554100435,
+    "frac_genes_r_gt_0.3": 0.7454
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.3314635712610684,
-    "per_gene_spearman_median": 0.302915146479789,
-    "per_patient_pearson_median": 0.9169380443089403,
-    "per_patient_spearman_median": 0.9046018926983377,
-    "per_gene_rmse_median": 0.10978376164385098,
-    "per_gene_r2_median": 0.06934048163873563,
-    "r2_global": 0.7821279089637423,
-    "frac_genes_r_gt_0.3": 0.5768
+    "per_gene_pearson_median": 0.3540391548653544,
+    "per_gene_spearman_median": 0.33033991980637933,
+    "per_patient_pearson_median": 0.9166321348529014,
+    "per_patient_spearman_median": 0.9089480914168122,
+    "per_gene_rmse_median": 0.10795062865530036,
+    "per_gene_r2_median": 0.09066090696760404,
+    "r2_global": 0.7878117220373482,
+    "frac_genes_r_gt_0.3": 0.6226
    },
    "model_z": {
-    "per_gene_pearson_median": 0.32919439506640874,
-    "per_gene_spearman_median": 0.302915146479789,
-    "per_patient_pearson_median": 0.3087574354984075,
-    "per_patient_spearman_median": 0.2959823201432479,
-    "per_gene_rmse_median": 0.9740971665716653,
-    "per_gene_r2_median": 0.08103945243523375,
-    "r2_global": 0.10261592661789831,
-    "frac_genes_r_gt_0.3": 0.575
+    "per_gene_pearson_median": 0.3535342934575519,
+    "per_gene_spearman_median": 0.33033991980637933,
+    "per_patient_pearson_median": 0.3278312283438397,
+    "per_patient_spearman_median": 0.3319850402592414,
+    "per_gene_rmse_median": 0.9612469623395956,
+    "per_gene_r2_median": 0.10277794427200032,
+    "r2_global": 0.12479450305543638,
+    "frac_genes_r_gt_0.3": 0.6246
    }
   }
  },
  "GEN+CNV->EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.2726250327917749,
-    "per_gene_spearman_median": 0.32836759021782325,
-    "per_patient_pearson_median": 0.7761879198207536,
-    "per_patient_spearman_median": 0.8240017651338087,
-    "per_gene_rmse_median": 12.384724185808238,
-    "per_gene_r2_median": -0.012948462906204328,
-    "r2_global": 0.33473979890452776,
-    "frac_genes_r_gt_0.3": 0.4384
+    "per_gene_pearson_median": 0.27406600195262343,
+    "per_gene_spearman_median": 0.3383642803987248,
+    "per_patient_pearson_median": 0.7876088208513943,
+    "per_patient_spearman_median": 0.8272576264197178,
+    "per_gene_rmse_median": 12.33331120843577,
+    "per_gene_r2_median": -0.008675252165676328,
+    "r2_global": 0.32561470280745686,
+    "frac_genes_r_gt_0.3": 0.4428
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.33732587411908405,
-    "per_gene_spearman_median": 0.3283314669652856,
-    "per_patient_pearson_median": 0.8509744674914247,
-    "per_patient_spearman_median": 0.8239073649242452,
-    "per_gene_rmse_median": 1.099758725445609,
-    "per_gene_r2_median": 0.0883300028259757,
-    "r2_global": 0.6967099320626815,
-    "frac_genes_r_gt_0.3": 0.6016
+    "per_gene_pearson_median": 0.34396225122048946,
+    "per_gene_spearman_median": 0.3384315283748148,
+    "per_patient_pearson_median": 0.8551916770450819,
+    "per_patient_spearman_median": 0.8271330511709939,
+    "per_gene_rmse_median": 1.096803008612412,
+    "per_gene_r2_median": 0.09268039988711535,
+    "r2_global": 0.6983748797041791,
+    "frac_genes_r_gt_0.3": 0.6154
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3373258562274335,
-    "per_gene_spearman_median": 0.3283314669652856,
-    "per_patient_pearson_median": 0.324840014828336,
-    "per_patient_spearman_median": 0.3227627951505118,
-    "per_gene_rmse_median": 0.9586507194551399,
-    "per_gene_r2_median": 0.0883299881645711,
-    "r2_global": 0.1083465878212655,
-    "frac_genes_r_gt_0.3": 0.6016
+    "per_gene_pearson_median": 0.34396226154479814,
+    "per_gene_spearman_median": 0.3384315283748148,
+    "per_patient_pearson_median": 0.3317040022692379,
+    "per_patient_spearman_median": 0.34833358295770334,
+    "per_gene_rmse_median": 0.9549585960278367,
+    "per_gene_r2_median": 0.09268040873910094,
+    "r2_global": 0.11287745794109694,
+    "frac_genes_r_gt_0.3": 0.6154
    }
   }
  },
  "GEN+METH+EXPR->CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.41787990196078434,
-    "accuracy": 0.6021404255319149,
-    "auroc_gain_median": 0.8319746376811594,
-    "auroc_loss_median": 0.8362973096215229,
-    "expected_state_per_gene_spearman_median": 0.5655982983413956,
-    "expected_state_per_patient_pearson_median": 0.660974047781051
+    "balanced_acc_5class_median": 0.4290378396722021,
+    "accuracy": 0.6095212765957447,
+    "auroc_gain_median": 0.831979009552539,
+    "auroc_loss_median": 0.8354085938172737,
+    "expected_state_per_gene_spearman_median": 0.5668691160735558,
+    "expected_state_per_patient_pearson_median": 0.6653328891515153
    }
   }
  },
  "GEN+METH->CNV+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.5505035760788684,
-    "per_gene_spearman_median": 0.6258178268937131,
-    "per_patient_pearson_median": 0.8522012465860027,
-    "per_patient_spearman_median": 0.8863478299610388,
-    "per_gene_rmse_median": 10.764948062763615,
-    "per_gene_r2_median": 0.20736034108183388,
-    "r2_global": 0.3879267787087475,
-    "frac_genes_r_gt_0.3": 0.8876
+    "per_gene_pearson_median": 0.5551588692419884,
+    "per_gene_spearman_median": 0.6303255827799246,
+    "per_patient_pearson_median": 0.8577265810385679,
+    "per_patient_spearman_median": 0.8867743588971639,
+    "per_gene_rmse_median": 10.657914721537537,
+    "per_gene_r2_median": 0.21754449460085395,
+    "r2_global": 0.45332686071640615,
+    "frac_genes_r_gt_0.3": 0.8938
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.6407119174813406,
-    "per_gene_spearman_median": 0.625979843225084,
-    "per_patient_pearson_median": 0.9018303702861207,
-    "per_patient_spearman_median": 0.8863845949514673,
-    "per_gene_rmse_median": 0.9295300911206164,
-    "per_gene_r2_median": 0.37523264154715535,
-    "r2_global": 0.7941447237579444,
-    "frac_genes_r_gt_0.3": 0.9638
+    "per_gene_pearson_median": 0.6453530536969312,
+    "per_gene_spearman_median": 0.629871088115705,
+    "per_patient_pearson_median": 0.9034909163512894,
+    "per_patient_spearman_median": 0.8867795158183498,
+    "per_gene_rmse_median": 0.9259839357632905,
+    "per_gene_r2_median": 0.3852238234470878,
+    "r2_global": 0.7958345553421635,
+    "frac_genes_r_gt_0.3": 0.9664
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6407119083991151,
-    "per_gene_spearman_median": 0.625979843225084,
-    "per_patient_pearson_median": 0.6135032323085297,
-    "per_patient_spearman_median": 0.6043912313116493,
-    "per_gene_rmse_median": 0.7955833892964449,
-    "per_gene_r2_median": 0.3752326490859608,
-    "r2_global": 0.36940329685713924,
-    "frac_genes_r_gt_0.3": 0.9638
+    "per_gene_pearson_median": 0.6453530545546395,
+    "per_gene_spearman_median": 0.629871088115705,
+    "per_patient_pearson_median": 0.6274154046425794,
+    "per_patient_spearman_median": 0.6185013393320535,
+    "per_gene_rmse_median": 0.7934500581134829,
+    "per_gene_r2_median": 0.3852238115876338,
+    "r2_global": 0.3755140435655927,
+    "frac_genes_r_gt_0.3": 0.9664
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.3820889663651922,
-    "accuracy": 0.6078191489361702,
-    "auroc_gain_median": 0.7956866769030887,
-    "auroc_loss_median": 0.8160337552742616,
-    "expected_state_per_gene_spearman_median": 0.5150838213171214,
-    "expected_state_per_patient_pearson_median": 0.6504765378667364
+    "balanced_acc_5class_median": 0.38625776397515527,
+    "accuracy": 0.6104446808510638,
+    "auroc_gain_median": 0.7974653802227087,
+    "auroc_loss_median": 0.8125,
+    "expected_state_per_gene_spearman_median": 0.5232345979238846,
+    "expected_state_per_patient_pearson_median": 0.6408941330652111
    }
   }
  },
  "GEN+METH->CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.38233122697779076,
-    "accuracy": 0.606872340425532,
-    "auroc_gain_median": 0.7957805907172996,
-    "auroc_loss_median": 0.8154427970346624,
-    "expected_state_per_gene_spearman_median": 0.514262296466187,
-    "expected_state_per_patient_pearson_median": 0.6453891398503867
+    "balanced_acc_5class_median": 0.3856007310580063,
+    "accuracy": 0.609163829787234,
+    "auroc_gain_median": 0.7973907271241829,
+    "auroc_loss_median": 0.8116100766703177,
+    "expected_state_per_gene_spearman_median": 0.5228567417772223,
+    "expected_state_per_patient_pearson_median": 0.639537955668845
    }
   }
  },
  "GEN+EXPR->CNV+METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.653600565956358,
-    "per_gene_spearman_median": 0.6346060759310768,
-    "per_patient_pearson_median": 0.9439725252988407,
-    "per_patient_spearman_median": 0.9432598429765173,
-    "per_gene_rmse_median": 0.09055015389242252,
-    "per_gene_r2_median": 0.39200255257220634,
-    "r2_global": 0.8661876250134708,
-    "frac_genes_r_gt_0.3": 0.971
+    "per_gene_pearson_median": 0.6620992243472703,
+    "per_gene_spearman_median": 0.6430372430733663,
+    "per_patient_pearson_median": 0.9430335834123431,
+    "per_patient_spearman_median": 0.9431436107162727,
+    "per_gene_rmse_median": 0.08965978192788876,
+    "per_gene_r2_median": 0.40564371768004115,
+    "r2_global": 0.8688352057005059,
+    "frac_genes_r_gt_0.3": 0.974
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6527391389308012,
-    "per_gene_spearman_median": 0.6346060759310768,
-    "per_patient_pearson_median": 0.5635553696305597,
-    "per_patient_spearman_median": 0.5704245977228464,
-    "per_gene_rmse_median": 0.7972281231077926,
-    "per_gene_r2_median": 0.40048137067925543,
-    "r2_global": 0.4036473375323907,
-    "frac_genes_r_gt_0.3": 0.977
+    "per_gene_pearson_median": 0.6613386287858577,
+    "per_gene_spearman_median": 0.6430372430733663,
+    "per_patient_pearson_median": 0.567085047464045,
+    "per_patient_spearman_median": 0.5776476955030383,
+    "per_gene_rmse_median": 0.7893197538895651,
+    "per_gene_r2_median": 0.41216186588709486,
+    "r2_global": 0.41344659178386256,
+    "frac_genes_r_gt_0.3": 0.9776
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6146161555853273,
-    "per_gene_spearman_median": 0.5887873424123109,
-    "per_patient_pearson_median": 0.9345395296215566,
-    "per_patient_spearman_median": 0.9246202692508556,
-    "per_gene_rmse_median": 0.08994989210582555,
-    "per_gene_r2_median": 0.3397709024500009,
-    "r2_global": 0.8448596938063808,
-    "frac_genes_r_gt_0.3": 0.9346
+    "per_gene_pearson_median": 0.625695237448312,
+    "per_gene_spearman_median": 0.5987934833652422,
+    "per_patient_pearson_median": 0.9351905326734087,
+    "per_patient_spearman_median": 0.9280147390236286,
+    "per_gene_rmse_median": 0.08897144519422964,
+    "per_gene_r2_median": 0.35204163015183293,
+    "r2_global": 0.8482347765444604,
+    "frac_genes_r_gt_0.3": 0.9412
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6099779114464939,
-    "per_gene_spearman_median": 0.5887873424123109,
-    "per_patient_pearson_median": 0.5352834662993526,
-    "per_patient_spearman_median": 0.5350218110426433,
-    "per_gene_rmse_median": 0.8240637052125896,
-    "per_gene_r2_median": 0.34013779916235265,
-    "r2_global": 0.3428205879202225,
-    "frac_genes_r_gt_0.3": 0.9358
+    "per_gene_pearson_median": 0.6205544385641213,
+    "per_gene_spearman_median": 0.5987934833652422,
+    "per_patient_pearson_median": 0.5504438116825381,
+    "per_patient_spearman_median": 0.5523303021608542,
+    "per_gene_rmse_median": 0.8159564816413654,
+    "per_gene_r2_median": 0.3559228597054183,
+    "r2_global": 0.3552623388848414,
+    "frac_genes_r_gt_0.3": 0.9438
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.40223857953180975,
-    "accuracy": 0.6053170212765957,
-    "auroc_gain_median": 0.8096167105608478,
-    "auroc_loss_median": 0.8256337204907234,
-    "expected_state_per_gene_spearman_median": 0.5490497923733686,
-    "expected_state_per_patient_pearson_median": 0.6595240111035692
+    "balanced_acc_5class_median": 0.4078444297956493,
+    "accuracy": 0.6126234042553191,
+    "auroc_gain_median": 0.8198198198198199,
+    "auroc_loss_median": 0.8434976997343355,
+    "expected_state_per_gene_spearman_median": 0.555627333641222,
+    "expected_state_per_patient_pearson_median": 0.6645282962669538
    }
   }
  },
  "GEN->CNV+METH+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.1759483162920208,
-    "per_gene_spearman_median": 0.21383520572192322,
-    "per_patient_pearson_median": 0.7779442886642369,
-    "per_patient_spearman_median": 0.8143090631504528,
-    "per_gene_rmse_median": 12.831694308537177,
-    "per_gene_r2_median": -0.06037385033881559,
-    "r2_global": 0.4185409395656575,
-    "frac_genes_r_gt_0.3": 0.1654
+    "per_gene_pearson_median": 0.17792769009616707,
+    "per_gene_spearman_median": 0.2234078676444027,
+    "per_patient_pearson_median": 0.7703497694321638,
+    "per_patient_spearman_median": 0.8117786352142488,
+    "per_gene_rmse_median": 12.77035928923408,
+    "per_gene_r2_median": -0.05270100333821648,
+    "r2_global": 0.423380225591959,
+    "frac_genes_r_gt_0.3": 0.1848
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.2148838230933363,
-    "per_gene_spearman_median": 0.21383520572192322,
-    "per_patient_pearson_median": 0.8429032980088085,
-    "per_patient_spearman_median": 0.8142718319198212,
-    "per_gene_rmse_median": 1.1434871589976001,
-    "per_gene_r2_median": 0.030509978158222484,
-    "r2_global": 0.6785780283301689,
-    "frac_genes_r_gt_0.3": 0.2366
+    "per_gene_pearson_median": 0.22788964198390002,
+    "per_gene_spearman_median": 0.2234078676444027,
+    "per_patient_pearson_median": 0.845686485289876,
+    "per_patient_spearman_median": 0.8117534095160612,
+    "per_gene_rmse_median": 1.1400641425338325,
+    "per_gene_r2_median": 0.034410847673921385,
+    "r2_global": 0.6799378693466689,
+    "frac_genes_r_gt_0.3": 0.2836
    },
    "model_z": {
-    "per_gene_pearson_median": 0.2148838130717669,
-    "per_gene_spearman_median": 0.21383520572192322,
-    "per_patient_pearson_median": 0.23428363538518746,
-    "per_patient_spearman_median": 0.24252972027500952,
-    "per_gene_rmse_median": 0.9882059806901158,
-    "per_gene_r2_median": 0.03050998514804798,
-    "r2_global": 0.04777828137133566,
-    "frac_genes_r_gt_0.3": 0.2366
+    "per_gene_pearson_median": 0.22788964159173541,
+    "per_gene_spearman_median": 0.2234078676444027,
+    "per_patient_pearson_median": 0.279549099142874,
+    "per_patient_spearman_median": 0.27865589411292346,
+    "per_gene_rmse_median": 0.9854871981302934,
+    "per_gene_r2_median": 0.034410846367219916,
+    "r2_global": 0.05205302706873194,
+    "frac_genes_r_gt_0.3": 0.2836
    }
   },
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.2642487090199272,
-    "per_gene_spearman_median": 0.20492721164613661,
-    "per_patient_pearson_median": 0.925227346739482,
-    "per_patient_spearman_median": 0.9253707551330359,
-    "per_gene_rmse_median": 0.11940107716035529,
-    "per_gene_r2_median": 0.031283792759410955,
-    "r2_global": 0.7890784817493071,
-    "frac_genes_r_gt_0.3": 0.4202
+    "per_gene_pearson_median": 0.2764708495877427,
+    "per_gene_spearman_median": 0.2154101795325651,
+    "per_patient_pearson_median": 0.924821071005844,
+    "per_patient_spearman_median": 0.9218472477402203,
+    "per_gene_rmse_median": 0.11877160070817144,
+    "per_gene_r2_median": 0.04220261795438868,
+    "r2_global": 0.7912180445790613,
+    "frac_genes_r_gt_0.3": 0.4454
    },
    "model_z": {
-    "per_gene_pearson_median": 0.2637595665147243,
-    "per_gene_spearman_median": 0.20492721164613661,
-    "per_patient_pearson_median": 0.211556343753594,
-    "per_patient_spearman_median": 0.20880220525640877,
-    "per_gene_rmse_median": 1.0049232024141683,
-    "per_gene_r2_median": 0.049232703323570104,
-    "r2_global": 0.06892131418617631,
-    "frac_genes_r_gt_0.3": 0.4156
+    "per_gene_pearson_median": 0.2724423594183424,
+    "per_gene_spearman_median": 0.2154101795325651,
+    "per_patient_pearson_median": 0.25643295510399744,
+    "per_patient_spearman_median": 0.27216842360587956,
+    "per_gene_rmse_median": 0.9995529565460477,
+    "per_gene_r2_median": 0.055333490192058465,
+    "r2_global": 0.07759468763036881,
+    "frac_genes_r_gt_0.3": 0.4346
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.20887774758142758,
-    "per_gene_spearman_median": 0.1620055629808908,
-    "per_patient_pearson_median": 0.9120562326932609,
-    "per_patient_spearman_median": 0.9015509405302,
-    "per_gene_rmse_median": 0.1139502825347324,
-    "per_gene_r2_median": 0.008860916692692122,
-    "r2_global": 0.7664213898007355,
-    "frac_genes_r_gt_0.3": 0.3028
+    "per_gene_pearson_median": 0.22135466844657006,
+    "per_gene_spearman_median": 0.1765921323555973,
+    "per_patient_pearson_median": 0.9098537179404578,
+    "per_patient_spearman_median": 0.9000832015329401,
+    "per_gene_rmse_median": 0.11330348538414126,
+    "per_gene_r2_median": 0.01039596830982914,
+    "r2_global": 0.7676826889111452,
+    "frac_genes_r_gt_0.3": 0.3266
    },
    "model_z": {
-    "per_gene_pearson_median": 0.20261270406959989,
-    "per_gene_spearman_median": 0.1620055629808908,
-    "per_patient_pearson_median": 0.22147918239079967,
-    "per_patient_spearman_median": 0.2107346306201496,
-    "per_gene_rmse_median": 1.0092676876031406,
-    "per_gene_r2_median": 0.01475202520743929,
-    "r2_global": 0.040518241832823376,
-    "frac_genes_r_gt_0.3": 0.2796
+    "per_gene_pearson_median": 0.21602111522729475,
+    "per_gene_spearman_median": 0.1765921323555973,
+    "per_patient_pearson_median": 0.21744927493998065,
+    "per_patient_spearman_median": 0.2167129771291682,
+    "per_gene_rmse_median": 1.0052488680780862,
+    "per_gene_r2_median": 0.02017640247746011,
+    "r2_global": 0.0480406529993771,
+    "frac_genes_r_gt_0.3": 0.3096
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.2683660533178789,
-    "accuracy": 0.4965212765957447,
-    "auroc_gain_median": 0.5574788145069269,
-    "auroc_loss_median": 0.5891484664041056,
-    "expected_state_per_gene_spearman_median": 0.07396349425864317,
-    "expected_state_per_patient_pearson_median": 0.45024523085378004
+    "balanced_acc_5class_median": 0.2758152173913043,
+    "accuracy": 0.5020404255319149,
+    "auroc_gain_median": 0.5746606334841629,
+    "auroc_loss_median": 0.5941945348600597,
+    "expected_state_per_gene_spearman_median": 0.07309325740921511,
+    "expected_state_per_patient_pearson_median": 0.44449563750237886
    }
   }
  },
  "GEN->CNV+METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.2644195764581451,
-    "per_gene_spearman_median": 0.20532682669463248,
-    "per_patient_pearson_median": 0.9252426368888103,
-    "per_patient_spearman_median": 0.9255308236325943,
-    "per_gene_rmse_median": 0.1194243859397305,
-    "per_gene_r2_median": 0.03196707352134892,
-    "r2_global": 0.7891394113976953,
-    "frac_genes_r_gt_0.3": 0.4198
+    "per_gene_pearson_median": 0.27629756181370557,
+    "per_gene_spearman_median": 0.21493335259906804,
+    "per_patient_pearson_median": 0.9251889837846556,
+    "per_patient_spearman_median": 0.9221184581545683,
+    "per_gene_rmse_median": 0.11883893573587584,
+    "per_gene_r2_median": 0.04169005525651376,
+    "r2_global": 0.7910482090136797,
+    "frac_genes_r_gt_0.3": 0.4446
    },
    "model_z": {
-    "per_gene_pearson_median": 0.2635448677663199,
-    "per_gene_spearman_median": 0.20532682669463248,
-    "per_patient_pearson_median": 0.21471607228553813,
-    "per_patient_spearman_median": 0.21304355188857257,
-    "per_gene_rmse_median": 1.0043868310066741,
-    "per_gene_r2_median": 0.050511071581306466,
-    "r2_global": 0.06993120876280667,
-    "frac_genes_r_gt_0.3": 0.4154
+    "per_gene_pearson_median": 0.271795277576905,
+    "per_gene_spearman_median": 0.21493335259906804,
+    "per_patient_pearson_median": 0.24734417340221954,
+    "per_patient_spearman_median": 0.26698016823496296,
+    "per_gene_rmse_median": 0.9995004960748898,
+    "per_gene_r2_median": 0.05513441039532896,
+    "r2_global": 0.0775348485311812,
+    "frac_genes_r_gt_0.3": 0.432
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.20879290456513216,
-    "per_gene_spearman_median": 0.16179604811617238,
-    "per_patient_pearson_median": 0.9119221688676982,
-    "per_patient_spearman_median": 0.9016591622597409,
-    "per_gene_rmse_median": 0.11384372586065473,
-    "per_gene_r2_median": 0.009389381915306416,
-    "r2_global": 0.7664463323746009,
-    "frac_genes_r_gt_0.3": 0.3026
+    "per_gene_pearson_median": 0.22086255078834682,
+    "per_gene_spearman_median": 0.17648376259798432,
+    "per_patient_pearson_median": 0.9099835235589692,
+    "per_patient_spearman_median": 0.9004748158258491,
+    "per_gene_rmse_median": 0.11331283551145421,
+    "per_gene_r2_median": 0.010769746440414674,
+    "r2_global": 0.7675878202332317,
+    "frac_genes_r_gt_0.3": 0.325
    },
    "model_z": {
-    "per_gene_pearson_median": 0.20271060734803326,
-    "per_gene_spearman_median": 0.16179604811617238,
-    "per_patient_pearson_median": 0.22651238414075553,
-    "per_patient_spearman_median": 0.2131030466213496,
-    "per_gene_rmse_median": 1.0088404141817522,
-    "per_gene_r2_median": 0.01531881644076949,
-    "r2_global": 0.04171967280544653,
-    "frac_genes_r_gt_0.3": 0.2792
+    "per_gene_pearson_median": 0.21537412503447972,
+    "per_gene_spearman_median": 0.17648376259798432,
+    "per_patient_pearson_median": 0.20859241129298856,
+    "per_patient_spearman_median": 0.2096914994023099,
+    "per_gene_rmse_median": 1.0050530531364177,
+    "per_gene_r2_median": 0.020742476348178274,
+    "r2_global": 0.04836021868908802,
+    "frac_genes_r_gt_0.3": 0.3092
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.2680928140486964,
-    "accuracy": 0.4978446808510638,
-    "auroc_gain_median": 0.5575677196366852,
-    "auroc_loss_median": 0.5884502923976608,
-    "expected_state_per_gene_spearman_median": 0.07347758960917278,
-    "expected_state_per_patient_pearson_median": 0.4517092999280846
+    "balanced_acc_5class_median": 0.27545048417689927,
+    "accuracy": 0.5029957446808511,
+    "auroc_gain_median": 0.5741869918699187,
+    "auroc_loss_median": 0.5940028161802355,
+    "expected_state_per_gene_spearman_median": 0.07337618922334954,
+    "expected_state_per_patient_pearson_median": 0.4440970609406414
    }
   }
  },
  "GEN+EXPR->CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.4022323515661524,
-    "accuracy": 0.6043297872340425,
-    "auroc_gain_median": 0.809756216006216,
-    "auroc_loss_median": 0.825527990999587,
-    "expected_state_per_gene_spearman_median": 0.5489500151625287,
-    "expected_state_per_patient_pearson_median": 0.658608732231172
+    "balanced_acc_5class_median": 0.407750814000814,
+    "accuracy": 0.6117085106382979,
+    "auroc_gain_median": 0.8200611888111888,
+    "auroc_loss_median": 0.8429779521197431,
+    "expected_state_per_gene_spearman_median": 0.5550831620306691,
+    "expected_state_per_patient_pearson_median": 0.6638871619081597
    }
   }
  },
  "GEN->CNV+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.17567942571994982,
-    "per_gene_spearman_median": 0.21343062529350143,
-    "per_patient_pearson_median": 0.7784376810713048,
-    "per_patient_spearman_median": 0.8142751700772721,
-    "per_gene_rmse_median": 12.830261196963573,
-    "per_gene_r2_median": -0.06069372285319696,
-    "r2_global": 0.4184990349854677,
-    "frac_genes_r_gt_0.3": 0.1662
+    "per_gene_pearson_median": 0.1781971331176876,
+    "per_gene_spearman_median": 0.22324892533323698,
+    "per_patient_pearson_median": 0.7724464927410797,
+    "per_patient_spearman_median": 0.8122442518170068,
+    "per_gene_rmse_median": 12.77187448199722,
+    "per_gene_r2_median": -0.05284090398414232,
+    "r2_global": 0.42396358899355324,
+    "frac_genes_r_gt_0.3": 0.1844
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.2149373681836474,
-    "per_gene_spearman_median": 0.21343062529350143,
-    "per_patient_pearson_median": 0.8427866509849569,
-    "per_patient_spearman_median": 0.8142358861710092,
-    "per_gene_rmse_median": 1.143243230724646,
-    "per_gene_r2_median": 0.030651903911682155,
-    "r2_global": 0.6785779151562557,
-    "frac_genes_r_gt_0.3": 0.2358
+    "per_gene_pearson_median": 0.2278934914168568,
+    "per_gene_spearman_median": 0.22324892533323698,
+    "per_patient_pearson_median": 0.8458953697800702,
+    "per_patient_spearman_median": 0.8122341568091163,
+    "per_gene_rmse_median": 1.140100581743008,
+    "per_gene_r2_median": 0.03483804240932925,
+    "r2_global": 0.6799690697438485,
+    "frac_genes_r_gt_0.3": 0.284
    },
    "model_z": {
-    "per_gene_pearson_median": 0.21493737575909105,
-    "per_gene_spearman_median": 0.21343062529350143,
-    "per_patient_pearson_median": 0.23615191681650885,
-    "per_patient_spearman_median": 0.23918083163697362,
-    "per_gene_rmse_median": 0.9882190554662073,
-    "per_gene_r2_median": 0.030651910810114646,
-    "r2_global": 0.047759554031258644,
-    "frac_genes_r_gt_0.3": 0.2358
+    "per_gene_pearson_median": 0.22789348438774074,
+    "per_gene_spearman_median": 0.22324892533323698,
+    "per_patient_pearson_median": 0.27991936964679265,
+    "per_patient_spearman_median": 0.27717086092683446,
+    "per_gene_rmse_median": 0.9855159250883274,
+    "per_gene_r2_median": 0.0348380435780416,
+    "r2_global": 0.05219457472182065,
+    "frac_genes_r_gt_0.3": 0.284
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.2681223544008174,
-    "accuracy": 0.4978063829787234,
-    "auroc_gain_median": 0.5577775043337752,
-    "auroc_loss_median": 0.5884502923976609,
-    "expected_state_per_gene_spearman_median": 0.07316298607398743,
-    "expected_state_per_patient_pearson_median": 0.4515764001625189
+    "balanced_acc_5class_median": 0.2755357142857143,
+    "accuracy": 0.5030425531914894,
+    "auroc_gain_median": 0.574134199134199,
+    "auroc_loss_median": 0.5938674812030076,
+    "expected_state_per_gene_spearman_median": 0.07331006274453968,
+    "expected_state_per_patient_pearson_median": 0.44430335572400953
    }
   }
  },
  "GEN->CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.2681134611483059,
-    "accuracy": 0.5002468085106383,
-    "auroc_gain_median": 0.557568025104257,
-    "auroc_loss_median": 0.5881894382960482,
-    "expected_state_per_gene_spearman_median": 0.07336644987288964,
-    "expected_state_per_patient_pearson_median": 0.4511231272559185
+    "balanced_acc_5class_median": 0.27435064935064934,
+    "accuracy": 0.505568085106383,
+    "auroc_gain_median": 0.5746606334841629,
+    "auroc_loss_median": 0.5944911206024502,
+    "expected_state_per_gene_spearman_median": 0.07284502389359179,
+    "expected_state_per_patient_pearson_median": 0.44556696073685975
    }
   }
  },
  "GEN+METH->EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.5504783631039409,
-    "per_gene_spearman_median": 0.6256183847908018,
-    "per_patient_pearson_median": 0.8532122194725615,
-    "per_patient_spearman_median": 0.8865571543758233,
-    "per_gene_rmse_median": 10.770314739390084,
-    "per_gene_r2_median": 0.2080383689617532,
-    "r2_global": 0.39696891529855727,
-    "frac_genes_r_gt_0.3": 0.8874
+    "per_gene_pearson_median": 0.5554644070712941,
+    "per_gene_spearman_median": 0.6300510314431051,
+    "per_patient_pearson_median": 0.8586678884278549,
+    "per_patient_spearman_median": 0.8868206538859897,
+    "per_gene_rmse_median": 10.658881565890894,
+    "per_gene_r2_median": 0.2184718013488507,
+    "r2_global": 0.4640580431721517,
+    "frac_genes_r_gt_0.3": 0.8938
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.6408636793301756,
-    "per_gene_spearman_median": 0.6259103410334529,
-    "per_patient_pearson_median": 0.9018821903921461,
-    "per_patient_spearman_median": 0.8865935547677524,
-    "per_gene_rmse_median": 0.9290121410820826,
-    "per_gene_r2_median": 0.3753825011033011,
-    "r2_global": 0.7943102363563735,
-    "frac_genes_r_gt_0.3": 0.9638
+    "per_gene_pearson_median": 0.6449475378550522,
+    "per_gene_spearman_median": 0.629852255897121,
+    "per_patient_pearson_median": 0.9038821176317,
+    "per_patient_spearman_median": 0.886803634566667,
+    "per_gene_rmse_median": 0.925500826600083,
+    "per_gene_r2_median": 0.3863265011798816,
+    "r2_global": 0.7960732497134053,
+    "frac_genes_r_gt_0.3": 0.9664
    },
    "model_z": {
-    "per_gene_pearson_median": 0.640863670463522,
-    "per_gene_spearman_median": 0.6259103410334529,
-    "per_patient_pearson_median": 0.6134338297755064,
-    "per_patient_spearman_median": 0.6042292815611713,
-    "per_gene_rmse_median": 0.7951750250476896,
-    "per_gene_r2_median": 0.3753825127568795,
-    "r2_global": 0.36983499916526175,
-    "frac_genes_r_gt_0.3": 0.9638
+    "per_gene_pearson_median": 0.6449475389289543,
+    "per_gene_spearman_median": 0.629852255897121,
+    "per_patient_pearson_median": 0.6273193106691705,
+    "per_patient_spearman_median": 0.6184566090422644,
+    "per_gene_rmse_median": 0.7927616488301913,
+    "per_gene_r2_median": 0.3863264902201421,
+    "r2_global": 0.3762182944920739,
+    "frac_genes_r_gt_0.3": 0.9664
    }
   }
  },
  "GEN+EXPR->METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.653274049820076,
-    "per_gene_spearman_median": 0.6338980601813387,
-    "per_patient_pearson_median": 0.943860163073918,
-    "per_patient_spearman_median": 0.9433043818056905,
-    "per_gene_rmse_median": 0.09054042581116167,
-    "per_gene_r2_median": 0.39219432812249794,
-    "r2_global": 0.8662204681031151,
-    "frac_genes_r_gt_0.3": 0.9712
+    "per_gene_pearson_median": 0.6615050233439392,
+    "per_gene_spearman_median": 0.6419246468952065,
+    "per_patient_pearson_median": 0.9432927043556489,
+    "per_patient_spearman_median": 0.943519857125301,
+    "per_gene_rmse_median": 0.08966000865279299,
+    "per_gene_r2_median": 0.40641224616171445,
+    "r2_global": 0.8688568863227654,
+    "frac_genes_r_gt_0.3": 0.9738
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6522657984612281,
-    "per_gene_spearman_median": 0.6338980601813387,
-    "per_patient_pearson_median": 0.5632488300799023,
-    "per_patient_spearman_median": 0.5703856521840879,
-    "per_gene_rmse_median": 0.7971897438629485,
-    "per_gene_r2_median": 0.4004688941856222,
-    "r2_global": 0.404054351912812,
-    "frac_genes_r_gt_0.3": 0.977
+    "per_gene_pearson_median": 0.6608701497449143,
+    "per_gene_spearman_median": 0.6419246468952065,
+    "per_patient_pearson_median": 0.5664275289142859,
+    "per_patient_spearman_median": 0.5773843549949766,
+    "per_gene_rmse_median": 0.7892381990583757,
+    "per_gene_r2_median": 0.4125784272665235,
+    "r2_global": 0.41381567250027695,
+    "frac_genes_r_gt_0.3": 0.9776
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6139299344752511,
-    "per_gene_spearman_median": 0.5884983563920095,
-    "per_patient_pearson_median": 0.9345250568317595,
-    "per_patient_spearman_median": 0.9247927463266787,
-    "per_gene_rmse_median": 0.08990152425866746,
-    "per_gene_r2_median": 0.3399670624262391,
-    "r2_global": 0.8449260823869366,
-    "frac_genes_r_gt_0.3": 0.9342
+    "per_gene_pearson_median": 0.6250786797665997,
+    "per_gene_spearman_median": 0.5993281075027995,
+    "per_patient_pearson_median": 0.9351024342664109,
+    "per_patient_spearman_median": 0.928252109906893,
+    "per_gene_rmse_median": 0.0890192093485814,
+    "per_gene_r2_median": 0.35240252149377715,
+    "r2_global": 0.8482840478783216,
+    "frac_genes_r_gt_0.3": 0.941
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6093781263508793,
-    "per_gene_spearman_median": 0.5884983563920095,
-    "per_patient_pearson_median": 0.5356443012415503,
-    "per_patient_spearman_median": 0.535995877697707,
-    "per_gene_rmse_median": 0.823834969066173,
-    "per_gene_r2_median": 0.34089032745544545,
-    "r2_global": 0.3433693174292761,
-    "frac_genes_r_gt_0.3": 0.9354
+    "per_gene_pearson_median": 0.6202857413845975,
+    "per_gene_spearman_median": 0.5993281075027995,
+    "per_patient_pearson_median": 0.5514307568182606,
+    "per_patient_spearman_median": 0.5523617485394967,
+    "per_gene_rmse_median": 0.8155383793297422,
+    "per_gene_r2_median": 0.3563997819464898,
+    "r2_global": 0.35575770616651015,
+    "frac_genes_r_gt_0.3": 0.9432
    }
   }
  },
  "GEN->METH+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.1757109978726387,
-    "per_gene_spearman_median": 0.21356789365314455,
-    "per_patient_pearson_median": 0.7783812611339762,
-    "per_patient_spearman_median": 0.8142887172075939,
-    "per_gene_rmse_median": 12.83230286394915,
-    "per_gene_r2_median": -0.06058861709126129,
-    "r2_global": 0.4188123244842893,
-    "frac_genes_r_gt_0.3": 0.166
+    "per_gene_pearson_median": 0.1779186468306709,
+    "per_gene_spearman_median": 0.22307232447831418,
+    "per_patient_pearson_median": 0.7724304540510896,
+    "per_patient_spearman_median": 0.8123148613802988,
+    "per_gene_rmse_median": 12.772873726153076,
+    "per_gene_r2_median": -0.05316071649499654,
+    "r2_global": 0.4241001508778429,
+    "frac_genes_r_gt_0.3": 0.184
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.2150405164719688,
-    "per_gene_spearman_median": 0.21356789365314455,
-    "per_patient_pearson_median": 0.8427730970920635,
-    "per_patient_spearman_median": 0.8142494602077273,
-    "per_gene_rmse_median": 1.1435117192852642,
-    "per_gene_r2_median": 0.030579820848083805,
-    "r2_global": 0.6785799836656596,
-    "frac_genes_r_gt_0.3": 0.236
+    "per_gene_pearson_median": 0.2278793194296193,
+    "per_gene_spearman_median": 0.22307232447831418,
+    "per_patient_pearson_median": 0.8458309571722585,
+    "per_patient_spearman_median": 0.8123047451935977,
+    "per_gene_rmse_median": 1.1400278004495565,
+    "per_gene_r2_median": 0.03482390906789351,
+    "r2_global": 0.679977085394987,
+    "frac_genes_r_gt_0.3": 0.2838
    },
    "model_z": {
-    "per_gene_pearson_median": 0.2150405232455278,
-    "per_gene_spearman_median": 0.21356789365314455,
-    "per_patient_pearson_median": 0.23706359204167357,
-    "per_patient_spearman_median": 0.23862578615875846,
-    "per_gene_rmse_median": 0.988137808256779,
-    "per_gene_r2_median": 0.03057982637670298,
-    "r2_global": 0.04777067675088631,
-    "frac_genes_r_gt_0.3": 0.236
+    "per_gene_pearson_median": 0.22787932130022925,
+    "per_gene_spearman_median": 0.22307232447831418,
+    "per_patient_pearson_median": 0.27873422964535965,
+    "per_patient_spearman_median": 0.27712335566093427,
+    "per_gene_rmse_median": 0.9854774526948044,
+    "per_gene_r2_median": 0.034823896082546546,
+    "r2_global": 0.052209376935085094,
+    "frac_genes_r_gt_0.3": 0.2838
    }
   },
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.2643009289594437,
-    "per_gene_spearman_median": 0.20511505255933243,
-    "per_patient_pearson_median": 0.925229123132828,
-    "per_patient_spearman_median": 0.9254849151124718,
-    "per_gene_rmse_median": 0.1194472450926351,
-    "per_gene_r2_median": 0.031794346725448175,
-    "r2_global": 0.7891217361952717,
-    "frac_genes_r_gt_0.3": 0.4196
+    "per_gene_pearson_median": 0.2759318405883586,
+    "per_gene_spearman_median": 0.21509951956074125,
+    "per_patient_pearson_median": 0.9250815587663461,
+    "per_patient_spearman_median": 0.9220434849834522,
+    "per_gene_rmse_median": 0.11886022508527147,
+    "per_gene_r2_median": 0.04146248800092284,
+    "r2_global": 0.7910337382743051,
+    "frac_genes_r_gt_0.3": 0.4436
    },
    "model_z": {
-    "per_gene_pearson_median": 0.2631395461030792,
-    "per_gene_spearman_median": 0.20511505255933243,
-    "per_patient_pearson_median": 0.21444458920348802,
-    "per_patient_spearman_median": 0.21181421985099896,
-    "per_gene_rmse_median": 1.0044650330915508,
-    "per_gene_r2_median": 0.05017096694001427,
-    "r2_global": 0.06970496258646741,
-    "frac_genes_r_gt_0.3": 0.4146
+    "per_gene_pearson_median": 0.2715270659020631,
+    "per_gene_spearman_median": 0.21509951956074125,
+    "per_patient_pearson_median": 0.2502657239312909,
+    "per_patient_spearman_median": 0.2686346142524546,
+    "per_gene_rmse_median": 0.9996705772047616,
+    "per_gene_r2_median": 0.055146984274057675,
+    "r2_global": 0.0773241939850039,
+    "frac_genes_r_gt_0.3": 0.4316
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.2084581653638175,
-    "per_gene_spearman_median": 0.16207058483545858,
-    "per_patient_pearson_median": 0.9119307896674319,
-    "per_patient_spearman_median": 0.9016959480452147,
-    "per_gene_rmse_median": 0.11384268692593535,
-    "per_gene_r2_median": 0.009307346853813903,
-    "r2_global": 0.7664403262050608,
-    "frac_genes_r_gt_0.3": 0.3018
+    "per_gene_pearson_median": 0.22035876655533398,
+    "per_gene_spearman_median": 0.17626702308275838,
+    "per_patient_pearson_median": 0.9100782512961281,
+    "per_patient_spearman_median": 0.9003877161875551,
+    "per_gene_rmse_median": 0.113316916476664,
+    "per_gene_r2_median": 0.010715754422608637,
+    "r2_global": 0.7675687910577983,
+    "frac_genes_r_gt_0.3": 0.3242
    },
    "model_z": {
-    "per_gene_pearson_median": 0.202394479870181,
-    "per_gene_spearman_median": 0.16207058483545858,
-    "per_patient_pearson_median": 0.22632881195068943,
-    "per_patient_spearman_median": 0.21395649723993465,
-    "per_gene_rmse_median": 1.0088818753273563,
-    "per_gene_r2_median": 0.01537489311216167,
-    "r2_global": 0.0415183850375479,
-    "frac_genes_r_gt_0.3": 0.2792
+    "per_gene_pearson_median": 0.2150568897969572,
+    "per_gene_spearman_median": 0.17626702308275838,
+    "per_patient_pearson_median": 0.21077110359591072,
+    "per_patient_spearman_median": 0.21232110889975603,
+    "per_gene_rmse_median": 1.005141267800244,
+    "per_gene_r2_median": 0.020724956165767472,
+    "r2_global": 0.04814688249989596,
+    "frac_genes_r_gt_0.3": 0.3086
    }
   }
  },
  "GEN->METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.264492419008416,
-    "per_gene_spearman_median": 0.20527399487049813,
-    "per_patient_pearson_median": 0.9253291525837426,
-    "per_patient_spearman_median": 0.9256921874473134,
-    "per_gene_rmse_median": 0.11946713878179846,
-    "per_gene_r2_median": 0.03303192620997847,
-    "r2_global": 0.7891769697169844,
-    "frac_genes_r_gt_0.3": 0.419
+    "per_gene_pearson_median": 0.275209292384925,
+    "per_gene_spearman_median": 0.21489722934653038,
+    "per_patient_pearson_median": 0.9258799130840907,
+    "per_patient_spearman_median": 0.9226484244855556,
+    "per_gene_rmse_median": 0.11880784593677432,
+    "per_gene_r2_median": 0.04157302057798118,
+    "r2_global": 0.7909198935903221,
+    "frac_genes_r_gt_0.3": 0.443
    },
    "model_z": {
-    "per_gene_pearson_median": 0.2626260337312567,
-    "per_gene_spearman_median": 0.20527399487049813,
-    "per_patient_pearson_median": 0.22826762195416855,
-    "per_patient_spearman_median": 0.2169029761824877,
-    "per_gene_rmse_median": 1.0036086208582555,
-    "per_gene_r2_median": 0.052002996845884,
-    "r2_global": 0.07131891936584178,
-    "frac_genes_r_gt_0.3": 0.4156
+    "per_gene_pearson_median": 0.27077157005985514,
+    "per_gene_spearman_median": 0.21489722934653038,
+    "per_patient_pearson_median": 0.24392563612987123,
+    "per_patient_spearman_median": 0.2500802818093365,
+    "per_gene_rmse_median": 0.9989363322604708,
+    "per_gene_r2_median": 0.05603462804521153,
+    "r2_global": 0.07815269904638278,
+    "frac_genes_r_gt_0.3": 0.4298
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.2084385675476479,
-    "per_gene_spearman_median": 0.16212838203951885,
-    "per_patient_pearson_median": 0.9119616278485159,
-    "per_patient_spearman_median": 0.9021188958490101,
-    "per_gene_rmse_median": 0.1137506666652063,
-    "per_gene_r2_median": 0.010328552848049455,
-    "r2_global": 0.7664647712814121,
-    "frac_genes_r_gt_0.3": 0.3018
+    "per_gene_pearson_median": 0.21996144365030096,
+    "per_gene_spearman_median": 0.17562073408265994,
+    "per_patient_pearson_median": 0.9099617964735376,
+    "per_patient_spearman_median": 0.9009085290568764,
+    "per_gene_rmse_median": 0.11334537266165612,
+    "per_gene_r2_median": 0.011492981774083255,
+    "r2_global": 0.7676109602529054,
+    "frac_genes_r_gt_0.3": 0.3238
    },
    "model_z": {
-    "per_gene_pearson_median": 0.20184879766640673,
-    "per_gene_spearman_median": 0.16212838203951885,
-    "per_patient_pearson_median": 0.2215846826813079,
-    "per_patient_spearman_median": 0.22009030554717757,
-    "per_gene_rmse_median": 1.0079688476583186,
-    "per_gene_r2_median": 0.017251941898594803,
-    "r2_global": 0.04366132444504234,
-    "frac_genes_r_gt_0.3": 0.2774
+    "per_gene_pearson_median": 0.21449604413086137,
+    "per_gene_spearman_median": 0.17562073408265994,
+    "per_patient_pearson_median": 0.21501853544635452,
+    "per_patient_spearman_median": 0.20719077413400117,
+    "per_gene_rmse_median": 1.0044415388867272,
+    "per_gene_r2_median": 0.022185636164512246,
+    "r2_global": 0.04963938792090694,
+    "frac_genes_r_gt_0.3": 0.3088
    }
   }
  },
  "GEN->EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.17478035228480254,
-    "per_gene_spearman_median": 0.21305532824192436,
-    "per_patient_pearson_median": 0.7802788684255886,
-    "per_patient_spearman_median": 0.8140713686525223,
-    "per_gene_rmse_median": 12.842730357182006,
-    "per_gene_r2_median": -0.0623632967737312,
-    "r2_global": 0.4188461319857604,
-    "frac_genes_r_gt_0.3": 0.1664
+    "per_gene_pearson_median": 0.17780134798985137,
+    "per_gene_spearman_median": 0.22273597514720225,
+    "per_patient_pearson_median": 0.7760419257516145,
+    "per_patient_spearman_median": 0.8127019719392921,
+    "per_gene_rmse_median": 12.778702587468846,
+    "per_gene_r2_median": -0.05385688818330636,
+    "r2_global": 0.42483942398197316,
+    "frac_genes_r_gt_0.3": 0.1834
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.2140358346959434,
-    "per_gene_spearman_median": 0.21305532824192436,
-    "per_patient_pearson_median": 0.8430603793271612,
-    "per_patient_spearman_median": 0.8140320183791913,
-    "per_gene_rmse_median": 1.1436011156829073,
-    "per_gene_r2_median": 0.030528676333595517,
-    "r2_global": 0.6785173807205778,
-    "frac_genes_r_gt_0.3": 0.233
+    "per_gene_pearson_median": 0.227952172870611,
+    "per_gene_spearman_median": 0.22273597514720225,
+    "per_patient_pearson_median": 0.8461650756558258,
+    "per_patient_spearman_median": 0.8125674217260339,
+    "per_gene_rmse_median": 1.1393856103421627,
+    "per_gene_r2_median": 0.03500625447845401,
+    "r2_global": 0.6800001154390862,
+    "frac_genes_r_gt_0.3": 0.2818
    },
    "model_z": {
-    "per_gene_pearson_median": 0.21403580993446525,
-    "per_gene_spearman_median": 0.21305532824192436,
-    "per_patient_pearson_median": 0.2336170466770893,
-    "per_patient_spearman_median": 0.23838084843397345,
-    "per_gene_rmse_median": 0.9882307769331047,
-    "per_gene_r2_median": 0.03052867214618682,
-    "r2_global": 0.04749369747967169,
-    "frac_genes_r_gt_0.3": 0.233
+    "per_gene_pearson_median": 0.22795217211059632,
+    "per_gene_spearman_median": 0.22273597514720225,
+    "per_patient_pearson_median": 0.2735740223833947,
+    "per_patient_spearman_median": 0.27384185242567405,
+    "per_gene_rmse_median": 0.9856472890973949,
+    "per_gene_r2_median": 0.03500626552077246,
+    "r2_global": 0.052361242094174254,
+    "frac_genes_r_gt_0.3": 0.2818
    }
   }
  },
@@ -815,53 +815,53 @@
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6227106227106227,
-    "auprc_median": 0.1160305944055944,
-    "auprc_lift_median": 2.278931778639381,
-    "balanced_acc_median": 0.5280898876404494
+    "auroc_median": 0.6108374384236454,
+    "auprc_median": 0.11634632402392836,
+    "auprc_lift_median": 2.331349206349206,
+    "balanced_acc_median": 0.5384615384615384
    }
   }
  },
  "CNV+METH->GEN+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.525924168807546,
-    "per_gene_spearman_median": 0.6073044949364534,
-    "per_patient_pearson_median": 0.829122132893209,
-    "per_patient_spearman_median": 0.8701955556172289,
-    "per_gene_rmse_median": 11.560112624228745,
-    "per_gene_r2_median": 0.11549041936392829,
-    "r2_global": -2.4284041654845265,
-    "frac_genes_r_gt_0.3": 0.8642
+    "per_gene_pearson_median": 0.5341085054858414,
+    "per_gene_spearman_median": 0.6182205685799949,
+    "per_patient_pearson_median": 0.8375446521197577,
+    "per_patient_spearman_median": 0.8755796781235738,
+    "per_gene_rmse_median": 11.354886470747637,
+    "per_gene_r2_median": 0.13860819992754858,
+    "r2_global": -2.071899672361307,
+    "frac_genes_r_gt_0.3": 0.8694
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.6211179025488702,
-    "per_gene_spearman_median": 0.6064385410468931,
-    "per_patient_pearson_median": 0.8931997926751253,
-    "per_patient_spearman_median": 0.8701793955555301,
-    "per_gene_rmse_median": 0.9761878248407074,
-    "per_gene_r2_median": 0.30249694193556725,
-    "r2_global": 0.7679506822033066,
-    "frac_genes_r_gt_0.3": 0.9584
+    "per_gene_pearson_median": 0.6317179521135649,
+    "per_gene_spearman_median": 0.6182473495642289,
+    "per_patient_pearson_median": 0.8946934241782534,
+    "per_patient_spearman_median": 0.8755203929729869,
+    "per_gene_rmse_median": 0.9630001085683444,
+    "per_gene_r2_median": 0.32671428209280634,
+    "r2_global": 0.775354085317526,
+    "frac_genes_r_gt_0.3": 0.9618
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6211179032329772,
-    "per_gene_spearman_median": 0.6064385410468931,
-    "per_patient_pearson_median": 0.6092824978093658,
-    "per_patient_spearman_median": 0.6028246681129867,
-    "per_gene_rmse_median": 0.8418785423009858,
-    "per_gene_r2_median": 0.3024969323556417,
-    "r2_global": 0.2971715863903316,
-    "frac_genes_r_gt_0.3": 0.9584
+    "per_gene_pearson_median": 0.631717946267212,
+    "per_gene_spearman_median": 0.6182473495642289,
+    "per_patient_pearson_median": 0.6126313326539472,
+    "per_patient_spearman_median": 0.6066471044971594,
+    "per_gene_rmse_median": 0.8252804993815144,
+    "per_gene_r2_median": 0.3267142731769975,
+    "r2_global": 0.31933033681594414,
+    "frac_genes_r_gt_0.3": 0.9618
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6105263157894737,
-    "auprc_median": 0.10916279667189199,
-    "auprc_lift_median": 2.2184001553640744,
-    "balanced_acc_median": 0.5056179775280899
+    "auroc_median": 0.6222222222222222,
+    "auprc_median": 0.11647055218483789,
+    "auprc_lift_median": 2.209331920903955,
+    "balanced_acc_median": 0.5164835164835165
    }
   }
  },
@@ -869,151 +869,151 @@
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6119298245614034,
-    "auprc_median": 0.10927041499330656,
-    "auprc_lift_median": 2.210155163853029,
-    "balanced_acc_median": 0.5056179775280899
+    "auroc_median": 0.6223316912972086,
+    "auprc_median": 0.11640091608331171,
+    "auprc_lift_median": 2.1902,
+    "balanced_acc_median": 0.5164835164835165
    }
   }
  },
  "CNV+EXPR->GEN+METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6397777196869414,
-    "per_gene_spearman_median": 0.6231911281291767,
-    "per_patient_pearson_median": 0.9379957323090342,
-    "per_patient_spearman_median": 0.9357697468859643,
-    "per_gene_rmse_median": 0.09406282652482614,
-    "per_gene_r2_median": 0.3460361616986204,
-    "r2_global": 0.8552376048902669,
-    "frac_genes_r_gt_0.3": 0.9676
+    "per_gene_pearson_median": 0.6496009365390183,
+    "per_gene_spearman_median": 0.6376548784452551,
+    "per_patient_pearson_median": 0.9378857065555629,
+    "per_patient_spearman_median": 0.9361552050475457,
+    "per_gene_rmse_median": 0.09230646071430886,
+    "per_gene_r2_median": 0.36775998763670864,
+    "r2_global": 0.8605777114255957,
+    "frac_genes_r_gt_0.3": 0.9708
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6412181672989834,
-    "per_gene_spearman_median": 0.6231911281291767,
-    "per_patient_pearson_median": 0.548525344778168,
-    "per_patient_spearman_median": 0.556743371024929,
-    "per_gene_rmse_median": 0.8316236725073929,
-    "per_gene_r2_median": 0.3483214668284684,
-    "r2_global": 0.35100285049287705,
-    "frac_genes_r_gt_0.3": 0.9744
+    "per_gene_pearson_median": 0.6520286845673877,
+    "per_gene_spearman_median": 0.6376548784452551,
+    "per_patient_pearson_median": 0.563598934032522,
+    "per_patient_spearman_median": 0.5660615450215178,
+    "per_gene_rmse_median": 0.8153853814527487,
+    "per_gene_r2_median": 0.3704783579924448,
+    "r2_global": 0.37324440474751663,
+    "frac_genes_r_gt_0.3": 0.9742
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6022376068639301,
-    "per_gene_spearman_median": 0.5785355633421233,
-    "per_patient_pearson_median": 0.925614807088703,
-    "per_patient_spearman_median": 0.9185148273448865,
-    "per_gene_rmse_median": 0.09348784878250503,
-    "per_gene_r2_median": 0.291339101063291,
-    "r2_global": 0.8324333681446012,
-    "frac_genes_r_gt_0.3": 0.9286
+    "per_gene_pearson_median": 0.6117800429086357,
+    "per_gene_spearman_median": 0.5948488241881299,
+    "per_patient_pearson_median": 0.9291156264160887,
+    "per_patient_spearman_median": 0.9217486376328077,
+    "per_gene_rmse_median": 0.09201595412881242,
+    "per_gene_r2_median": 0.3117822890689415,
+    "r2_global": 0.8380659473463214,
+    "frac_genes_r_gt_0.3": 0.9368
    },
    "model_z": {
-    "per_gene_pearson_median": 0.600186527837561,
-    "per_gene_spearman_median": 0.5785355633421233,
-    "per_patient_pearson_median": 0.5316700007621997,
-    "per_patient_spearman_median": 0.5321489473754408,
-    "per_gene_rmse_median": 0.8588740051140276,
-    "per_gene_r2_median": 0.2872236728658981,
-    "r2_global": 0.2882835538224152,
-    "frac_genes_r_gt_0.3": 0.9342
+    "per_gene_pearson_median": 0.6102569033152196,
+    "per_gene_spearman_median": 0.5948488241881299,
+    "per_patient_pearson_median": 0.5470250385020008,
+    "per_patient_spearman_median": 0.5415665709610653,
+    "per_gene_rmse_median": 0.8434307208934944,
+    "per_gene_r2_median": 0.309222003586336,
+    "r2_global": 0.31138586769999477,
+    "frac_genes_r_gt_0.3": 0.9422
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6153846153846154,
-    "auprc_median": 0.10480859010270774,
-    "auprc_lift_median": 2.0782312925170063,
-    "balanced_acc_median": 0.5054347826086957
+    "auroc_median": 0.6133720930232558,
+    "auprc_median": 0.10937562114887697,
+    "auprc_lift_median": 2.140417457305503,
+    "balanced_acc_median": 0.510989010989011
    }
   }
  },
  "CNV->GEN+METH+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.2550918623196645,
-    "per_gene_spearman_median": 0.31065274717335545,
-    "per_patient_pearson_median": 0.788571885623522,
-    "per_patient_spearman_median": 0.8259953335357051,
-    "per_gene_rmse_median": 12.485160992623065,
-    "per_gene_r2_median": -0.019986950247503632,
-    "r2_global": 0.35075273207482227,
-    "frac_genes_r_gt_0.3": 0.39
+    "per_gene_pearson_median": 0.2578954208752613,
+    "per_gene_spearman_median": 0.3190967939983337,
+    "per_patient_pearson_median": 0.792683883117997,
+    "per_patient_spearman_median": 0.8267229839134356,
+    "per_gene_rmse_median": 12.467112138327419,
+    "per_gene_r2_median": -0.01770903863977258,
+    "r2_global": 0.3143574457662912,
+    "frac_genes_r_gt_0.3": 0.3942
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.3166263734768032,
-    "per_gene_spearman_median": 0.31071054437741574,
-    "per_patient_pearson_median": 0.8514700333278489,
-    "per_patient_spearman_median": 0.8259859628525594,
-    "per_gene_rmse_median": 1.1130865922476423,
-    "per_gene_r2_median": 0.07070923733250567,
-    "r2_global": 0.689643320469539,
-    "frac_genes_r_gt_0.3": 0.5474
+    "per_gene_pearson_median": 0.32292614523117,
+    "per_gene_spearman_median": 0.31899721850955465,
+    "per_patient_pearson_median": 0.853990519886306,
+    "per_patient_spearman_median": 0.8266898084873125,
+    "per_gene_rmse_median": 1.1118136932811158,
+    "per_gene_r2_median": 0.07178001681692175,
+    "r2_global": 0.690269104873249,
+    "frac_genes_r_gt_0.3": 0.5676
    },
    "model_z": {
-    "per_gene_pearson_median": 0.31662636876218664,
-    "per_gene_spearman_median": 0.31071054437741574,
-    "per_patient_pearson_median": 0.3072801670321301,
-    "per_patient_spearman_median": 0.3007081310719469,
-    "per_gene_rmse_median": 0.9686312325780269,
-    "per_gene_r2_median": 0.07070924091707448,
-    "r2_global": 0.08849193844880066,
-    "frac_genes_r_gt_0.3": 0.5474
+    "per_gene_pearson_median": 0.32292614519693347,
+    "per_gene_spearman_median": 0.31899721850955465,
+    "per_patient_pearson_median": 0.3443059084766602,
+    "per_patient_spearman_median": 0.3397901142397595,
+    "per_gene_rmse_median": 0.9657873098419787,
+    "per_gene_r2_median": 0.07178002071003498,
+    "r2_global": 0.09007095583394342,
+    "frac_genes_r_gt_0.3": 0.5676
    }
   },
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.36076070479581335,
-    "per_gene_spearman_median": 0.3405194523714915,
-    "per_patient_pearson_median": 0.9275567744340861,
-    "per_patient_spearman_median": 0.9272109397682771,
-    "per_gene_rmse_median": 0.11700030688755617,
-    "per_gene_r2_median": 0.08842877314238284,
-    "r2_global": 0.7986531734600844,
-    "frac_genes_r_gt_0.3": 0.6638
+    "per_gene_pearson_median": 0.3918021525382748,
+    "per_gene_spearman_median": 0.3762525737817433,
+    "per_patient_pearson_median": 0.9306122258495628,
+    "per_patient_spearman_median": 0.9297172646836633,
+    "per_gene_rmse_median": 0.1147723417407308,
+    "per_gene_r2_median": 0.11797100514739806,
+    "r2_global": 0.8056341308889484,
+    "frac_genes_r_gt_0.3": 0.7306
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3636312800175058,
-    "per_gene_spearman_median": 0.3405194523714915,
-    "per_patient_pearson_median": 0.31204465519640817,
-    "per_patient_spearman_median": 0.3223005131068093,
-    "per_gene_rmse_median": 0.982700807048398,
-    "per_gene_r2_median": 0.10047878740254645,
-    "r2_global": 0.11070438897217227,
-    "frac_genes_r_gt_0.3": 0.6738
+    "per_gene_pearson_median": 0.3928448464227375,
+    "per_gene_spearman_median": 0.3762525737817433,
+    "per_patient_pearson_median": 0.3133006790858366,
+    "per_patient_spearman_median": 0.31362949653844185,
+    "per_gene_rmse_median": 0.9656342387028515,
+    "per_gene_r2_median": 0.12928688590892956,
+    "r2_global": 0.13977090064103925,
+    "frac_genes_r_gt_0.3": 0.7408
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.3185398559614381,
-    "per_gene_spearman_median": 0.29931004587653076,
-    "per_patient_pearson_median": 0.9182736783697014,
-    "per_patient_spearman_median": 0.9064700479013337,
-    "per_gene_rmse_median": 0.11176398697817683,
-    "per_gene_r2_median": 0.051928044382593075,
-    "r2_global": 0.7752114041660493,
-    "frac_genes_r_gt_0.3": 0.5472
+    "per_gene_pearson_median": 0.34463903179131533,
+    "per_gene_spearman_median": 0.33380052739948707,
+    "per_patient_pearson_median": 0.9175780664494138,
+    "per_patient_spearman_median": 0.9049128276170976,
+    "per_gene_rmse_median": 0.10974807067437378,
+    "per_gene_r2_median": 0.0779635664132921,
+    "r2_global": 0.7821817552671251,
+    "frac_genes_r_gt_0.3": 0.6206
    },
    "model_z": {
-    "per_gene_pearson_median": 0.31998224275637943,
-    "per_gene_spearman_median": 0.29931004587653076,
-    "per_patient_pearson_median": 0.3156582769462686,
-    "per_patient_spearman_median": 0.3126256070305393,
-    "per_gene_rmse_median": 0.987070936474107,
-    "per_gene_r2_median": 0.0649948855798197,
-    "r2_global": 0.08091038261217776,
-    "frac_genes_r_gt_0.3": 0.557
+    "per_gene_pearson_median": 0.34964072880362473,
+    "per_gene_spearman_median": 0.33380052739948707,
+    "per_patient_pearson_median": 0.31081436905706805,
+    "per_patient_spearman_median": 0.31399885804189986,
+    "per_gene_rmse_median": 0.9717490204199546,
+    "per_gene_r2_median": 0.09001098689005377,
+    "r2_global": 0.10750582512591234,
+    "frac_genes_r_gt_0.3": 0.6334
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.5611111111111111,
-    "auprc_median": 0.08883639259983345,
-    "auprc_lift_median": 1.6484534306273435,
+    "auroc_median": 0.5638888888888889,
+    "auprc_median": 0.08854189288971898,
+    "auprc_lift_median": 1.7084110148790483,
     "balanced_acc_median": 0.5
    }
   }
@@ -1021,54 +1021,54 @@
  "CNV->GEN+METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.3604853492209539,
-    "per_gene_spearman_median": 0.340064299389517,
-    "per_patient_pearson_median": 0.9277031052933726,
-    "per_patient_spearman_median": 0.9271779020997659,
-    "per_gene_rmse_median": 0.11693968573530202,
-    "per_gene_r2_median": 0.08956897254579305,
-    "r2_global": 0.7988396126098792,
-    "frac_genes_r_gt_0.3": 0.6622
+    "per_gene_pearson_median": 0.3911666223512543,
+    "per_gene_spearman_median": 0.3748365422822671,
+    "per_patient_pearson_median": 0.9306905293963003,
+    "per_patient_spearman_median": 0.9297484830818122,
+    "per_gene_rmse_median": 0.11475332936479836,
+    "per_gene_r2_median": 0.11764846768100701,
+    "r2_global": 0.8056803276778498,
+    "frac_genes_r_gt_0.3": 0.729
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3633797169089484,
-    "per_gene_spearman_median": 0.340064299389517,
-    "per_patient_pearson_median": 0.3090614855539392,
-    "per_patient_spearman_median": 0.31958544785797116,
-    "per_gene_rmse_median": 0.9821213568147065,
-    "per_gene_r2_median": 0.10133939094034083,
-    "r2_global": 0.11178398908893905,
-    "frac_genes_r_gt_0.3": 0.6726
+    "per_gene_pearson_median": 0.3918189803033194,
+    "per_gene_spearman_median": 0.3748365422822671,
+    "per_patient_pearson_median": 0.3103979924617143,
+    "per_patient_spearman_median": 0.31120499625367964,
+    "per_gene_rmse_median": 0.9654360343018895,
+    "per_gene_r2_median": 0.12974170731607937,
+    "r2_global": 0.14016101539307624,
+    "frac_genes_r_gt_0.3": 0.7386
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.3178951705036396,
-    "per_gene_spearman_median": 0.2990455844391339,
-    "per_patient_pearson_median": 0.9180640809937897,
-    "per_patient_spearman_median": 0.9060818679388754,
-    "per_gene_rmse_median": 0.11167074187717202,
-    "per_gene_r2_median": 0.052189350071495166,
-    "r2_global": 0.7754290032086225,
-    "frac_genes_r_gt_0.3": 0.5452
+    "per_gene_pearson_median": 0.3433518599494959,
+    "per_gene_spearman_median": 0.3329191200375682,
+    "per_patient_pearson_median": 0.9179265021335148,
+    "per_patient_spearman_median": 0.9047797259397625,
+    "per_gene_rmse_median": 0.10982596381095364,
+    "per_gene_r2_median": 0.07787263420659829,
+    "r2_global": 0.7822442094478955,
+    "frac_genes_r_gt_0.3": 0.6182
    },
    "model_z": {
-    "per_gene_pearson_median": 0.31973836946503453,
-    "per_gene_spearman_median": 0.2990455844391339,
-    "per_patient_pearson_median": 0.3142706431326574,
-    "per_patient_spearman_median": 0.3119613137361197,
-    "per_gene_rmse_median": 0.986260686494317,
-    "per_gene_r2_median": 0.06611926737580831,
-    "r2_global": 0.08202724079468382,
-    "frac_genes_r_gt_0.3": 0.5548
+    "per_gene_pearson_median": 0.34831248139794246,
+    "per_gene_spearman_median": 0.3329191200375682,
+    "per_patient_pearson_median": 0.30891517140033475,
+    "per_patient_spearman_median": 0.3125078195821085,
+    "per_gene_rmse_median": 0.9715869807892216,
+    "per_gene_r2_median": 0.09043591225999897,
+    "r2_global": 0.10788975059805117,
+    "frac_genes_r_gt_0.3": 0.6314
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.5604395604395603,
-    "auprc_median": 0.08595848595848596,
-    "auprc_lift_median": 1.6647979262401322,
+    "auroc_median": 0.5652173913043479,
+    "auprc_median": 0.08478783444816054,
+    "auprc_lift_median": 1.6595576086897297,
     "balanced_acc_median": 0.5
    }
   }
@@ -1077,52 +1077,52 @@
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6157303370786518,
-    "auprc_median": 0.10835534835534835,
-    "auprc_lift_median": 2.0673640368848893,
-    "balanced_acc_median": 0.5
+    "auroc_median": 0.6153846153846153,
+    "auprc_median": 0.11079130408744224,
+    "auprc_lift_median": 2.1644871515679442,
+    "balanced_acc_median": 0.5108695652173914
    }
   }
  },
  "CNV->GEN+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.2550604303440528,
-    "per_gene_spearman_median": 0.310393598420435,
-    "per_patient_pearson_median": 0.7881742929756577,
-    "per_patient_spearman_median": 0.8262790829701421,
-    "per_gene_rmse_median": 12.482865326896146,
-    "per_gene_r2_median": -0.020429357274753035,
-    "r2_global": 0.3516525259195664,
-    "frac_genes_r_gt_0.3": 0.3902
+    "per_gene_pearson_median": 0.257859917255719,
+    "per_gene_spearman_median": 0.31922827085329686,
+    "per_patient_pearson_median": 0.792442441500027,
+    "per_patient_spearman_median": 0.8263734641724169,
+    "per_gene_rmse_median": 12.467490336617544,
+    "per_gene_r2_median": -0.01774856712992834,
+    "r2_global": 0.3222787317037682,
+    "frac_genes_r_gt_0.3": 0.3946
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.31531438195806144,
-    "per_gene_spearman_median": 0.31027706534696387,
-    "per_patient_pearson_median": 0.8511190269121451,
-    "per_patient_spearman_median": 0.826236908517348,
-    "per_gene_rmse_median": 1.1127818781324326,
-    "per_gene_r2_median": 0.07099562482803312,
-    "r2_global": 0.6896914432391972,
-    "frac_genes_r_gt_0.3": 0.5456
+    "per_gene_pearson_median": 0.32273516281384973,
+    "per_gene_spearman_median": 0.3189899938590471,
+    "per_patient_pearson_median": 0.8536383994756128,
+    "per_patient_spearman_median": 0.8263401900875583,
+    "per_gene_rmse_median": 1.1112627661322636,
+    "per_gene_r2_median": 0.07252497292659738,
+    "r2_global": 0.6906110871499751,
+    "frac_genes_r_gt_0.3": 0.5682
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3153143959181989,
-    "per_gene_spearman_median": 0.31027706534696387,
-    "per_patient_pearson_median": 0.3094084402886319,
-    "per_patient_spearman_median": 0.2996090629559588,
-    "per_gene_rmse_median": 0.9684928095424127,
-    "per_gene_r2_median": 0.07099560753946765,
-    "r2_global": 0.08867390570500822,
-    "frac_genes_r_gt_0.3": 0.5456
+    "per_gene_pearson_median": 0.3227351752659766,
+    "per_gene_spearman_median": 0.3189899938590471,
+    "per_patient_pearson_median": 0.3455290252285357,
+    "per_patient_spearman_median": 0.33849209926779694,
+    "per_gene_rmse_median": 0.9655054157291769,
+    "per_gene_r2_median": 0.07252496966024197,
+    "r2_global": 0.09108513274585806,
+    "frac_genes_r_gt_0.3": 0.5682
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.5604395604395603,
-    "auprc_median": 0.08595848595848596,
-    "auprc_lift_median": 1.6647979262401322,
+    "auroc_median": 0.5652173913043479,
+    "auprc_median": 0.08478783444816054,
+    "auprc_lift_median": 1.6595576086897297,
     "balanced_acc_median": 0.5
    }
   }
@@ -1131,9 +1131,9 @@
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.5577485380116959,
-    "auprc_median": 0.08326680695727695,
-    "auprc_lift_median": 1.6344468784227824,
+    "auroc_median": 0.5617977528089888,
+    "auprc_median": 0.08393665158371041,
+    "auprc_lift_median": 1.637542980646429,
     "balanced_acc_median": 0.5
    }
   }
@@ -1141,73 +1141,73 @@
  "METH+EXPR->GEN+CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.4174467150076906,
-    "accuracy": 0.6063957446808511,
-    "auroc_gain_median": 0.8315016103059581,
-    "auroc_loss_median": 0.8321717171717171,
-    "expected_state_per_gene_spearman_median": 0.5713780420918585,
-    "expected_state_per_patient_pearson_median": 0.6616598243287106
+    "balanced_acc_5class_median": 0.4244960768398268,
+    "accuracy": 0.6121489361702128,
+    "auroc_gain_median": 0.8317945075757576,
+    "auroc_loss_median": 0.8343082474443871,
+    "expected_state_per_gene_spearman_median": 0.5748256621535269,
+    "expected_state_per_patient_pearson_median": 0.6735941314496641
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6247191011235955,
-    "auprc_median": 0.11269592476489028,
-    "auprc_lift_median": 2.2049989669957593,
-    "balanced_acc_median": 0.5056179775280899
+    "auroc_median": 0.6224719101123595,
+    "auprc_median": 0.11844456567860823,
+    "auprc_lift_median": 2.35,
+    "balanced_acc_median": 0.5163043478260869
    }
   }
  },
  "METH->GEN+CNV+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.5489183991949462,
-    "per_gene_spearman_median": 0.6313838818047177,
-    "per_patient_pearson_median": 0.8575430047206372,
-    "per_patient_spearman_median": 0.8860115678818843,
-    "per_gene_rmse_median": 10.811558578328931,
-    "per_gene_r2_median": 0.20743056789040976,
-    "r2_global": 0.3775397228228631,
-    "frac_genes_r_gt_0.3": 0.8896
+    "per_gene_pearson_median": 0.5551259148746363,
+    "per_gene_spearman_median": 0.6362894250883533,
+    "per_patient_pearson_median": 0.8654868615555851,
+    "per_patient_spearman_median": 0.8875631870163037,
+    "per_gene_rmse_median": 10.681321257932549,
+    "per_gene_r2_median": 0.21450606119724192,
+    "r2_global": 0.3433737134633006,
+    "frac_genes_r_gt_0.3": 0.8966
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.643845718301901,
-    "per_gene_spearman_median": 0.6308492576671603,
-    "per_patient_pearson_median": 0.906353190034721,
-    "per_patient_spearman_median": 0.8860040682189887,
-    "per_gene_rmse_median": 0.9254287932733345,
-    "per_gene_r2_median": 0.38292960290784483,
-    "r2_global": 0.7961399750473788,
-    "frac_genes_r_gt_0.3": 0.9646
+    "per_gene_pearson_median": 0.6514479174308133,
+    "per_gene_spearman_median": 0.6360799046346133,
+    "per_patient_pearson_median": 0.9058901374616946,
+    "per_patient_spearman_median": 0.8875251710754163,
+    "per_gene_rmse_median": 0.9190508031304825,
+    "per_gene_r2_median": 0.39128704581287116,
+    "r2_global": 0.7984865809303132,
+    "frac_genes_r_gt_0.3": 0.9682
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6438457068076116,
-    "per_gene_spearman_median": 0.6308492576671603,
-    "per_patient_pearson_median": 0.618542273394531,
-    "per_patient_spearman_median": 0.6137412207889918,
-    "per_gene_rmse_median": 0.7918551204653004,
-    "per_gene_r2_median": 0.3829296100300439,
-    "r2_global": 0.3746996969759887,
-    "frac_genes_r_gt_0.3": 0.9646
+    "per_gene_pearson_median": 0.6514479194990996,
+    "per_gene_spearman_median": 0.6360799046346133,
+    "per_patient_pearson_median": 0.6296766507056296,
+    "per_patient_spearman_median": 0.6231293865790857,
+    "per_gene_rmse_median": 0.7885557438803912,
+    "per_gene_r2_median": 0.39128702749443794,
+    "r2_global": 0.38221370616088923,
+    "frac_genes_r_gt_0.3": 0.9682
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.39295889295889297,
-    "accuracy": 0.6171765957446809,
-    "auroc_gain_median": 0.8037460072688343,
-    "auroc_loss_median": 0.8135050871103852,
-    "expected_state_per_gene_spearman_median": 0.5381401938688952,
-    "expected_state_per_patient_pearson_median": 0.6484475738407592
+    "balanced_acc_5class_median": 0.3921440208536983,
+    "accuracy": 0.6212063829787234,
+    "auroc_gain_median": 0.8076436222005843,
+    "auroc_loss_median": 0.8079268292682927,
+    "expected_state_per_gene_spearman_median": 0.5500390195361952,
+    "expected_state_per_patient_pearson_median": 0.6490758888110695
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6270325203252032,
-    "auprc_median": 0.11227631205989165,
-    "auprc_lift_median": 2.181967636413589,
+    "auroc_median": 0.6293604651162791,
+    "auprc_median": 0.11574358974358975,
+    "auprc_lift_median": 2.274598497380756,
     "balanced_acc_median": 0.5
    }
   }
@@ -1215,20 +1215,20 @@
  "METH->GEN+CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.39295889295889297,
-    "accuracy": 0.6164148936170213,
-    "auroc_gain_median": 0.8037330316742082,
-    "auroc_loss_median": 0.8131313131313131,
-    "expected_state_per_gene_spearman_median": 0.5373404200502214,
-    "expected_state_per_patient_pearson_median": 0.6476368054900741
+    "balanced_acc_5class_median": 0.39202980523313,
+    "accuracy": 0.6207787234042553,
+    "auroc_gain_median": 0.8076923076923076,
+    "auroc_loss_median": 0.8079254079254079,
+    "expected_state_per_gene_spearman_median": 0.5495026915801393,
+    "expected_state_per_patient_pearson_median": 0.6468061969301742
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6288998357963875,
-    "auprc_median": 0.11298688237775509,
-    "auprc_lift_median": 2.1631314077262482,
+    "auroc_median": 0.6293604651162791,
+    "auprc_median": 0.11499809103218087,
+    "auprc_lift_median": 2.2914537857363793,
     "balanced_acc_median": 0.5
    }
   }
@@ -1236,64 +1236,64 @@
  "EXPR->GEN+CNV+METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6676070724471554,
-    "per_gene_spearman_median": 0.6533901672506592,
-    "per_patient_pearson_median": 0.9441473468986472,
-    "per_patient_spearman_median": 0.9421020381810608,
-    "per_gene_rmse_median": 0.08855327718745495,
-    "per_gene_r2_median": 0.4113821090213331,
-    "r2_global": 0.8706337442791794,
-    "frac_genes_r_gt_0.3": 0.974
+    "per_gene_pearson_median": 0.6758276912826633,
+    "per_gene_spearman_median": 0.6612144637503161,
+    "per_patient_pearson_median": 0.9438250797936916,
+    "per_patient_spearman_median": 0.9443095736215059,
+    "per_gene_rmse_median": 0.08805608230942302,
+    "per_gene_r2_median": 0.42489527982337044,
+    "r2_global": 0.8729085618895301,
+    "frac_genes_r_gt_0.3": 0.975
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6680885457356072,
-    "per_gene_spearman_median": 0.6533901672506592,
-    "per_patient_pearson_median": 0.571384987030254,
-    "per_patient_spearman_median": 0.5748593972271565,
-    "per_gene_rmse_median": 0.7837347722509262,
-    "per_gene_r2_median": 0.4193361108890408,
-    "r2_global": 0.4240966947474215,
-    "frac_genes_r_gt_0.3": 0.978
+    "per_gene_pearson_median": 0.675506385601859,
+    "per_gene_spearman_median": 0.6612144637503161,
+    "per_patient_pearson_median": 0.5839905934699356,
+    "per_patient_spearman_median": 0.5906136753539044,
+    "per_gene_rmse_median": 0.7771767942622299,
+    "per_gene_r2_median": 0.4309744473563092,
+    "r2_global": 0.43202527959737025,
+    "frac_genes_r_gt_0.3": 0.9796
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6309002475819065,
-    "per_gene_spearman_median": 0.6106491348481017,
-    "per_patient_pearson_median": 0.9349905682638124,
-    "per_patient_spearman_median": 0.9268898233068197,
-    "per_gene_rmse_median": 0.08833592353847351,
-    "per_gene_r2_median": 0.3576225841991599,
-    "r2_global": 0.849457300592874,
-    "frac_genes_r_gt_0.3": 0.939
+    "per_gene_pearson_median": 0.6381376700396808,
+    "per_gene_spearman_median": 0.6197883177401293,
+    "per_patient_pearson_median": 0.9365043486708698,
+    "per_patient_spearman_median": 0.9292300090741658,
+    "per_gene_rmse_median": 0.08782462552487352,
+    "per_gene_r2_median": 0.36909025965105513,
+    "r2_global": 0.852015838270684,
+    "frac_genes_r_gt_0.3": 0.944
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6272182760295532,
-    "per_gene_spearman_median": 0.6106491348481017,
-    "per_patient_pearson_median": 0.5405563163476552,
-    "per_patient_spearman_median": 0.5434555009009132,
-    "per_gene_rmse_median": 0.8108009530162266,
-    "per_gene_r2_median": 0.35978760393624465,
-    "r2_global": 0.36250653689947476,
-    "frac_genes_r_gt_0.3": 0.9412
+    "per_gene_pearson_median": 0.6352288410265257,
+    "per_gene_spearman_median": 0.6197883177401293,
+    "per_patient_pearson_median": 0.5596291010143584,
+    "per_patient_spearman_median": 0.5622225722948762,
+    "per_gene_rmse_median": 0.8047098852833735,
+    "per_gene_r2_median": 0.37079539951836976,
+    "r2_global": 0.37161930927136666,
+    "frac_genes_r_gt_0.3": 0.9488
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.39887352790578595,
-    "accuracy": 0.615,
-    "auroc_gain_median": 0.8134387767363614,
-    "auroc_loss_median": 0.8261153736857061,
-    "expected_state_per_gene_spearman_median": 0.5646569550736507,
-    "expected_state_per_patient_pearson_median": 0.6736765650148694
+    "balanced_acc_5class_median": 0.4059386945900104,
+    "accuracy": 0.6233765957446809,
+    "auroc_gain_median": 0.8218537895927601,
+    "auroc_loss_median": 0.8405538595669877,
+    "expected_state_per_gene_spearman_median": 0.5774846600304526,
+    "expected_state_per_patient_pearson_median": 0.6791095395858823
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.625,
-    "auprc_median": 0.12116948092557848,
-    "auprc_lift_median": 2.2597034875237125,
+    "auroc_median": 0.6263736263736264,
+    "auprc_median": 0.1111111111111111,
+    "auprc_lift_median": 2.171925244958953,
     "balanced_acc_median": 0.5
    }
   }
@@ -1301,20 +1301,20 @@
  "EXPR->GEN+CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.39919948472580047,
-    "accuracy": 0.6142574468085107,
-    "auroc_gain_median": 0.8139386020483581,
-    "auroc_loss_median": 0.8257414539581249,
-    "expected_state_per_gene_spearman_median": 0.5647871824433048,
-    "expected_state_per_patient_pearson_median": 0.6737767596251258
+    "balanced_acc_5class_median": 0.4066117320834302,
+    "accuracy": 0.6227063829787234,
+    "auroc_gain_median": 0.8218687883501858,
+    "auroc_loss_median": 0.840168234198085,
+    "expected_state_per_gene_spearman_median": 0.5769245575725392,
+    "expected_state_per_patient_pearson_median": 0.6777417337849241
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.625,
-    "auprc_median": 0.12065024630541872,
-    "auprc_lift_median": 2.2639000586910316,
+    "auroc_median": 0.6263736263736264,
+    "auprc_median": 0.11061965811965813,
+    "auprc_lift_median": 2.1735026789131267,
     "balanced_acc_median": 0.5
    }
   }
@@ -1324,51 +1324,51 @@
    "native_binary": {
     "n_genes_evaluable": 323,
     "auroc_median": 0.625,
-    "auprc_median": 0.11437282229965157,
-    "auprc_lift_median": 2.2095479410569285,
-    "balanced_acc_median": 0.5056179775280899
+    "auprc_median": 0.11919426306886634,
+    "auprc_lift_median": 2.3264738598442714,
+    "balanced_acc_median": 0.5146520146520146
    }
   }
  },
  "METH->GEN+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.5489160009315774,
-    "per_gene_spearman_median": 0.6312802645647737,
-    "per_patient_pearson_median": 0.8589775607442203,
-    "per_patient_spearman_median": 0.8860003519217445,
-    "per_gene_rmse_median": 10.804610812195179,
-    "per_gene_r2_median": 0.2079190786488338,
-    "r2_global": 0.38284419574138095,
-    "frac_genes_r_gt_0.3": 0.8894
+    "per_gene_pearson_median": 0.5552096976260565,
+    "per_gene_spearman_median": 0.6364996193608966,
+    "per_patient_pearson_median": 0.8667965647716631,
+    "per_patient_spearman_median": 0.8875748690997076,
+    "per_gene_rmse_median": 10.665437152568181,
+    "per_gene_r2_median": 0.21501472923385206,
+    "r2_global": 0.3525153638835493,
+    "frac_genes_r_gt_0.3": 0.8962
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.6439457976590393,
-    "per_gene_spearman_median": 0.6306500063456839,
-    "per_patient_pearson_median": 0.9063426548619737,
-    "per_patient_spearman_median": 0.8859918123131207,
-    "per_gene_rmse_median": 0.925227893356452,
-    "per_gene_r2_median": 0.3829854113137423,
-    "r2_global": 0.7962423431656516,
-    "frac_genes_r_gt_0.3": 0.9646
+    "per_gene_pearson_median": 0.651164130438112,
+    "per_gene_spearman_median": 0.6361153473119792,
+    "per_patient_pearson_median": 0.906097814803947,
+    "per_patient_spearman_median": 0.8875608015248457,
+    "per_gene_rmse_median": 0.918642523477616,
+    "per_gene_r2_median": 0.3921488266889052,
+    "r2_global": 0.7987056782682626,
+    "frac_genes_r_gt_0.3": 0.9682
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6439458006247318,
-    "per_gene_spearman_median": 0.6306500063456839,
-    "per_patient_pearson_median": 0.6180387316660962,
-    "per_patient_spearman_median": 0.6133512712767342,
-    "per_gene_rmse_median": 0.791724027471379,
-    "per_gene_r2_median": 0.3829854042890768,
-    "r2_global": 0.3749546753701939,
-    "frac_genes_r_gt_0.3": 0.9646
+    "per_gene_pearson_median": 0.6511641428443194,
+    "per_gene_spearman_median": 0.6361153473119792,
+    "per_patient_pearson_median": 0.6298894335394258,
+    "per_patient_spearman_median": 0.6235442571087353,
+    "per_gene_rmse_median": 0.7877138773490742,
+    "per_gene_r2_median": 0.39214881424929615,
+    "r2_global": 0.3828752270183142,
+    "frac_genes_r_gt_0.3": 0.9682
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6288998357963875,
-    "auprc_median": 0.11199502927107874,
-    "auprc_lift_median": 2.1631314077262482,
+    "auroc_median": 0.6293604651162791,
+    "auprc_median": 0.11499809103218087,
+    "auprc_lift_median": 2.2914537857363793,
     "balanced_acc_median": 0.5
    }
   }
@@ -1377,9 +1377,9 @@
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6268939393939394,
-    "auprc_median": 0.11325786282682834,
-    "auprc_lift_median": 2.163228006230348,
+    "auroc_median": 0.63003663003663,
+    "auprc_median": 0.11580471028688345,
+    "auprc_lift_median": 2.2897435897435896,
     "balanced_acc_median": 0.5
    }
   }
@@ -1387,54 +1387,54 @@
  "EXPR->GEN+METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.667362619269221,
-    "per_gene_spearman_median": 0.6532456742405086,
-    "per_patient_pearson_median": 0.94423330265125,
-    "per_patient_spearman_median": 0.9421107973541247,
-    "per_gene_rmse_median": 0.08851201863487013,
-    "per_gene_r2_median": 0.41184160714974527,
-    "r2_global": 0.870654165830693,
-    "frac_genes_r_gt_0.3": 0.9734
+    "per_gene_pearson_median": 0.6754661610597276,
+    "per_gene_spearman_median": 0.6609543763320449,
+    "per_patient_pearson_median": 0.9438990647502872,
+    "per_patient_spearman_median": 0.9443227146767157,
+    "per_gene_rmse_median": 0.0880960847489791,
+    "per_gene_r2_median": 0.4248166375711872,
+    "r2_global": 0.8729511620837359,
+    "frac_genes_r_gt_0.3": 0.975
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6677800518496761,
-    "per_gene_spearman_median": 0.6532456742405086,
-    "per_patient_pearson_median": 0.5707135449202109,
-    "per_patient_spearman_median": 0.5743071138122036,
-    "per_gene_rmse_median": 0.7836634685663191,
-    "per_gene_r2_median": 0.4189430101687021,
-    "r2_global": 0.4243426708581711,
-    "frac_genes_r_gt_0.3": 0.9778
+    "per_gene_pearson_median": 0.6753627125234927,
+    "per_gene_spearman_median": 0.6609543763320449,
+    "per_patient_pearson_median": 0.5836298616562869,
+    "per_patient_spearman_median": 0.5903601751753689,
+    "per_gene_rmse_median": 0.7770433399179921,
+    "per_gene_r2_median": 0.4308461715858575,
+    "r2_global": 0.4323672710695612,
+    "frac_genes_r_gt_0.3": 0.9796
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6307584357109557,
-    "per_gene_spearman_median": 0.6102879023227251,
-    "per_patient_pearson_median": 0.935023783953326,
-    "per_patient_spearman_median": 0.9269823191056539,
-    "per_gene_rmse_median": 0.08832197772912834,
-    "per_gene_r2_median": 0.35741321681634347,
-    "r2_global": 0.8495034628628468,
-    "frac_genes_r_gt_0.3": 0.9392
+    "per_gene_pearson_median": 0.6378006333005733,
+    "per_gene_spearman_median": 0.619824440992667,
+    "per_patient_pearson_median": 0.936335420889455,
+    "per_patient_spearman_median": 0.9291507181958264,
+    "per_gene_rmse_median": 0.08779646464271676,
+    "per_gene_r2_median": 0.3690497037482958,
+    "r2_global": 0.852082542364919,
+    "frac_genes_r_gt_0.3": 0.944
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6267888037929091,
-    "per_gene_spearman_median": 0.6102879023227251,
-    "per_patient_pearson_median": 0.5400998052838639,
-    "per_patient_spearman_median": 0.5432270891892333,
-    "per_gene_rmse_median": 0.8108754280646779,
-    "per_gene_r2_median": 0.36031056840363895,
-    "r2_global": 0.36284803423061995,
-    "frac_genes_r_gt_0.3": 0.9412
+    "per_gene_pearson_median": 0.6348626145308633,
+    "per_gene_spearman_median": 0.619824440992667,
+    "per_patient_pearson_median": 0.5594026939312038,
+    "per_patient_spearman_median": 0.5616221078535365,
+    "per_gene_rmse_median": 0.8046890210741107,
+    "per_gene_r2_median": 0.37122282558103026,
+    "r2_global": 0.3720324221796789,
+    "frac_genes_r_gt_0.3": 0.9484
    }
   },
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.625,
-    "auprc_median": 0.12065024630541872,
-    "auprc_lift_median": 2.2639000586910316,
+    "auroc_median": 0.6263736263736264,
+    "auprc_median": 0.11061965811965813,
+    "auprc_lift_median": 2.1735026789131267,
     "balanced_acc_median": 0.5
    }
   }
@@ -1443,9 +1443,9 @@
   "GEN": {
    "native_binary": {
     "n_genes_evaluable": 323,
-    "auroc_median": 0.6304347826086957,
-    "auprc_median": 0.11932190075259157,
-    "auprc_lift_median": 2.2380786362464278,
+    "auroc_median": 0.6315789473684211,
+    "auprc_median": 0.11221746762516155,
+    "auprc_lift_median": 2.1576752801242596,
     "balanced_acc_median": 0.5
    }
   }
@@ -1453,454 +1453,454 @@
  "CNV+METH->EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.525811191959682,
-    "per_gene_spearman_median": 0.6073404772074722,
-    "per_patient_pearson_median": 0.8303928736642503,
-    "per_patient_spearman_median": 0.8704656820944078,
-    "per_gene_rmse_median": 11.520812683776422,
-    "per_gene_r2_median": 0.11656365557025378,
-    "r2_global": -2.3664263646459767,
-    "frac_genes_r_gt_0.3": 0.8642
+    "per_gene_pearson_median": 0.5347379948763662,
+    "per_gene_spearman_median": 0.6184563710124205,
+    "per_patient_pearson_median": 0.8381738426144036,
+    "per_patient_spearman_median": 0.8756639747923745,
+    "per_gene_rmse_median": 11.326835396913133,
+    "per_gene_r2_median": 0.14143322331658098,
+    "r2_global": -1.970217130720446,
+    "frac_genes_r_gt_0.3": 0.8694
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.6209619885782999,
-    "per_gene_spearman_median": 0.6066683524184517,
-    "per_patient_pearson_median": 0.8935074155112065,
-    "per_patient_spearman_median": 0.8704350939085443,
-    "per_gene_rmse_median": 0.9762616723553355,
-    "per_gene_r2_median": 0.3036209927188522,
-    "r2_global": 0.7682470575198748,
-    "frac_genes_r_gt_0.3": 0.9586
+    "per_gene_pearson_median": 0.6314688191689521,
+    "per_gene_spearman_median": 0.6182133439294875,
+    "per_patient_pearson_median": 0.8950873322136854,
+    "per_patient_spearman_median": 0.8756585367659774,
+    "per_gene_rmse_median": 0.9620392257573022,
+    "per_gene_r2_median": 0.32760406425552774,
+    "r2_global": 0.7757007458318972,
+    "frac_genes_r_gt_0.3": 0.9616
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6209619862535226,
-    "per_gene_spearman_median": 0.6066683524184517,
-    "per_patient_pearson_median": 0.6089901316101594,
-    "per_patient_spearman_median": 0.6022989270031871,
-    "per_gene_rmse_median": 0.8413106746546966,
-    "per_gene_r2_median": 0.30362099186088753,
-    "r2_global": 0.29799719080188336,
-    "frac_genes_r_gt_0.3": 0.9586
+    "per_gene_pearson_median": 0.6314688177183885,
+    "per_gene_spearman_median": 0.6182133439294875,
+    "per_patient_pearson_median": 0.6135670493733001,
+    "per_patient_spearman_median": 0.6066587943623518,
+    "per_gene_rmse_median": 0.8249595900010152,
+    "per_gene_r2_median": 0.32760406683177473,
+    "r2_global": 0.32035653980642387,
+    "frac_genes_r_gt_0.3": 0.9616
    }
   }
  },
  "CNV+EXPR->METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6392732527435068,
-    "per_gene_spearman_median": 0.6224975616804538,
-    "per_patient_pearson_median": 0.938031691588693,
-    "per_patient_spearman_median": 0.93581400388612,
-    "per_gene_rmse_median": 0.09400454309539119,
-    "per_gene_r2_median": 0.3467398135876598,
-    "r2_global": 0.8553747704555758,
-    "frac_genes_r_gt_0.3": 0.967
+    "per_gene_pearson_median": 0.6491122005667342,
+    "per_gene_spearman_median": 0.6375898565906875,
+    "per_patient_pearson_median": 0.9381026827830108,
+    "per_patient_spearman_median": 0.936295376357378,
+    "per_gene_rmse_median": 0.0922588853406785,
+    "per_gene_r2_median": 0.3684808361636744,
+    "r2_global": 0.8606830780594489,
+    "frac_genes_r_gt_0.3": 0.9702
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6406654558398687,
-    "per_gene_spearman_median": 0.6224975616804538,
-    "per_patient_pearson_median": 0.548540153329163,
-    "per_patient_spearman_median": 0.5562713937426391,
-    "per_gene_rmse_median": 0.8313267519732188,
-    "per_gene_r2_median": 0.34898463669620167,
-    "r2_global": 0.35187496622450776,
+    "per_gene_pearson_median": 0.6512886385107008,
+    "per_gene_spearman_median": 0.6375898565906875,
+    "per_patient_pearson_median": 0.5635523035021958,
+    "per_patient_spearman_median": 0.5681587264286767,
+    "per_gene_rmse_median": 0.8148509519135354,
+    "per_gene_r2_median": 0.3716490690303786,
+    "r2_global": 0.37396134592088504,
     "frac_genes_r_gt_0.3": 0.9742
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6017226651134364,
-    "per_gene_spearman_median": 0.5782274367698171,
-    "per_patient_pearson_median": 0.9262677045658266,
-    "per_patient_spearman_median": 0.9185740379762009,
-    "per_gene_rmse_median": 0.09345621926606376,
-    "per_gene_r2_median": 0.290944548909105,
-    "r2_global": 0.8325738373962004,
-    "frac_genes_r_gt_0.3": 0.928
+    "per_gene_pearson_median": 0.6112025087545563,
+    "per_gene_spearman_median": 0.5936712061554023,
+    "per_patient_pearson_median": 0.9291314976870135,
+    "per_patient_spearman_median": 0.9216685392394619,
+    "per_gene_rmse_median": 0.09196291414898736,
+    "per_gene_r2_median": 0.3122188709478584,
+    "r2_global": 0.8381658382084531,
+    "frac_genes_r_gt_0.3": 0.9368
    },
    "model_z": {
-    "per_gene_pearson_median": 0.5997743956535674,
-    "per_gene_spearman_median": 0.5782274367698171,
-    "per_patient_pearson_median": 0.5308725223174786,
-    "per_patient_spearman_median": 0.5321030361352033,
-    "per_gene_rmse_median": 0.8586849011608094,
-    "per_gene_r2_median": 0.28790921476103115,
-    "r2_global": 0.289122101038945,
-    "frac_genes_r_gt_0.3": 0.9338
+    "per_gene_pearson_median": 0.6096154322764562,
+    "per_gene_spearman_median": 0.5936712061554023,
+    "per_patient_pearson_median": 0.5465288813316842,
+    "per_patient_spearman_median": 0.5412648191105542,
+    "per_gene_rmse_median": 0.843076017034389,
+    "per_gene_r2_median": 0.3096840718149546,
+    "r2_global": 0.31205339159372414,
+    "frac_genes_r_gt_0.3": 0.9418
    }
   }
  },
  "CNV->METH+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.2550796319116093,
-    "per_gene_spearman_median": 0.31013979698732075,
-    "per_patient_pearson_median": 0.7880969762377386,
-    "per_patient_spearman_median": 0.8262309447704101,
-    "per_gene_rmse_median": 12.483590216794965,
-    "per_gene_r2_median": -0.020505505599260454,
-    "r2_global": 0.35130088972224727,
-    "frac_genes_r_gt_0.3": 0.3898
+    "per_gene_pearson_median": 0.25777867211578914,
+    "per_gene_spearman_median": 0.3193078784813784,
+    "per_patient_pearson_median": 0.792261978986582,
+    "per_patient_spearman_median": 0.8263199115803186,
+    "per_gene_rmse_median": 12.467937663077215,
+    "per_gene_r2_median": -0.01780900971595123,
+    "r2_global": 0.3214160755098596,
+    "frac_genes_r_gt_0.3": 0.3952
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.3153294484278305,
-    "per_gene_spearman_median": 0.31000252862767763,
-    "per_patient_pearson_median": 0.8510699484869053,
-    "per_patient_spearman_median": 0.8261870980660773,
-    "per_gene_rmse_median": 1.1127661336499717,
-    "per_gene_r2_median": 0.0708377274399099,
-    "r2_global": 0.6896660852881716,
-    "frac_genes_r_gt_0.3": 0.5458
+    "per_gene_pearson_median": 0.32279689927974486,
+    "per_gene_spearman_median": 0.3191489361702128,
+    "per_patient_pearson_median": 0.8536544787633331,
+    "per_patient_spearman_median": 0.8262866698778693,
+    "per_gene_rmse_median": 1.1113583354641303,
+    "per_gene_r2_median": 0.07248287826889105,
+    "r2_global": 0.6905700279799818,
+    "frac_genes_r_gt_0.3": 0.5682
    },
    "model_z": {
-    "per_gene_pearson_median": 0.31532945013816366,
-    "per_gene_spearman_median": 0.31000252862767763,
-    "per_patient_pearson_median": 0.30889075535849075,
-    "per_patient_spearman_median": 0.29954388070893284,
-    "per_gene_rmse_median": 0.9685534820693735,
-    "per_gene_r2_median": 0.07083773885391464,
-    "r2_global": 0.08859762055198872,
-    "frac_genes_r_gt_0.3": 0.5458
+    "per_gene_pearson_median": 0.32279689644678244,
+    "per_gene_spearman_median": 0.3191489361702128,
+    "per_patient_pearson_median": 0.3452357520172802,
+    "per_patient_spearman_median": 0.33877343488299816,
+    "per_gene_rmse_median": 0.9656241952593693,
+    "per_gene_r2_median": 0.07248286242546642,
+    "r2_global": 0.09096095904476376,
+    "frac_genes_r_gt_0.3": 0.5682
    }
   },
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.36056976521570716,
-    "per_gene_spearman_median": 0.3398042119712459,
-    "per_patient_pearson_median": 0.927704053132627,
-    "per_patient_spearman_median": 0.927181923587933,
-    "per_gene_rmse_median": 0.11695237948832782,
-    "per_gene_r2_median": 0.08956003854836464,
-    "r2_global": 0.7988210020810563,
-    "frac_genes_r_gt_0.3": 0.6626
+    "per_gene_pearson_median": 0.39119813907465356,
+    "per_gene_spearman_median": 0.3748871148358198,
+    "per_patient_pearson_median": 0.9306899915930873,
+    "per_patient_spearman_median": 0.929737143907654,
+    "per_gene_rmse_median": 0.11475593519660757,
+    "per_gene_r2_median": 0.11750510783897439,
+    "r2_global": 0.8056692525563292,
+    "frac_genes_r_gt_0.3": 0.7292
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3633773150724443,
-    "per_gene_spearman_median": 0.3398042119712459,
-    "per_patient_pearson_median": 0.30902095693677634,
-    "per_patient_spearman_median": 0.31967477572154335,
-    "per_gene_rmse_median": 0.9821188675490531,
-    "per_gene_r2_median": 0.101240332516007,
-    "r2_global": 0.11171540814696457,
-    "frac_genes_r_gt_0.3": 0.6726
+    "per_gene_pearson_median": 0.3918859483069218,
+    "per_gene_spearman_median": 0.3748871148358198,
+    "per_patient_pearson_median": 0.3105444435272815,
+    "per_patient_spearman_median": 0.31411378406634755,
+    "per_gene_rmse_median": 0.96537884051122,
+    "per_gene_r2_median": 0.12969214806988766,
+    "r2_global": 0.14012229409176824,
+    "frac_genes_r_gt_0.3": 0.7386
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.31796356904374934,
-    "per_gene_spearman_median": 0.29894881335115414,
-    "per_patient_pearson_median": 0.9180707663344134,
-    "per_patient_spearman_median": 0.906091088337613,
-    "per_gene_rmse_median": 0.11167829335863827,
-    "per_gene_r2_median": 0.052195570288673,
-    "r2_global": 0.775406369055683,
-    "frac_genes_r_gt_0.3": 0.5454
+    "per_gene_pearson_median": 0.3433810909875687,
+    "per_gene_spearman_median": 0.3331719828053318,
+    "per_patient_pearson_median": 0.9179262282316084,
+    "per_patient_spearman_median": 0.9047913515030837,
+    "per_gene_rmse_median": 0.10982406770523993,
+    "per_gene_r2_median": 0.07789241996945756,
+    "r2_global": 0.7822350330228205,
+    "frac_genes_r_gt_0.3": 0.618
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3197954322658979,
-    "per_gene_spearman_median": 0.29894881335115414,
-    "per_patient_pearson_median": 0.31448248082641417,
-    "per_patient_spearman_median": 0.31332457007082737,
-    "per_gene_rmse_median": 0.986266227399174,
-    "per_gene_r2_median": 0.06601136376911454,
-    "r2_global": 0.08195860440850833,
-    "frac_genes_r_gt_0.3": 0.5548
+    "per_gene_pearson_median": 0.3483509856130954,
+    "per_gene_spearman_median": 0.3331719828053318,
+    "per_patient_pearson_median": 0.3088762556567137,
+    "per_patient_spearman_median": 0.3125114294814588,
+    "per_gene_rmse_median": 0.9716216837518996,
+    "per_gene_r2_median": 0.09041669353568843,
+    "r2_global": 0.10785984290235018,
+    "frac_genes_r_gt_0.3": 0.6316
    }
   }
  },
  "CNV->METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.3592036946348928,
-    "per_gene_spearman_median": 0.339370732940794,
-    "per_patient_pearson_median": 0.9278675895524873,
-    "per_patient_spearman_median": 0.9271454004695419,
-    "per_gene_rmse_median": 0.1168442320031194,
-    "per_gene_r2_median": 0.09110295141043162,
-    "r2_global": 0.7990433748573772,
-    "frac_genes_r_gt_0.3": 0.6596
+    "per_gene_pearson_median": 0.38935478979133276,
+    "per_gene_spearman_median": 0.3730881768594444,
+    "per_patient_pearson_median": 0.9310321453988601,
+    "per_patient_spearman_median": 0.9297165586627982,
+    "per_gene_rmse_median": 0.11473297088423776,
+    "per_gene_r2_median": 0.11806261609352642,
+    "r2_global": 0.8057125143565647,
+    "frac_genes_r_gt_0.3": 0.7232
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3626782960141097,
-    "per_gene_spearman_median": 0.339370732940794,
-    "per_patient_pearson_median": 0.3030693835803894,
-    "per_patient_spearman_median": 0.31628159183266297,
-    "per_gene_rmse_median": 0.9812191180605796,
-    "per_gene_r2_median": 0.10271804578317456,
-    "r2_global": 0.11319387960339888,
-    "frac_genes_r_gt_0.3": 0.67
+    "per_gene_pearson_median": 0.3904932036436486,
+    "per_gene_spearman_median": 0.3730881768594444,
+    "per_patient_pearson_median": 0.3061421285420207,
+    "per_patient_spearman_median": 0.31828036025562967,
+    "per_gene_rmse_median": 0.9651157692533598,
+    "per_gene_r2_median": 0.13046697599218043,
+    "r2_global": 0.14075770560038425,
+    "frac_genes_r_gt_0.3": 0.7346
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.31686395276697027,
-    "per_gene_spearman_median": 0.29895603800166165,
-    "per_patient_pearson_median": 0.9179900869097886,
-    "per_patient_spearman_median": 0.9054483594145881,
-    "per_gene_rmse_median": 0.11160432688420659,
-    "per_gene_r2_median": 0.053628707789378005,
-    "r2_global": 0.7756751046697694,
-    "frac_genes_r_gt_0.3": 0.543
+    "per_gene_pearson_median": 0.3418562470585971,
+    "per_gene_spearman_median": 0.3308962178954593,
+    "per_patient_pearson_median": 0.9184996328217893,
+    "per_patient_spearman_median": 0.9046381260626486,
+    "per_gene_rmse_median": 0.10990307020760871,
+    "per_gene_r2_median": 0.07830906686578382,
+    "r2_global": 0.7823039176888072,
+    "frac_genes_r_gt_0.3": 0.6132
    },
    "model_z": {
-    "per_gene_pearson_median": 0.3193809635155427,
-    "per_gene_spearman_median": 0.29895603800166165,
-    "per_patient_pearson_median": 0.3102059084223936,
-    "per_patient_spearman_median": 0.31239439245376555,
-    "per_gene_rmse_median": 0.9854551321265842,
-    "per_gene_r2_median": 0.06781881262032452,
-    "r2_global": 0.0835531645904285,
-    "frac_genes_r_gt_0.3": 0.5514
+    "per_gene_pearson_median": 0.34631822563201353,
+    "per_gene_spearman_median": 0.3308962178954593,
+    "per_patient_pearson_median": 0.3060697298719626,
+    "per_patient_spearman_median": 0.3106041574577822,
+    "per_gene_rmse_median": 0.9712371157805866,
+    "per_gene_r2_median": 0.09161874985021096,
+    "r2_global": 0.10851626136131909,
+    "frac_genes_r_gt_0.3": 0.6262
    }
   }
  },
  "CNV->EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.25454756380473975,
-    "per_gene_spearman_median": 0.3085965090326809,
-    "per_patient_pearson_median": 0.7890987187656964,
-    "per_patient_spearman_median": 0.8260054728265076,
-    "per_gene_rmse_median": 12.487074532892606,
-    "per_gene_r2_median": -0.020930245729922414,
-    "r2_global": 0.35283593945910585,
-    "frac_genes_r_gt_0.3": 0.3892
+    "per_gene_pearson_median": 0.25834329663500694,
+    "per_gene_spearman_median": 0.3189032980529567,
+    "per_patient_pearson_median": 0.792414063456174,
+    "per_patient_spearman_median": 0.8257026775772776,
+    "per_gene_rmse_median": 12.459842356680355,
+    "per_gene_r2_median": -0.018059390086938132,
+    "r2_global": 0.3332931632628686,
+    "frac_genes_r_gt_0.3": 0.3966
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.3140961551596968,
-    "per_gene_spearman_median": 0.3085016455088066,
-    "per_patient_pearson_median": 0.8517038926550771,
-    "per_patient_spearman_median": 0.8259666388347515,
-    "per_gene_rmse_median": 1.1123799255953006,
-    "per_gene_r2_median": 0.07122017175549794,
-    "r2_global": 0.6897428688487643,
-    "frac_genes_r_gt_0.3": 0.5428
+    "per_gene_pearson_median": 0.32229865887792064,
+    "per_gene_spearman_median": 0.3189032980529567,
+    "per_patient_pearson_median": 0.8530243009384021,
+    "per_patient_spearman_median": 0.8256962723976871,
+    "per_gene_rmse_median": 1.1110545166972394,
+    "per_gene_r2_median": 0.0741610948939781,
+    "r2_global": 0.6910071952461532,
+    "frac_genes_r_gt_0.3": 0.5696
    },
    "model_z": {
-    "per_gene_pearson_median": 0.31409613465559094,
-    "per_gene_spearman_median": 0.3085016455088066,
-    "per_patient_pearson_median": 0.31223863550085296,
-    "per_patient_spearman_median": 0.30370426253217053,
-    "per_gene_rmse_median": 0.9687775992285718,
-    "per_gene_r2_median": 0.07122015830292666,
-    "r2_global": 0.08885308735661268,
-    "frac_genes_r_gt_0.3": 0.5428
+    "per_gene_pearson_median": 0.3222986437600751,
+    "per_gene_spearman_median": 0.3189032980529567,
+    "per_patient_pearson_median": 0.34738674832820005,
+    "per_patient_spearman_median": 0.33862144109685766,
+    "per_gene_rmse_median": 0.9650480501959663,
+    "per_gene_r2_median": 0.07416109952652833,
+    "r2_global": 0.09225598178624417,
+    "frac_genes_r_gt_0.3": 0.5696
    }
   }
  },
  "METH+EXPR->CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.41720432345432346,
-    "accuracy": 0.6053617021276596,
-    "auroc_gain_median": 0.831386632502862,
-    "auroc_loss_median": 0.8323170731707317,
-    "expected_state_per_gene_spearman_median": 0.5706110509631419,
-    "expected_state_per_patient_pearson_median": 0.6616734627912064
+    "balanced_acc_5class_median": 0.4241650918740702,
+    "accuracy": 0.6108617021276596,
+    "auroc_gain_median": 0.8319266381766381,
+    "auroc_loss_median": 0.834270728008089,
+    "expected_state_per_gene_spearman_median": 0.5735873179391213,
+    "expected_state_per_patient_pearson_median": 0.6734709851435328
    }
   }
  },
  "METH->CNV+EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.5489302154887593,
-    "per_gene_spearman_median": 0.6313019385162963,
-    "per_patient_pearson_median": 0.8589363840364707,
-    "per_patient_spearman_median": 0.8860065052682902,
-    "per_gene_rmse_median": 10.802740606632195,
-    "per_gene_r2_median": 0.20787365038914485,
-    "r2_global": 0.3826568055788879,
-    "frac_genes_r_gt_0.3": 0.8894
+    "per_gene_pearson_median": 0.5551963235211878,
+    "per_gene_spearman_median": 0.6363045537971932,
+    "per_patient_pearson_median": 0.8667936959181552,
+    "per_patient_spearman_median": 0.8875723253818162,
+    "per_gene_rmse_median": 10.665930789522285,
+    "per_gene_r2_median": 0.21512697130197755,
+    "r2_global": 0.3519699043870458,
+    "frac_genes_r_gt_0.3": 0.8962
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.6439413582520608,
-    "per_gene_spearman_median": 0.6305659178165145,
-    "per_patient_pearson_median": 0.9063532748252394,
-    "per_patient_spearman_median": 0.8859980362491949,
-    "per_gene_rmse_median": 0.9251923072864257,
-    "per_gene_r2_median": 0.38295478033950303,
-    "r2_global": 0.7962381702549646,
-    "frac_genes_r_gt_0.3": 0.9646
+    "per_gene_pearson_median": 0.6511738959599347,
+    "per_gene_spearman_median": 0.6361153473119792,
+    "per_patient_pearson_median": 0.9060944389705705,
+    "per_patient_spearman_median": 0.8875641503211444,
+    "per_gene_rmse_median": 0.918654410748037,
+    "per_gene_r2_median": 0.3921502219642586,
+    "r2_global": 0.7986967326583025,
+    "frac_genes_r_gt_0.3": 0.9682
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6439413569414403,
-    "per_gene_spearman_median": 0.6305659178165145,
-    "per_patient_pearson_median": 0.6180019708963171,
-    "per_patient_spearman_median": 0.613296415098538,
-    "per_gene_rmse_median": 0.7917552562679735,
-    "per_gene_r2_median": 0.3829547892630648,
-    "r2_global": 0.374942300828092,
-    "frac_genes_r_gt_0.3": 0.9646
+    "per_gene_pearson_median": 0.6511739030556847,
+    "per_gene_spearman_median": 0.6361153473119792,
+    "per_patient_pearson_median": 0.6298474388383439,
+    "per_patient_spearman_median": 0.6235171034356486,
+    "per_gene_rmse_median": 0.7877494517625697,
+    "per_gene_r2_median": 0.3921502355451191,
+    "r2_global": 0.3828492963750656,
+    "frac_genes_r_gt_0.3": 0.9682
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.39295889295889297,
-    "accuracy": 0.6164,
-    "auroc_gain_median": 0.8037460072688344,
-    "auroc_loss_median": 0.8131313131313131,
-    "expected_state_per_gene_spearman_median": 0.5372209519377814,
-    "expected_state_per_patient_pearson_median": 0.6476737370052661
+    "balanced_acc_5class_median": 0.39202980523313,
+    "accuracy": 0.620763829787234,
+    "auroc_gain_median": 0.807665758079932,
+    "auroc_loss_median": 0.8079261185968503,
+    "expected_state_per_gene_spearman_median": 0.5494355871468739,
+    "expected_state_per_patient_pearson_median": 0.6468022395164534
    }
   }
  },
  "METH->CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.39146160738902674,
-    "accuracy": 0.6151021276595745,
-    "auroc_gain_median": 0.8041125541125541,
-    "auroc_loss_median": 0.8129579307568437,
-    "expected_state_per_gene_spearman_median": 0.5360418418503412,
-    "expected_state_per_patient_pearson_median": 0.6462875314220448
+    "balanced_acc_5class_median": 0.39186003789662327,
+    "accuracy": 0.6196446808510638,
+    "auroc_gain_median": 0.8073254870129871,
+    "auroc_loss_median": 0.8070652173913043,
+    "expected_state_per_gene_spearman_median": 0.5481705395003116,
+    "expected_state_per_patient_pearson_median": 0.6432115992324073
    }
   }
  },
  "EXPR->CNV+METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6673716569141216,
-    "per_gene_spearman_median": 0.6533395946971066,
-    "per_patient_pearson_median": 0.9442486102479108,
-    "per_patient_spearman_median": 0.9421050084578841,
-    "per_gene_rmse_median": 0.08851236285046826,
-    "per_gene_r2_median": 0.411885315410109,
-    "r2_global": 0.8706445249677752,
-    "frac_genes_r_gt_0.3": 0.9734
+    "per_gene_pearson_median": 0.6754647122525614,
+    "per_gene_spearman_median": 0.6609832749340752,
+    "per_patient_pearson_median": 0.9439067668590925,
+    "per_patient_spearman_median": 0.9443221348847008,
+    "per_gene_rmse_median": 0.08810049221033822,
+    "per_gene_r2_median": 0.4247919093588177,
+    "r2_global": 0.8729445378574384,
+    "frac_genes_r_gt_0.3": 0.975
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6677910774278522,
-    "per_gene_spearman_median": 0.6533395946971066,
-    "per_patient_pearson_median": 0.5706963515754024,
-    "per_patient_spearman_median": 0.5742239222214471,
-    "per_gene_rmse_median": 0.7836860349628435,
-    "per_gene_r2_median": 0.418810282060241,
-    "r2_global": 0.42431763982573245,
-    "frac_genes_r_gt_0.3": 0.9778
+    "per_gene_pearson_median": 0.6753317047069668,
+    "per_gene_spearman_median": 0.6609832749340752,
+    "per_patient_pearson_median": 0.5836644293039029,
+    "per_patient_spearman_median": 0.5903976319049256,
+    "per_gene_rmse_median": 0.7770981242346291,
+    "per_gene_r2_median": 0.4307811901078572,
+    "r2_global": 0.43235048716551705,
+    "frac_genes_r_gt_0.3": 0.9796
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6307795962072129,
-    "per_gene_spearman_median": 0.6104107213813532,
-    "per_patient_pearson_median": 0.935032075367658,
-    "per_patient_spearman_median": 0.927000396493504,
-    "per_gene_rmse_median": 0.08832410429162445,
-    "per_gene_r2_median": 0.3573094151005129,
-    "r2_global": 0.8494943622827578,
-    "frac_genes_r_gt_0.3": 0.9392
+    "per_gene_pearson_median": 0.6377867389205649,
+    "per_gene_spearman_median": 0.6197883177401293,
+    "per_patient_pearson_median": 0.9363311108381289,
+    "per_patient_spearman_median": 0.9291589179033057,
+    "per_gene_rmse_median": 0.08780355469086648,
+    "per_gene_r2_median": 0.36898206522963645,
+    "r2_global": 0.8520774099777136,
+    "frac_genes_r_gt_0.3": 0.944
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6267645024402079,
-    "per_gene_spearman_median": 0.6104107213813532,
-    "per_patient_pearson_median": 0.5400416234779877,
-    "per_patient_spearman_median": 0.5430632109011777,
-    "per_gene_rmse_median": 0.810866919658434,
-    "per_gene_r2_median": 0.36032479243734455,
-    "r2_global": 0.362831231077267,
-    "frac_genes_r_gt_0.3": 0.9412
+    "per_gene_pearson_median": 0.6348340069299749,
+    "per_gene_spearman_median": 0.6197883177401293,
+    "per_patient_pearson_median": 0.5594587566742631,
+    "per_patient_spearman_median": 0.5614561514161458,
+    "per_gene_rmse_median": 0.8046153043252029,
+    "per_gene_r2_median": 0.3711861339768833,
+    "r2_global": 0.3720267318360456,
+    "frac_genes_r_gt_0.3": 0.9484
    }
   },
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.39919948472580047,
-    "accuracy": 0.614268085106383,
-    "auroc_gain_median": 0.8139692086966118,
-    "auroc_loss_median": 0.8257414539581249,
-    "expected_state_per_gene_spearman_median": 0.5649054381286961,
-    "expected_state_per_patient_pearson_median": 0.6737649538943562
+    "balanced_acc_5class_median": 0.4067277167277167,
+    "accuracy": 0.6226808510638298,
+    "auroc_gain_median": 0.8218325791855203,
+    "auroc_loss_median": 0.8401462126224462,
+    "expected_state_per_gene_spearman_median": 0.5768890325732038,
+    "expected_state_per_patient_pearson_median": 0.677775387817005
    }
   }
  },
  "EXPR->CNV": {
   "CNV": {
    "native_state": {
-    "balanced_acc_5class_median": 0.3999536670527236,
-    "accuracy": 0.6132319148936171,
-    "auroc_gain_median": 0.8138993316624896,
-    "auroc_loss_median": 0.8250000000000001,
-    "expected_state_per_gene_spearman_median": 0.564762796537273,
-    "expected_state_per_patient_pearson_median": 0.6738585312821208
+    "balanced_acc_5class_median": 0.4072398190045249,
+    "accuracy": 0.6216106382978723,
+    "auroc_gain_median": 0.8217959192223898,
+    "auroc_loss_median": 0.8394685335742247,
+    "expected_state_per_gene_spearman_median": 0.5763302616137311,
+    "expected_state_per_patient_pearson_median": 0.6745303049077312
    }
   }
  },
  "METH->EXPR": {
   "EXPR": {
    "native_tpm": {
-    "per_gene_pearson_median": 0.5489531765681772,
-    "per_gene_spearman_median": 0.6307714808483114,
-    "per_patient_pearson_median": 0.8594371905818521,
-    "per_patient_spearman_median": 0.8859711565773192,
-    "per_gene_rmse_median": 10.774044658933201,
-    "per_gene_r2_median": 0.2093051606249049,
-    "r2_global": 0.39282146753424163,
-    "frac_genes_r_gt_0.3": 0.8896
+    "per_gene_pearson_median": 0.5553647042225303,
+    "per_gene_spearman_median": 0.6359917302612439,
+    "per_patient_pearson_median": 0.8685428796539376,
+    "per_patient_spearman_median": 0.8876090819531852,
+    "per_gene_rmse_median": 10.664298145647795,
+    "per_gene_r2_median": 0.21688200674392333,
+    "r2_global": 0.36521584400489104,
+    "frac_genes_r_gt_0.3": 0.8962
    },
    "native_log2tpm": {
-    "per_gene_pearson_median": 0.6438507792804002,
-    "per_gene_spearman_median": 0.6305819455983817,
-    "per_patient_pearson_median": 0.9062805237716876,
-    "per_patient_spearman_median": 0.8859697337460598,
-    "per_gene_rmse_median": 0.924955345611592,
-    "per_gene_r2_median": 0.38389969545271313,
-    "r2_global": 0.7964198669979436,
-    "frac_genes_r_gt_0.3": 0.9644
+    "per_gene_pearson_median": 0.6513681799638225,
+    "per_gene_spearman_median": 0.6358125925658347,
+    "per_patient_pearson_median": 0.9062196198142372,
+    "per_patient_spearman_median": 0.8876209082964321,
+    "per_gene_rmse_median": 0.9180049613885061,
+    "per_gene_r2_median": 0.39301145027286627,
+    "r2_global": 0.7989981104809121,
+    "frac_genes_r_gt_0.3": 0.9682
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6438507819061448,
-    "per_gene_spearman_median": 0.6305819455983817,
-    "per_patient_pearson_median": 0.6172302418234894,
-    "per_patient_spearman_median": 0.6124587689850169,
-    "per_gene_rmse_median": 0.7917398585331831,
-    "per_gene_r2_median": 0.38389969043889627,
-    "r2_global": 0.37539861107363937,
-    "frac_genes_r_gt_0.3": 0.9644
+    "per_gene_pearson_median": 0.6513681776645037,
+    "per_gene_spearman_median": 0.6358125925658347,
+    "per_patient_pearson_median": 0.6300593923648694,
+    "per_patient_spearman_median": 0.6239244131159507,
+    "per_gene_rmse_median": 0.7871190771086382,
+    "per_gene_r2_median": 0.393011462825012,
+    "r2_global": 0.3837614208227216,
+    "frac_genes_r_gt_0.3": 0.9682
    }
   }
  },
  "EXPR->METH": {
   "METH_promoter": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6671949306472866,
-    "per_gene_spearman_median": 0.6524003901311274,
-    "per_patient_pearson_median": 0.9443776221767546,
-    "per_patient_spearman_median": 0.9421263917853957,
-    "per_gene_rmse_median": 0.0885371852771567,
-    "per_gene_r2_median": 0.41167126522953373,
-    "r2_global": 0.8706320197613908,
-    "frac_genes_r_gt_0.3": 0.9732
+    "per_gene_pearson_median": 0.6747730546970692,
+    "per_gene_spearman_median": 0.6602752591843369,
+    "per_patient_pearson_median": 0.943989426941607,
+    "per_patient_spearman_median": 0.9443396623507564,
+    "per_gene_rmse_median": 0.08809995514236707,
+    "per_gene_r2_median": 0.4249957479224765,
+    "r2_global": 0.8729731163666559,
+    "frac_genes_r_gt_0.3": 0.975
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6672762872509206,
-    "per_gene_spearman_median": 0.6524003901311274,
-    "per_patient_pearson_median": 0.5695847471646422,
-    "per_patient_spearman_median": 0.5733066381683832,
-    "per_gene_rmse_median": 0.7840371419971262,
-    "per_gene_r2_median": 0.4199278040366645,
-    "r2_global": 0.4245650866766445,
-    "frac_genes_r_gt_0.3": 0.9776
+    "per_gene_pearson_median": 0.6750520213450413,
+    "per_gene_spearman_median": 0.6602752591843369,
+    "per_patient_pearson_median": 0.5829679340972926,
+    "per_patient_spearman_median": 0.5900356003450031,
+    "per_gene_rmse_median": 0.7765197488217235,
+    "per_gene_r2_median": 0.43044219234579373,
+    "r2_global": 0.4327795354297328,
+    "frac_genes_r_gt_0.3": 0.9796
    }
   },
   "METH_body": {
    "native_beta": {
-    "per_gene_pearson_median": 0.6301393690463677,
-    "per_gene_spearman_median": 0.6100639381569917,
-    "per_patient_pearson_median": 0.9348161623819364,
-    "per_patient_spearman_median": 0.9270730825826716,
-    "per_gene_rmse_median": 0.08831972873894584,
-    "per_gene_r2_median": 0.3571039713912126,
-    "r2_global": 0.8495199539677162,
-    "frac_genes_r_gt_0.3": 0.939
+    "per_gene_pearson_median": 0.6374369238104883,
+    "per_gene_spearman_median": 0.618589025755879,
+    "per_patient_pearson_median": 0.936138620100198,
+    "per_patient_spearman_median": 0.9290138309503313,
+    "per_gene_rmse_median": 0.08780201500747017,
+    "per_gene_r2_median": 0.36881930257988216,
+    "r2_global": 0.8521426195626962,
+    "frac_genes_r_gt_0.3": 0.9438
    },
    "model_z": {
-    "per_gene_pearson_median": 0.6257803671310929,
-    "per_gene_spearman_median": 0.6100639381569917,
-    "per_patient_pearson_median": 0.539067233518207,
-    "per_patient_spearman_median": 0.5425453242578973,
-    "per_gene_rmse_median": 0.8107176030774128,
-    "per_gene_r2_median": 0.3604270805713602,
-    "r2_global": 0.3632663006802358,
-    "frac_genes_r_gt_0.3": 0.9412
+    "per_gene_pearson_median": 0.6343394816822011,
+    "per_gene_spearman_median": 0.618589025755879,
+    "per_patient_pearson_median": 0.55904656636847,
+    "per_patient_spearman_median": 0.560840457911459,
+    "per_gene_rmse_median": 0.8042848902737552,
+    "per_gene_r2_median": 0.37175468324676,
+    "r2_global": 0.3726014318629566,
+    "frac_genes_r_gt_0.3": 0.9484
    }
   }
  }

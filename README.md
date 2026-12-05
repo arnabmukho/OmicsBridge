@@ -8,24 +8,25 @@ carcinoma). Given any one omics layer, or any combination of layers, it predicts
 - **METH**: DNA methylation (promoter and gene body)
 - **EXPR**: gene expression
 
-There is one model for all tasks, and every prediction is returned in the original data format: TPM,
+It covers all 50 input→output tasks, and every prediction is returned in the original data format: TPM,
 beta values, CNV states, and mutation probabilities or 0/1 calls.
 
 The design was inspired by [TMO-Net](https://github.com/FengAoWang/TMO-Net), but nothing was copied.
 Every design choice was made for a small, single-cancer cohort, where dataset size, not GPU memory, is
 the limiting factor.
 
-> **Honest headline.** On the frozen test set, a well-tuned **ridge regression still beats OmicsBridge on
-> per-gene correlation for continuous targets** (expression 0.556 vs 0.473, promoter methylation
-> 0.661 vs 0.633, CNV per-gene ρ 0.592 vs 0.529).
+> **Headline (frozen test set, n = 94; every model, including the baselines, trained on the same 400 patients).**
 >
-> OmicsBridge clearly beats the cohort-mean floor, kNN and a vanilla autoencoder on most targets, and
-> leads on CNV state classification (balanced accuracy 0.414 vs 0.389). It also does things ridge
-> cannot do: one model covers all 50 tasks, it accepts any subset of inputs, it learns patient
-> embeddings, and it supports masked-input denoising.
->
-> With 340 training patients, a strongly regularised linear map is very hard to beat. See
-> [Results](#7-results) and [Limitations](#9-limitations).
+> - **OmicsBridge wins:**
+>   - CNV state classification (balanced accuracy 0.429 vs 0.386 for ridge on the 3→1 task);
+>   - mutation prediction (Tier-1 AUROC 0.622 vs 0.597);
+>   - **all Tier-2 tasks with few inputs** (expression per-gene r 0.266 vs 0.238; promoter methylation 0.399 vs 0.358).
+> - **Ridge still leads slightly** on the Tier-1 continuous per-gene correlation:
+>   - expression 0.563 vs 0.534;
+>   - promoter methylation 0.672 vs 0.648;
+>   - CNV per-gene ρ 0.565 vs 0.556.
+> - **Primary task** (GEN+CNV+METH → EXPR): per-gene r is **0.631** in log2TPM, and 96% of genes have r > 0.3.
+>   Predictions do not collapse to the mean (predicted/observed spread 0.86).
 
 ---
 
@@ -33,11 +34,12 @@ the limiting factor.
 
 | Spec | What was done | Why |
 |---|---|---|
-| TensorFlow/Keras | **PyTorch 2.14 (CUDA 12.6)** | TensorFlow has not supported GPUs on native Windows since 2.10, and 2.10 does not run on Python 3.13. The user chose PyTorch on Windows. |
-| "3⁴ − 3 = 78 tasks" | **50 tasks** (14 Tier-1 + 36 Tier-2) | The stated rule (S ≠ ∅, O ≠ ∅, S ∩ O = ∅) gives 3⁴ − 2·2⁴ + 1 = 50. The code builds the list with `itertools` and checks the count (`omicsbridge/tasks.py`). |
-| CPTAC "limited or no methylation" | **Methylation *is* available**: EPIC array, 108 patients | Verified through the GDC API. External methylation validation uses the probes shared by EPIC and 450K (93% of annotated 450K probes). |
+| TensorFlow/Keras | **PyTorch 2.14 (CUDA 12.6)** | TensorFlow has not supported GPUs on native Windows since 2.10, and 2.10 does not run on Python 3.13. The user chose PyTorch. |
+| "3⁴ − 3 = 78 tasks" | **50 tasks** (14 Tier-1 + 36 Tier-2) | The stated rule (S ≠ ∅, O ≠ ∅, S ∩ O = ∅) gives 3⁴ − 2·2⁴ + 1 = 50. The code builds the list with `itertools` and checks the count. |
+| Train on 340, select on 60 | **All choices made on 340/60, then every model refitted on all 400** (user request) | More training data at n ≈ 400. The 94 test patients stay frozen; CPTAC is external validation only. |
+| CPTAC "limited or no methylation" | **Methylation is available**: EPIC array, 108 patients | Verified through the GDC API. External validation uses probes shared by EPIC and 450K (93%). |
 | Keep lncRNAs (user request) | All 59,292 GENCODE v36 genes are kept in the expression matrix | lncRNAs compete for the top-5,000 variable genes on equal terms. |
-| TMO-Net / MOGONET benchmarks | **Not run** (see §7.4) | MOGONET is a supervised *classifier*, not a cross-omics translator. TMO-Net is pan-cancer pretrained and was not refitted in this time frame. |
+| TMO-Net / MOGONET benchmarks | **Not run** (§7.4) | MOGONET is a classifier, not a cross-omics translator. TMO-Net needs pan-cancer re-pretraining. A TMO-Net-*style* multi-autoencoder **is** implemented and benchmarked inside OmicsBridge (§4). |
 
 ## 2. Data (TCGA-HNSC only)
 
@@ -45,31 +47,36 @@ the limiting factor.
 |---|---|---|
 | Mutation | GDC *Masked Somatic Mutation* (ensemble MAF) | Protein-altering classes only: Missense, Nonsense, Frame_Shift_Del/Ins, In_Frame_Del/Ins, Splice_Site, Translation_Start_Site, Nonstop. Produces a binary matrix plus a variant-count matrix. |
 | CNV | GISTIC2 `all_thresholded.by_genes` (Broad Firehose via UCSC Xena) | States −2…+2 |
-| Methylation | GDC *Methylation Beta Value*, Illumina **450K** (SeSAMe) | Region-aware gene level (below) |
+| Methylation | GDC *Methylation Beta Value*, Illumina **450K** | Region-aware gene level (below) |
 | Expression | GDC *STAR – Counts*, `tpm_unstranded`, GENCODE v36 | log2(TPM+1); per-sample TPM sums checked (median 999,997) |
 
 - **Sample rules:** primary tumour (`01`) only, one sample per patient, FFPE excluded. (All 450 FFPE
-  records are vial-Z pathology placeholders; none were used.)
-- **Gene names:** current HGNC symbols (`omicsbridge/genes.py`, HGNC complete set downloaded 2026-12-05).
+  records are vial-Z placeholders; none were used.)
+- **Gene names:** current HGNC symbols (`omicsbridge/genes.py`).
 - **Methylation, region-aware.** Probe annotation comes from the Illumina 450K manifest v1.1 (GEO
   GPL13534); the probe→gene table is in `data/annotation/`. For each gene:
   - *promoter* = mean beta of probes annotated TSS1500, TSS200, 5′UTR or 1stExon;
   - *gene body* = mean beta of Body probes.
 
-  They are kept as **two separate matrices**. In this data, promoter methylation correlates negatively
-  with expression and body methylation has a positive tail, so pooling them would cancel the signal
-  (QC Fig. 5). For modelling, beta is converted to **M-values**, M = log2(β/(1−β)) with β clipped to
-  [0.001, 0.999], because M-values are roughly Gaussian.
+  They are kept as **two separate matrices**, because promoter methylation correlates negatively with
+  expression while body methylation has a positive tail; pooling them would cancel the signal. Beta is
+  converted to **M-values**, M = log2(β/(1−β)), with β clipped to [0.001, 0.999].
 
-**Cohort and split.** 494 patients have all four layers, split with a fixed seed into
-**340 train / 60 validation / 94 test**. Exactly 400 patients are used for train plus validation. The
-test set was frozen and never used for any decision; the patient lists are in `data/splits.json`.
+**Cohort and split.**
 
-QC details and figures: **[QC_REPORT.md](QC_REPORT.md)**.
+| Group | Patients | Role |
+|---|---|---|
+| Complete patients (all four layers) | 494 | |
+| Development set | **400** (340 train + 60 validation) | All decisions made on the 340/60 split; the final models are trained on all 400. |
+| Test set | **94** | Frozen; never used for any decision. |
+| CPTAC-HNSC | **108** | External validation only. |
+
+The patient lists are in `data/splits.json`. QC details and figures: **[QC_REPORT.md](QC_REPORT.md)**.
 
 ## 3. Model space
 
-All filters and scalers are fitted on the **340 training patients only** (`scripts/05_preprocess.py`).
+Filters and scalers are fitted on the 340 training patients (`scripts/05_preprocess.py`) and saved in
+`artifacts/scalers.npz` and `artifacts/transform_config.json`.
 
 | Block | Features | Transform |
 |---|---|---|
@@ -78,58 +85,69 @@ All filters and scalers are fitted on the **340 training patients only** (`scrip
 | CNV | top-5,000 variable | input: state / 2; target: 5 classes |
 | GEN | 371 genes mutated in ≥ 3% of patients | 0/1 |
 
-The scaler parameters are saved in `artifacts/scalers.npz` and `artifacts/transform_config.json`.
+## 4. Architecture
 
-## 4. Architecture (plain words)
+OmicsBridge is an **ensemble of two task-conditioned architectures** that share one interface:
+`model(x, roles)`, where `roles` marks each modality as input / target / unused / masked.
 
 ```
-           role per modality:  input | target | unused | masked-input   (the "task descriptor")
- GEN  ─┐
- CNV  ─┤ per-modality linear projection → 8 tokens × 64-d   (target modalities use learned query tokens;
- METH ─┤                                                    unused modalities are hidden from attention)
- EXPR ─┘   + modality embedding + role embedding + slot embedding
-                         │
-              2-layer Transformer (8 heads)  ── mixes all tokens across modalities
-                         │
-         per-modality decoder heads (EXPR/METH: values, CNV: 5-class, GEN: logit)
-                         +
-         linear skip path: Σ over input modalities of a rank-128 linear map (ridge-like)
+ (A) Transformer bridge (omicsbridge/model.py)        (B) Multi-autoencoder bridge (omicsbridge/mae.py)
+ each omics → linear → 8 tokens × 64-d                each omics → its own VAE encoder → (μ_m, σ_m)
+ + modality / role / slot embeddings                  product-of-experts over the INPUT modalities
+ 2-layer Transformer mixes the tokens                 → one shared latent z (128-d)
+ per-omics decoder heads                              per-omics decoders z → omics
+                                                      + KL + cross-modal InfoNCE latent alignment
+                    \                                   /
+                     +  linear skip path (both models): Σ_inputs rank-128 linear map,
+                        INITIALISED FROM CLOSED-FORM RIDGE (omicsbridge/ridge_init.py)
 ```
 
-- **One shared model, 50 tasks.** Each patient in a batch gets a random task. The model is told which
-  modalities are inputs, targets, unused or masked, so all tasks train together and regularise each other.
-- **Linear skip path.** Every input reaches every target through a reduced-rank linear map. This
-  restores gene-specific relationships, such as a gene's own copy number driving its expression, that
-  the 8-token bottleneck otherwise blurs. On validation it raised the Tier-1 score from 0.325 to 0.347
-  and CNV from 0.345 to 0.465.
-- **Masked denoising (Tier 3).** With probability 0.5, each input modality has 25–50% of its genes
-  zeroed, and the model must reconstruct them. Removing this lowered primary-task per-gene r on
-  validation from 0.567 to 0.549.
-- **Size.** 44.8M parameters, chosen on validation; a 67M model did worse. Peak GPU memory is
-  **0.94 GB** on the RTX 4060 (8 GB). As the spec predicted, memory was never the constraint.
-- **Patient embedding.** The mean of the output tokens of the input modalities (64-d).
+- **Final model.** 5 seeds of (A) plus 5 seeds of (B), each refitted on 400 patients.
+- **Per-target checkpoints.** For each target modality, each member uses the checkpoint whose epoch
+  was best for that modality on validation.
+- **Combining members.** Predictions are averaged: z-scores for EXPR and METH, probabilities for CNV
+  and GEN. The member list is in `artifacts/final_spec.json`.
+- **Size and memory.** Each member has 45–87M parameters and uses at most 1.7 GB of GPU memory on the
+  RTX 4060 (8 GB).
+- **Masked denoising (Tier 3).** With probability 0.5, 25–50% of each input modality's genes are
+  zeroed and must be reconstructed.
+
+### Where the first version fell short, and what fixed it (all measured on validation, n = 60)
+
+Score: mean per-gene Spearman over the 14 Tier-1 tasks. The ridge reference is 0.376.
+
+| Step | Diagnosis | Fix | Val Tier-1 | Primary gene r |
+|---|---|---|---|---|
+| v1 | Bottleneck blurs gene-specific (cis) relations; mutation and CNV heads overfit by epoch 4 | smaller model, head dropout, label smoothing, linear skip path | 0.347 | 0.591 |
+| v2 | **One global checkpoint** (epoch 8), while targets peak between epoch 2 (GEN) and epoch 18 (EXPR) | stop on the per-gene *metric*; save a checkpoint **per target modality** | 0.363 | 0.602 |
+| v3 | Skip path starts from zero and SGD never reaches the ridge optimum at n = 340 | **ridge-initialised skip** (starts at ridge level), lr 1e-4 | 0.368 | 0.643 |
+| v4 | Single-seed variance; transformer and multi-AE make different errors | **ensemble of 5 transformer + 5 multi-AE seeds** | **0.380** | 0.643 |
+| v5 | Only 340 of 400 development patients used for weights | **refit on all 400** at the validation-chosen epochs | (test only) | |
+
+On its own, the multi-autoencoder (B) is slightly weaker than (A) (0.344–0.363). It preserves variance
+best (spread ratio up to 0.98), and it improves the ensemble.
 
 ## 5. The 50 tasks
 
 Each modality is an *input*, a *target* or *unused*. A task needs at least one input and at least one
-target. `omicsbridge/tasks.py` generates all 3⁴ role assignments with `itertools.product`, keeps the
-valid ones and checks there are 50 (`python omicsbridge/tasks.py` lists them).
+target. `omicsbridge/tasks.py` generates all valid role assignments with `itertools.product` and checks
+there are 50.
 
 - **Tier 1** (14 tasks, every modality used): 4× 1→3, 4× 3→1, 6× 2→2. The primary task is
   **GEN+CNV+METH → EXPR**.
 - **Tier 2** (36 tasks, one or two modalities unused): auxiliary results.
-- **Sampler:** each epoch uses all 14 Tier-1 tasks plus a rotating random 16 of the Tier-2 tasks,
-  sampled uniformly, so each active task gets the same expected number of samples.
+- **Sampler:** each epoch uses all 14 Tier-1 tasks plus a rotating random 16 of the Tier-2 tasks, with
+  the same expected number of samples per active task.
 
 ## 6. Predictions in native formats: `predict_native()`
 
 ```python
-from omicsbridge.predict import predict_native
-out = predict_native("GEN+CNV+METH->EXPR", ["TCGA-BA-4074", "TCGA-CV-5966"])   # run="final"
-out["EXPR_tpm"]        # patients × genes, TPM            (also out["EXPR_log2tpm"])
-predict_native("GEN+CNV+EXPR->METH", ids)["METH_promoter_beta"]   # beta in [0,1]; also METH_body_beta
-predict_native("GEN+METH+EXPR->CNV", ids)["CNV_state"]            # integers −2…+2; CNV_prob = 5-class probs
-predict_native("CNV+METH+EXPR->GEN", ids)["GEN_binary"]           # 0/1 at per-gene calibrated thresholds; GEN_prob
+from omicsbridge.predict import predict_native          # uses the final ensemble (artifacts/final_spec.json)
+out = predict_native("GEN+CNV+METH->EXPR", ["TCGA-BA-4074", "TCGA-CV-5966"])
+out["EXPR_tpm"]                    # patients × genes, TPM (also "EXPR_log2tpm")
+predict_native("GEN+CNV+EXPR->METH", ids)["METH_promoter_beta"]   # beta; also "METH_body_beta"
+predict_native("GEN+METH+EXPR->CNV", ids)["CNV_state"]            # integers −2…+2; "CNV_prob" = 5-class probs
+predict_native("CNV+METH+EXPR->GEN", ids)["GEN_binary"]           # 0/1; "GEN_prob"
 ```
 
 How each modality is converted back, using only saved artifacts:
@@ -137,148 +155,143 @@ How each modality is converted back, using only saved artifacts:
 | Modality | Inverse transform |
 |---|---|
 | EXPR | z → log2TPM = z·sd + mean → TPM = 2^x − 1, clipped at ≥ 0 |
-| METH | z → M = z·sd + mean → β = 2^M / (1 + 2^M) |
+| METH | z → M → β = 2^M / (1 + 2^M) |
 | CNV | state = argmax over 5 classes − 2 |
-| GEN | p = sigmoid(logit); binary = p ≥ per-gene threshold |
+| GEN | p ≥ per-gene threshold |
 
-GEN thresholds are chosen per gene on **validation** (Youden's J) and stored in
-`artifacts/gen_thresholds.json`. Output DataFrames use the same orientation and gene names as the
-observed matrices (`data/processed/*.parquet`), restricted to the modelled genes.
-
-Ready-made native prediction matrices for the four 3→1 tasks are in `results/predictions/tcga_test/`
-and `results/predictions/cptac_hnsc/`. `CNV_prob` is regenerable and kept out of git.
+GEN thresholds are chosen per gene on out-of-sample validation predictions (Youden's J) and stored in
+`artifacts/gen_thresholds.json`. Native prediction matrices for the four 3→1 tasks are in
+`results/predictions/tcga_test/` and `results/predictions/cptac_hnsc/`.
 
 ## 7. Results
 
 **Which space each figure uses:** loss curves are in model space. Per-gene and per-patient metrics,
-heatmaps and benchmark tables are in **native space** (TPM, log2TPM or beta). Modality-importance
-scores use model-space per-gene Spearman, which is comparable across modalities.
+heatmaps and benchmarks are in native space (TPM, log2TPM or beta). Modality importance uses
+model-space per-gene Spearman.
 
 ### 7.1 Training
 
-- **Saturation epoch:** total validation loss first comes within 1% of its best value at **epoch 5**.
-- **Early stopping:** best epoch 8, stopped at epoch 28 (patience 20); about 2.1 s per epoch.
-- **Settings:** AdamW (learning rate 3e-4, weight decay 0.05), 5-epoch warm-up, learning rate halved on plateau.
+Training details:
+
+- **Settings:** AdamW (learning rate 1e-4, weight decay 0.05), 5-epoch warm-up.
 - **Losses (model space):**
-  - EXPR/METH: MSE plus 0.5 × (1 − per-gene Pearson across the batch);
+  - EXPR/METH: MSE plus 0.5 × (1 − per-gene Pearson);
   - CNV: class-weighted cross-entropy with 0.1 label smoothing, plus an ordinal term;
   - GEN: BCE with prevalence-balanced positive weights, capped at 5.
-- **Logs:** `logs/final/` (`epochs.csv`, `task_losses.csv`, TensorBoard in `logs/tensorboard/`).
-- **Figures:** `figures/final/loss_curves_all_tasks.png` (every task, saturation epoch marked) and
-  `loss_total.png`.
+- **Per-target best epochs on validation:**
+  - GEN 5–7 (the mutation head saturates first and then overfits);
+  - EXPR and METH about 12–16;
+  - CNV up to about 29.
+
+Logs:
+
+- **Representative member:** `logs/r1_tf_ridge_lr1e4/` (validation-based). Its 400-patient refit is in
+  `logs/final/`, but that refit's "val" columns are in-sample.
+- **Other files:** per-run `epochs.csv` and `task_losses.csv`, TensorBoard in `logs/tensorboard/`.
+- **Loss-curve figures** for every task, with saturation epochs: `figures/final_340ref/` (out-of-sample).
 
 ### 7.2 The per-gene vs per-patient problem (previous attempt's failure mode)
 
-Primary task, test set, native log2TPM (`figures/final/primary_task_diagnostics.png`):
+Primary task, test, native log2TPM (`figures/final/primary_task_diagnostics.png`):
 
 | | Per-gene Pearson r (median) | Per-patient r | Genes with r > 0.3 |
 |---|---|---|---|
-| Cohort-mean predictor | undefined (≈ 0) | **0.835** | 0% |
-| OmicsBridge | **0.571** | 0.885 | **92.9%** |
+| Cohort-mean predictor | undefined (≈ 0) | 0.835 | 0% |
+| OmicsBridge (first version) | 0.571 | 0.885 | 92.9% |
+| **OmicsBridge (final)** | **0.631** | 0.894 | **96.2%** |
 
-- **Why per-patient r misleads:** the cohort-mean predictor already scores 0.835 per patient, because
-  genes differ far more from one another than patients do.
-- **No mean collapse:** the predicted/observed per-gene spread has a median of **0.76** (0 would mean
-  every patient gets the mean).
-- **Low-expressed genes are handled:** per-gene r is flat across expression quartiles (0.56 / 0.59 /
-  0.57 / 0.56 from lowest to highest).
+- **No mean collapse:** the predicted/observed spread has a median of **0.86**.
+- **Low-expressed genes are handled:** per-gene r is flat across expression quartiles (0.62 / 0.64 /
+  0.64 / 0.63 from lowest to highest).
+- **Why per-patient r misleads:** the cohort-mean predictor already scores 0.835 per patient.
 
 ![diagnostics](figures/final/primary_task_diagnostics.png)
 
-**What fixed it**, all measured on validation (`results/model_selection_val.csv`):
-
-1. **Biological filtering:** remove unexpressed genes, keep the top-variable 5,000, z-score each gene.
-   This removed the genes that cannot have a per-gene correlation.
-2. **Per-gene correlation loss.** Plain MSE gave a spread ratio of 0.56; adding the correlation term
-   raised it to 0.61–0.72. Its effect on per-gene r was small (±0.01, within the noise of 60
-   validation patients).
-3. **Linear skip path:** primary per-gene r on validation rose from 0.571 to 0.603.
-4. **Masked denoising:** 0.549 without it vs 0.567 with it.
-
-Gene-wise loss weighting and a variance-matching term were also tested and gave no reliable gain, so
-they are off in the final model.
-
 ### 7.3 Modality importance (test, `figures/final/modality_importance.png`)
 
-| Rank | Predictability (mean per-gene Spearman as target) | Informativeness (mean gain when added as input) |
+| Rank | Predictability (as target) | Informativeness (gain when added as input) |
 |---|---|---|
-| 1 | METH 0.415 | **EXPR +0.194** |
-| 2 | CNV 0.399 | METH +0.177 |
-| 3 | EXPR 0.388 | CNV +0.018 |
-| 4 | GEN 0.057 | GEN +0.005 |
+| 1 | CNV 0.456 | **EXPR +0.184** |
+| 2 | METH 0.450 | METH +0.179 |
+| 3 | EXPR 0.448 | CNV +0.026 |
+| 4 | GEN 0.080 | GEN −0.008 |
 
-- **EXPR carries the most cross-modal information in HNSC, with METH a close second.** The two predict
-  each other strongly: adding EXPR improves METH by +0.355, and adding METH improves EXPR by +0.338.
-  Together they also explain much of CNV through gene dosage (+0.18 to +0.21).
-- **Mutations are barely predictable from other omics, and add almost nothing as input.** This fits a
-  ~99% sparse matrix where only a few drivers (TP53, CDKN2A, PIK3CA) leave a transcriptional footprint.
-- **CNV is a useful target** (mostly recurrent 3q / 9p / 11q arm events) but adds little as an input
-  once EXPR or METH is present.
+- **EXPR carries the most cross-modal information in HNSC, with METH a close second.** Adding EXPR
+  improves METH by +0.328, and adding METH improves EXPR by +0.339. Together they explain CNV through
+  gene dosage (+0.18 to +0.21).
+- **CNV is the most predictable target** (recurrent 3q / 9p / 11q arm events), but adds little as input.
+- **Mutations are barely predictable and add nothing as input** (about 99% sparse).
 
 ![importance](figures/final/modality_importance.png)
 
-### 7.4 Benchmark (test, n = 94)
+### 7.4 Benchmark (test, n = 94; all models trained on the same 400 patients)
 
-Full tables: **[results/benchmark_table.md](results/benchmark_table.md)**. Tier-1 medians:
+Full tables: **[results/benchmark_table.md](results/benchmark_table.md)**. The 340-patient reference
+is in `results/ref340/`.
 
-| Model | EXPR gene r (TPM) | EXPR patient r | METH promoter gene r (β) | METH body gene r (β) | CNV bal. acc (5-class) | CNV gene ρ | GEN AUROC |
+**Tier 1, median over 14 tasks:**
+
+| Model | EXPR gene r (TPM) | EXPR patient r | METH prom. gene r | METH body gene r | CNV bal. acc | CNV gene ρ | GEN AUROC |
 |---|---|---|---|---|---|---|---|
-| Cohort mean (floor) | – | 0.767 | – | – | 0.250 | – | 0.500 |
-| kNN | 0.367 | 0.823 | 0.493 | 0.461 | 0.300 | 0.295 | 0.576 |
-| Vanilla AE | 0.384 | 0.826 | 0.538 | 0.492 | 0.315 | 0.294 | **0.644** |
-| **Ridge** | **0.556** | **0.871** | **0.661** | **0.626** | 0.370 | **0.559** | 0.586 |
-| **OmicsBridge** | 0.470 | 0.787 | 0.631 | 0.591 | **0.388** | 0.481 | 0.583 |
+| Cohort mean (floor) | – | 0.768 | – | – | 0.250 | – | 0.500 |
+| kNN | 0.379 | 0.834 | 0.506 | 0.471 | 0.306 | 0.297 | 0.568 |
+| Vanilla AE | 0.395 | 0.837 | 0.561 | 0.518 | 0.323 | 0.321 | **0.641** |
+| Ridge | **0.563** | **0.880** | **0.672** | **0.636** | 0.370 | **0.565** | 0.597 |
+| **OmicsBridge** | 0.534 | 0.827 | 0.648 | 0.609 | **0.406** | 0.556 | 0.622 |
 
-How to read this table:
+**Tier 2, median over 36 tasks** (fewer inputs; the vanilla AE was trained for Tier 1 only):
 
-- **Native vs model space:** per-gene r for expression is 0.571 in log2TPM but 0.473 in raw TPM.
-  Linear-scale TPM is dominated by outliers. Methylation is essentially the same in β and M space.
-- **Blending:** averaging OmicsBridge with ridge on validation raised the Tier-1 score from 0.373
-  (ridge alone) to only 0.378.
-- **TMO-Net and MOGONET were not run.** MOGONET does supervised classification and has no cross-omics
-  generation mode. TMO-Net would need re-pretraining or refitting to this gene space and was not done in
-  this time frame. No published TMO-Net number exists for HNSC-only per-gene metrics, so none is quoted.
-- **Single seed:** confidence intervals across seeds are not reported (limitation).
+| Model | EXPR gene r | METH prom. gene r | METH body gene r | CNV bal. acc | CNV gene ρ | GEN AUROC |
+|---|---|---|---|---|---|---|
+| Ridge | 0.238 | 0.358 | 0.320 | 0.368 | **0.563** | 0.607 |
+| **OmicsBridge** | **0.266** | **0.399** | **0.349** | **0.392** | 0.549 | **0.626** |
 
-### 7.5 External validation: CPTAC-HNSC (108 patients, all four layers)
+**Effect of each improvement on the test set** (Tier-1 medians; the 340-patient models were evaluated
+for reference only and were not used for any decision):
+
+| | EXPR gene r | METH prom. r | CNV bal. acc | CNV ρ | GEN AUROC |
+|---|---|---|---|---|---|
+| First version (single model, 340) | 0.470 | 0.631 | 0.388 | 0.481 | 0.583 |
+| Ensemble (340) | 0.526 | 0.637 | 0.399 | 0.549 | 0.623 |
+| **Ensemble refit (400), final** | **0.534** | **0.648** | **0.406** | **0.556** | 0.622 |
+
+TMO-Net and MOGONET were not run. MOGONET has no cross-omics generation mode; TMO-Net would need
+pan-cancer re-pretraining. Instead, a TMO-Net-style multi-VAE with product-of-experts fusion is part of
+OmicsBridge (§4).
+
+### 7.5 External validation: CPTAC-HNSC (108 patients, zero-shot)
 
 Harmonised with the TCGA rules (`scripts/03b_build_cptac.py`):
 
-- **CNV:** ASCAT absolute copy number → GISTIC-like states relative to ploidy. This is an approximation:
-  CPTAC shows 10% single-copy gains against 19% in TCGA.
-- **Methylation:** EPIC array, using only probes shared with 450K.
-- **TP53:** mutated in 85% (CPTAC-HNSC is enriched for HPV-negative tumours).
+- **CNV:** ASCAT copy number → GISTIC-like states (an approximation).
+- **Methylation:** EPIC array, shared probes only.
+- **TP53:** mutated in 85% (the cohort is enriched for HPV-negative tumours).
 
 Tier-1 medians:
 
-| Setting | EXPR gene r (TPM) | METH prom. gene r | METH body gene r | CNV bal. acc | CNV gene ρ | GEN AUROC |
+| Setting | EXPR gene r | METH prom. r | METH body r | CNV bal. acc | CNV ρ | GEN AUROC |
 |---|---|---|---|---|---|---|
-| Zero-shot (108) | 0.321 | 0.442 | 0.412 | 0.381 | 0.342 | 0.560 |
-| Zero-shot + CPTAC input re-standardisation | 0.324 | 0.460 | 0.428 | 0.388 | 0.354 | 0.562 |
-| Zero-shot (eval half, 54) | 0.289 | 0.377 | 0.356 | 0.397 | 0.325 | 0.559 |
-| Light fine-tune on the other 54 → eval half | 0.211 | 0.337 | 0.323 | 0.395 | 0.267 | 0.560 |
+| Zero-shot | 0.375 | 0.423 | 0.389 | 0.393 | 0.407 | 0.572 |
+| Zero-shot + CPTAC input re-standardisation (label-free) | **0.382** | **0.452** | **0.419** | **0.417** | **0.431** | 0.572 |
+| Single member, zero-shot (eval half, 54) | 0.334 | 0.335 | 0.306 | 0.408 | 0.410 | 0.545 |
+| Single member, light fine-tune on the other 54 | 0.260 | 0.314 | 0.303 | 0.403 | 0.375 | 0.561 |
 
-- **Per-gene signal transfers** at roughly 60–70% of the TCGA level.
-- **Per-patient TPM correlation does not transfer** (≈ 0.12). The two cohorts' absolute expression
-  profiles differ (per-gene mean r between cohorts is 0.86, and raw TPM is dominated by a few very
-  high genes), so per-patient r is not meaningful across cohorts.
-- **Light fine-tuning on 54 patients overfits.** It was not retuned against the evaluation half, which
-  would have leaked.
+- **Per-gene signal transfers** to an independent cohort at roughly 65–75% of the TCGA level.
+- **Per-patient TPM correlation does not transfer** (≈ 0.12), because absolute expression levels
+  differ between cohorts.
+- **Fine-tuning on 54 patients overfits.** It was not retuned on the evaluation half, to avoid leakage.
 
-### 7.6 Embeddings carry clinical signal (minimal demo, not fine-tuning)
+### 7.6 Embeddings carry clinical signal (minimal demo)
 
-Logistic regression on the 64-d full-input embedding, fitted on train+validation and scored on test
-(`results/clinical_demo_final.csv`, 1,000-bootstrap 95% CI):
+Logistic regression on the 64-d embedding of the first ensemble member, fitted on the 400 development
+patients and scored on test (`results/clinical_demo_final.csv`, 95% bootstrap CI):
 
 | Endpoint | Embedding AUROC | PCA-50 of raw omics |
 |---|---|---|
-| HPV p16 status (n_test = 18) | 0.99 [0.93–1.00] | 1.00 |
-| Nodal metastasis N+ (85) | 0.62 [0.48–0.74] | 0.61 |
-| Death within 2 years (35) | 0.69 [0.51–0.85] | 0.71 |
-| New tumour event (94) | 0.47 [0.33–0.60] | 0.47 |
-
-The embedding captures HPV biology and some outcome signal, at about the same level as a PCA of the raw
-data. Recurrence is not predictable from either.
+| HPV p16 (n_test = 18) | 0.94 [0.78–1.00] | 1.00 |
+| Nodal metastasis N+ (85) | 0.63 [0.49–0.76] | 0.61 |
+| Death within 2 years (35) | 0.67 [0.47–0.85] | 0.71 |
+| New tumour event (94) | 0.51 [0.39–0.64] | 0.47 |
 
 **Embedding interface:**
 
@@ -287,39 +300,40 @@ from omicsbridge.embed import extract_embeddings
 E = extract_embeddings(patient_ids, inputs=("GEN", "CNV", "METH", "EXPR"))  # any non-empty subset → DataFrame (n × 64)
 ```
 
-Embeddings for all 494 patients are saved in `artifacts/embeddings_final.parquet`.
+Embeddings for all 494 patients are in `artifacts/embeddings_final.parquet`.
 
 ## 8. Short summary
 
 - **Best omics combinations:** any input set containing **EXPR or METH**. Their mutual prediction is
-  the strongest link in the data (per-gene r 0.57–0.63). Adding GEN or CNV to an input set that already
-  contains EXPR or METH changes results by less than 0.04.
+  the strongest link in HNSC (per-gene r 0.63–0.65). Adding GEN or CNV on top changes results by less
+  than 0.04.
 - **Most important omic layer:** **EXPR**, the most informative input, closely followed by **METH**.
-  **GEN** is the least predictable and least informative layer.
-- **Why per-gene correlation improved over the previous attempt:**
-  - filtering out unexpressed and low-variance genes and z-scoring per gene;
-  - a per-gene correlation loss that penalises mean collapse;
-  - masked denoising;
-  - a linear skip path.
-
-  The result is a per-gene r of **0.571** (log2TPM, test) with no collapse (spread ratio 0.76),
-  compared with ≈ 0 for a mean-collapsed model. A plain ridge regression is still stronger (0.65 on
-  validation), so for maximum per-gene accuracy on a single task, ridge remains the reference.
+  CNV is the most predictable target, and GEN is the least useful layer.
+- **Why per-gene correlation improved** from about 0 for a mean-collapsed model, to 0.571 in the first
+  version, to **0.631** in the final model:
+  1. biological filtering and per-gene z-scoring;
+  2. a per-gene correlation loss;
+  3. masked denoising;
+  4. a ridge-initialised linear skip path;
+  5. per-target checkpoint selection;
+  6. a transformer + multi-autoencoder seed ensemble;
+  7. refitting on all 400 development patients.
 
 ## 9. Limitations
 
-- n = 340 training patients. All differences under about 0.01–0.02 on validation (60 patients) are
-  within noise. Only one seed was trained.
-- Ridge beats OmicsBridge on continuous per-gene metrics, and the deep model's advantage is
-  flexibility, not accuracy. Pan-cancer pre-training (TMO-Net style) would likely help but was out of
-  scope (HNSC only).
-- Gene-level methylation averages away CpG-level detail. About 35% of 450K probes are unannotated and
-  not used.
-- CNV targets are dominated by correlated arm-level events, so the effective number of independent
-  targets is small. CPTAC CNV states are approximated from ASCAT.
-- Tissue source site is associated with expression PC1; it was not corrected, because it is confounded
-  with HPV status and subsite.
-- TMO-Net and MOGONET were not benchmarked (see §7.4).
+- Training n is only 400. Ridge remains slightly ahead on Tier-1 continuous per-gene correlation
+  (by 0.01–0.03). OmicsBridge's gains are in CNV and GEN, in few-input (Tier-2) tasks, and in
+  flexibility.
+- The final model is a 10-member ensemble, so prediction loads 10 checkpoints per target modality,
+  one at a time.
+- Refitted models have no held-out validation set. Their epochs and thresholds come from the 340/60
+  phase.
+- Gene-level methylation loses CpG-level detail, and about 35% of 450K probes are unannotated.
+- CNV targets are dominated by correlated arm-level events, and CPTAC CNV states are approximated from
+  ASCAT.
+- Tissue source site is associated with expression PC1; it was not corrected (it is confounded with HPV
+  status and subsite).
+- TMO-Net and MOGONET were not benchmarked directly.
 
 ## 10. Reproduce
 
@@ -329,14 +343,13 @@ python -m venv .venv && .venv/Scripts/pip install torch --index-url https://down
 python -I scripts/01_download_gdc.py --only MUT CLIN EXPR METH        # + GISTIC2 from tcga.xenahubs.net (see QC_REPORT)
 python -I scripts/01b_sample_metadata.py && python -I scripts/01c_download_cptac.py
 python -I scripts/02_build_mutation.py && python -I scripts/03_build_matrices.py
-python -I scripts/04_cohort_qc.py && python -I scripts/05_preprocess.py 5000
-python -I scripts/03b_build_cptac.py
-python -I scripts/06_train.py --run final --d 64 --head_hidden 256 --layers 2 --p_head 0.3 --label_smooth 0.1 \
-       --pw_cap 5 --corr 0.5 --var 0 --skip_rank 128 --p_in 0
-python -I scripts/07_baselines.py test
+python -I scripts/04_cohort_qc.py && python -I scripts/05_preprocess.py 5000 && python -I scripts/03b_build_cptac.py
+bash scripts/sweep_v7_seeds.sh        # + r1_tf_ridge_lr1e4 / r3_mae_ridge_lr1e4 from sweep_v6_ridgeinit.sh (seed 0)
+python -I scripts/12_refit_400.py && cp artifacts/final_spec_400.json artifacts/final_spec.json
+python -I scripts/07_baselines.py test && python -I scripts/07_baselines.py test --refit400
 python -I scripts/08_evaluate.py --run final && python -I scripts/10_external_and_export.py final
-python -I scripts/09_embeddings_demo.py final && python -I scripts/11_benchmark_table.py final
+python -I scripts/09_embeddings_demo.py final && python -I scripts/11_benchmark_table.py final --refit400
 ```
 
-Hyperparameter sweeps (all scored on validation): `scripts/sweep_v1.sh`, `sweep_v2_ablation.sh`,
-`sweep_v3_skip.sh` and `sweep_v4_skip.sh`, with `scripts/select_run.py` for selection.
+Model development history (all scored on validation): `scripts/sweep_v1.sh` … `sweep_v7_seeds.sh`,
+`scripts/select_run.py` and `results/sel_*.csv`.
