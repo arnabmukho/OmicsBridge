@@ -8,3 +8,6 @@ logs/tensorboard/
 *.tar.gz
 data/annotation/dl/
 data/raw_cptac/
+data/processed/*.npz
+data/processed_cptac/
+results/predictions/*/CNV_prob.parquet
