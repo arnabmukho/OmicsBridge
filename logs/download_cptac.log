@@ -70,3 +70,12 @@ retry 1 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetErro
 retry 2 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
 retry 3 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
 CNV: 30/108
+CNV: 40/108
+CNV: 50/108
+CNV: 60/108
+CNV: 70/108
+CNV: 80/108
+CNV: 90/108
+CNV: 100/108
+CNV: 108/108
+METH: 10/148

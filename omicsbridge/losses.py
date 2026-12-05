@@ -58,7 +58,7 @@ def cnv_loss(logits, cls, sel, class_w, cfg):
     if sel.sum() == 0:
         return out
     lg, c = logits[sel], cls[sel]
-    ce = F.cross_entropy(lg.reshape(-1, 5), c.reshape(-1), weight=class_w, reduction="none").view(c.shape).mean(1)
+    ce = F.cross_entropy(lg.reshape(-1, 5), c.reshape(-1), weight=class_w, reduction="none", label_smoothing=cfg.get("label_smooth", 0.0)).view(c.shape).mean(1)
     ev = (lg.softmax(-1) * torch.arange(-2, 3, device=lg.device)).sum(-1)
     ordinal = ((ev - (c - 2).float()) ** 2).mean(1)
     out[sel] = ce + cfg["cnv_ordinal"] * ordinal

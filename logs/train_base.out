@@ -9,3 +9,20 @@ epoch=7 train_loss=1.842 val_loss=1.962 val_loss_tier1=2.509 lr=0.0003 grad_norm
 epoch=8 train_loss=1.694 val_loss=1.99 val_loss_tier1=2.557 lr=0.0003 grad_norm=0.7176 wall_s=2.499 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5699
 epoch=9 train_loss=1.475 val_loss=2.044 val_loss_tier1=2.627 lr=0.0003 grad_norm=0.6807 wall_s=5.61 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5931
 epoch=10 train_loss=1.51 val_loss=2.147 val_loss_tier1=2.76 lr=0.0003 grad_norm=0.804 wall_s=2.446 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5906
+epoch=11 train_loss=1.471 val_loss=2.258 val_loss_tier1=2.918 lr=0.0003 grad_norm=0.9433 wall_s=2.761 peak_vram_gb=1.363 val_primary_expr_gene_r=0.588
+epoch=12 train_loss=1.329 val_loss=2.327 val_loss_tier1=3.015 lr=0.0003 grad_norm=0.8603 wall_s=2.519 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5857
+epoch=13 train_loss=1.185 val_loss=2.428 val_loss_tier1=3.148 lr=0.0003 grad_norm=0.7866 wall_s=2.472 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5982
+epoch=14 train_loss=1.149 val_loss=2.505 val_loss_tier1=3.254 lr=0.0003 grad_norm=0.8679 wall_s=4.482 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5886
+epoch=15 train_loss=0.9302 val_loss=2.598 val_loss_tier1=3.385 lr=0.00015 grad_norm=0.7228 wall_s=2.52 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5888
+epoch=16 train_loss=0.9592 val_loss=2.695 val_loss_tier1=3.515 lr=0.0003 grad_norm=0.7801 wall_s=2.612 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5869
+epoch=17 train_loss=0.9601 val_loss=2.841 val_loss_tier1=3.71 lr=0.0003 grad_norm=0.7662 wall_s=2.445 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5925
+epoch=18 train_loss=0.825 val_loss=2.933 val_loss_tier1=3.828 lr=0.0003 grad_norm=0.6681 wall_s=2.451 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5832
+epoch=19 train_loss=0.8971 val_loss=3.004 val_loss_tier1=3.932 lr=0.0003 grad_norm=0.8737 wall_s=2.54 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5833
+epoch=20 train_loss=0.7502 val_loss=3.06 val_loss_tier1=4.003 lr=0.0003 grad_norm=0.6994 wall_s=2.412 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5796
+epoch=21 train_loss=0.7884 val_loss=3.148 val_loss_tier1=4.122 lr=0.0003 grad_norm=0.8025 wall_s=2.393 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5739
+epoch=22 train_loss=0.8275 val_loss=3.278 val_loss_tier1=4.303 lr=0.0003 grad_norm=0.97 wall_s=2.346 peak_vram_gb=1.364 val_primary_expr_gene_r=0.5694
+epoch=23 train_loss=0.8419 val_loss=3.296 val_loss_tier1=4.324 lr=0.0003 grad_norm=1.117 wall_s=2.417 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5701
+epoch=24 train_loss=0.6808 val_loss=3.405 val_loss_tier1=4.463 lr=0.00015 grad_norm=0.8449 wall_s=2.362 peak_vram_gb=1.364 val_primary_expr_gene_r=0.5698
+epoch=25 train_loss=0.636 val_loss=3.46 val_loss_tier1=4.532 lr=0.0003 grad_norm=0.7415 wall_s=2.84 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5701
+epoch=26 train_loss=0.5684 val_loss=3.569 val_loss_tier1=4.679 lr=0.0003 grad_norm=0.7424 wall_s=2.412 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5771
+{'best_val_loss': 1.9254224491119385, 'best_epoch': 6, 'stopped_epoch': 26, 'n_params': 67250355, 'peak_vram_gb_max': 1.3638958930969238}
