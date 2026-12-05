@@ -33,7 +33,20 @@ plt.rcParams.update({"figure.dpi": 120, "axes.spines.top": False, "axes.spines.r
 ap = argparse.ArgumentParser(); ap.add_argument("--run", default="final"); a = ap.parse_args()
 FIG = ROOT / "figures" / a.run; FIG.mkdir(parents=True, exist_ok=True)
 RES = ROOT / "results"
-model, D = load(a.run)
+from omicsbridge import ensemble as ENS  # noqa: E402
+if (ROOT / "artifacts/final_spec.json").exists() and a.run == "final":
+    _, D = load(ENS.final_spec()["runs"][0])
+    model = ENS.embedding_model()
+    _PRED = ENS.predict_all([t["name"] for t in TASKS], {"val": (D, D.idx["val"]), "test": (D, D.idx["test"])})
+else:
+    model, D = load(a.run); _PRED = None
+
+
+def PMS(task, split):
+    """Model-space prediction for a task on a split (ensemble if final_spec exists)."""
+    if _PRED is not None:
+        return None, _PRED[(task, split)]
+    return predict_model_space(model, D, task, D.idx[split])
 scal = dict(np.load(ROOT / "artifacts/scalers.npz"))
 PRIMARY = "GEN+CNV+METH->EXPR"
 
@@ -44,7 +57,7 @@ def savefig(n):
 
 # ---------------- 1. GEN thresholds on VAL ----------------
 va = D.idx["val"]
-_, pv = predict_model_space(model, D, "CNV+METH+EXPR->GEN", va)
+_, pv = PMS("CNV+METH+EXPR->GEN", "val")
 yv = D.x["GEN"][va].cpu().numpy(); genes = D.cfg["columns"]["GEN"]
 thr = {}
 for j, g in enumerate(genes):
@@ -69,7 +82,7 @@ all_res, rows, uni = {}, [], {}
 for split in ("val", "test"):
     idx = D.idx[split]; all_res[split] = {}
     for t in TASKS:
-        _, p = predict_model_space(model, D, t["name"], idx)
+        _, p = PMS(t["name"], split)
         r = evaluate_preds(p, D, idx, scal, thr)
         all_res[split][t["name"]] = r
         if split == "test":
@@ -101,7 +114,7 @@ savefig("loss_total")
 # ---------------- 4. primary-task diagnostics ----------------
 te = D.idx["test"]
 sys.path.insert(0, str(ROOT / "scripts"))
-_, p = predict_model_space(model, D, PRIMARY, te)
+_, p = PMS(PRIMARY, "test")
 obs = observed_model_space(D, te)
 pats = [D.patients[i] for i in te.tolist()]
 nat_p = inverse_transform(p, D, pats, scal); nat_o = inverse_transform({"EXPR": obs["EXPR"]}, D, pats, scal)
@@ -133,7 +146,7 @@ for axx, d, ttl in ((ax[0], o, "observed"), (ax[1], pr, "predicted")):
     im = axx.imshow(d.values[order].T, aspect="auto", cmap="viridis", vmin=vmin, vmax=vmax)
     axx.set_yticks(range(len(top))); axx.set_yticklabels(d.columns, fontsize=5); axx.set_title(f"{ttl} native log2(TPM+1), top-40 genes, test patients")
 plt.colorbar(im, ax=ax); plt.savefig(FIG / "primary_heatmap_top_genes.png"); plt.close()
-_, pm = predict_model_space(model, D, "GEN+CNV+EXPR->METH", te)
+_, pm = PMS("GEN+CNV+EXPR->METH", "test")
 nm_p = inverse_transform(pm, D, pats, scal); nm_o = inverse_transform({"METH": obs["METH"]}, D, pats, scal)
 cmb = Mx.continuous(nm_p["METH_promoter_beta"].values, nm_o["METH_promoter_beta"].values)
 tb = np.argsort(-np.nan_to_num(cmb["_gene_r"]))[:40]

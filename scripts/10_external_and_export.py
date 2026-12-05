@@ -24,8 +24,13 @@ from importlib import import_module  # noqa: E402
 T = import_module("06_train")
 
 run = next((a for a in sys.argv[1:] if not a.startswith("--")), "final")
-model, D = load(run)
-cfg = json.loads((ROOT / "logs" / run / "config.json").read_text())
+from omicsbridge import ensemble as ENS  # noqa: E402
+USE_ENS = (ROOT / "artifacts/final_spec.json").exists() and run == "final"
+if USE_ENS:
+    _, D = load(ENS.final_spec()["runs"][0]); model = None
+else:
+    model, D = load(run)
+cfg = json.loads((ROOT / "logs" / (ENS.final_spec()["runs"][0] if USE_ENS else run) / "config.json").read_text())
 scal = dict(np.load(ROOT / "artifacts/scalers.npz"))
 thr = json.loads((ROOT / "artifacts/gen_thresholds.json").read_text())
 dev = "cuda"
@@ -59,8 +64,9 @@ THREE_TO_ONE = [t for t in TASKS if t["tier"] == 1 and len(t["targets"]) == 1]
 def export(Dx, idx, cohort, mdl):
     out = ROOT / "results/predictions" / cohort; out.mkdir(parents=True, exist_ok=True)
     pats = [Dx.patients[i] for i in idx.tolist()]
+    pre = ENS.predict_all(THREE_TO_ONE, {"c": (Dx, idx)}) if mdl is None else None
     for t in THREE_TO_ONE:
-        _, p = predict_model_space(mdl, Dx, t["name"], idx)
+        p = pre[(t["name"], "c")] if mdl is None else predict_model_space(mdl, Dx, t["name"], idx)[1]
         for k, df in inverse_transform(p, Dx, pats, scal, thr).items():
             if isinstance(df.columns, pd.MultiIndex):
                 df.columns = [f"{g}|{s}" for g, s in df.columns]
@@ -70,8 +76,9 @@ def export(Dx, idx, cohort, mdl):
 
 def evaluate_all(mdl, Dx, idx, label):
     rows = []
+    pre = ENS.predict_all(TASKS, {"c": (Dx, idx)}) if mdl is None else None
     for t in TASKS:
-        _, p = predict_model_space(mdl, Dx, t["name"], idx)
+        p = pre[(t["name"], "c")] if mdl is None else predict_model_space(mdl, Dx, t["name"], idx)[1]
         rows.append({"task": t["name"], "tier": t["tier"], "setting": label, **headline(evaluate_preds(p, Dx, idx, scal, thr))})
     return pd.DataFrame(rows)
 
@@ -110,7 +117,8 @@ cols0 = [c for c in zs.columns if c not in ("task", "tier", "setting")]
 print(zs[zs.tier == 1].groupby("setting")[cols0].median().round(3).T.to_string())
 
 # light fine-tuning on half, evaluate on the other half
-ft = copy.deepcopy(model); ft.train()
+base = ENS._load(ENS.final_spec()["runs"][0], "best.pt", None) if USE_ENS else model  # single member for fine-tuning
+ft = copy.deepcopy(base); ft.train()
 opt = torch.optim.AdamW(ft.parameters(), lr=1e-4, weight_decay=cfg["wd"])
 R = T.task_roles(dev); rng = np.random.default_rng(0)
 t1 = [t["id"] for t in TASKS if t["tier"] == 1]; t2 = [t["id"] for t in TASKS if t["tier"] == 2]
@@ -122,8 +130,8 @@ for ep in range(30):
         tot, _, _ = T.compute_loss(ft, C, b, roles, cfg, {})
         opt.zero_grad(); tot.mean().backward(); torch.nn.utils.clip_grad_norm_(ft.parameters(), 1.0); opt.step()
 ft.eval()
-res = pd.concat([evaluate_all(model, C, C.idx["eval"], "zero-shot (eval half)"),
-                 evaluate_all(ft, C, C.idx["eval"], "fine-tuned (eval half)")])
+res = pd.concat([evaluate_all(base, C, C.idx["eval"], "zero-shot, single member (eval half)"),
+                 evaluate_all(ft, C, C.idx["eval"], "fine-tuned, single member (eval half)")])
 res.to_csv(ROOT / "results/cptac_finetune.csv", index=False)
 cols = [c for c in res.columns if c not in ("task", "tier", "setting")]
 print(res[res.tier == 1].groupby("setting")[cols].median().round(3).T.to_string())
