@@ -36,5 +36,20 @@
       "miRNA": 1881,
       "TEC": 1057
     }
+  },
+  "meth_probes_after_na_filter": 412391,
+  "meth_beta_promoter": {
+    "input": 19234,
+    "mapped": 18667,
+    "unmapped": 567,
+    "final_unique": 18637,
+    "patients": 528
+  },
+  "meth_beta_body": {
+    "input": 16486,
+    "mapped": 15980,
+    "unmapped": 506,
+    "final_unique": 15959,
+    "patients": 528
   }
 }

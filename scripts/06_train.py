@@ -154,7 +154,9 @@ def main():
             task_rows.append({"epoch": ep, "task": TASKS[i]["name"], "tier": TASKS[i]["tier"],
                               "train_loss": (tsum[i] / tcnt[i]).item() if tcnt[i] > 0 else np.nan,
                               "val_loss": v[i]["loss"], "val_expr_gene_r": v[i].get("expr_gene_r_median", np.nan)})
-            tb.add_scalars(f"task/{TASKS[i]['name']}", {"val": v[i]["loss"]} | ({"train": task_rows[-1]["train_loss"]} if tcnt[i] > 0 else {}), ep)
+            tag = TASKS[i]["name"].replace("->", "_to_").replace("+", "_")
+            tb.add_scalar(f"val_task/{tag}", v[i]["loss"], ep)
+            if tcnt[i] > 0: tb.add_scalar(f"train_task/{tag}", task_rows[-1]["train_loss"], ep)
         for k, val in row.items():
             if k != "epoch": tb.add_scalar(f"epoch/{k}", val, ep)
         pd.DataFrame(ep_rows).to_csv(logd / "epochs.csv", index=False)

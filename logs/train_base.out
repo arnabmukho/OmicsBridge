@@ -1,0 +1,11 @@
+params 67.3M dims {'GEN': 371, 'CNV': 5000, 'METH': 10000, 'EXPR': 5000}
+epoch=1 train_loss=3.181 val_loss=3.154 val_loss_tier1=4.094 lr=6.14e-05 grad_norm=0.4279 wall_s=2.804 peak_vram_gb=1.363 val_primary_expr_gene_r=0.03889
+epoch=2 train_loss=2.964 val_loss=2.307 val_loss_tier1=2.929 lr=0.0001214 grad_norm=0.3379 wall_s=2.644 peak_vram_gb=1.363 val_primary_expr_gene_r=0.3325
+epoch=3 train_loss=2.492 val_loss=2.026 val_loss_tier1=2.571 lr=0.0001814 grad_norm=0.5683 wall_s=2.601 peak_vram_gb=1.362 val_primary_expr_gene_r=0.4621
+epoch=4 train_loss=2.343 val_loss=1.936 val_loss_tier1=2.472 lr=0.0002414 grad_norm=0.6904 wall_s=2.409 peak_vram_gb=1.362 val_primary_expr_gene_r=0.517
+epoch=5 train_loss=2.225 val_loss=1.951 val_loss_tier1=2.476 lr=0.0003 grad_norm=0.7449 wall_s=2.692 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5331
+epoch=6 train_loss=2.082 val_loss=1.925 val_loss_tier1=2.461 lr=0.0003 grad_norm=0.695 wall_s=5.047 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5571
+epoch=7 train_loss=1.842 val_loss=1.962 val_loss_tier1=2.509 lr=0.0003 grad_norm=0.7683 wall_s=2.656 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5635
+epoch=8 train_loss=1.694 val_loss=1.99 val_loss_tier1=2.557 lr=0.0003 grad_norm=0.7176 wall_s=2.499 peak_vram_gb=1.363 val_primary_expr_gene_r=0.5699
+epoch=9 train_loss=1.475 val_loss=2.044 val_loss_tier1=2.627 lr=0.0003 grad_norm=0.6807 wall_s=5.61 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5931
+epoch=10 train_loss=1.51 val_loss=2.147 val_loss_tier1=2.76 lr=0.0003 grad_norm=0.804 wall_s=2.446 peak_vram_gb=1.362 val_primary_expr_gene_r=0.5906

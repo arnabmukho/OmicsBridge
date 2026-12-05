@@ -45,3 +45,28 @@ EXPR: 60/232
 EXPR: 70/232
 retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
 EXPR: 80/232
+EXPR: 90/232
+EXPR: 100/232
+EXPR: 110/232
+EXPR: 120/232
+EXPR: 130/232
+EXPR: 140/232
+EXPR: 150/232
+EXPR: 160/232
+EXPR: 170/232
+EXPR: 180/232
+EXPR: 190/232
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+EXPR: 200/232
+EXPR: 210/232
+EXPR: 220/232
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+EXPR: 230/232
+EXPR: 232/232
+CNV: 10/108
+CNV: 20/108
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+retry 1 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+retry 2 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+retry 3 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+CNV: 30/108
