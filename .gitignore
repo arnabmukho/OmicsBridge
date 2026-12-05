@@ -6,3 +6,4 @@ data/processed/*.csv.gz
 artifacts/checkpoints/
 logs/tensorboard/
 *.tar.gz
+data/annotation/dl/

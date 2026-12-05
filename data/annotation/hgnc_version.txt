@@ -1,0 +1,1 @@
+Downloaded 2026-12-05: HGNC complete set (storage.googleapis.com/public-download-files/hgnc), GPL13534 manifest v1.1 (NCBI GEO FTP)
