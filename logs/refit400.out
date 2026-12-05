@@ -1,2 +1,11 @@
 r1_tf_ridge_lr1e4_refit400 {'GEN': 5, 'CNV': 29, 'METH': 16, 'EXPR': 16}
 r1_s1_refit400 {'GEN': 4, 'CNV': 30, 'METH': 28, 'EXPR': 12}
+r1_s2_refit400 {'GEN': 5, 'CNV': 29, 'METH': 30, 'EXPR': 42}
+r1_s3_refit400 {'GEN': 8, 'CNV': 35, 'METH': 12, 'EXPR': 26}
+r1_s4_refit400 {'GEN': 6, 'CNV': 41, 'METH': 32, 'EXPR': 21}
+r3_mae_ridge_lr1e4_refit400 {'GEN': 7, 'CNV': 16, 'METH': 12, 'EXPR': 10}
+r3_s1_refit400 {'GEN': 7, 'CNV': 18, 'METH': 12, 'EXPR': 12}
+r3_s2_refit400 {'GEN': 6, 'CNV': 17, 'METH': 18, 'EXPR': 10}
+r3_s3_refit400 {'GEN': 7, 'CNV': 16, 'METH': 16, 'EXPR': 11}
+r3_s4_refit400 {'GEN': 5, 'CNV': 17, 'METH': 13, 'EXPR': 12}
+done ['r1_tf_ridge_lr1e4_refit400', 'r1_s1_refit400', 'r1_s2_refit400', 'r1_s3_refit400', 'r1_s4_refit400', 'r3_mae_ridge_lr1e4_refit400', 'r3_s1_refit400', 'r3_s2_refit400', 'r3_s3_refit400', 'r3_s4_refit400']

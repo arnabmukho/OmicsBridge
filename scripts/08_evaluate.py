@@ -65,7 +65,11 @@ for j, g in enumerate(genes):
         f, t, th = roc_curve(yv[:, j], pv["GEN"][:, j]); thr[g] = float(np.clip(th[np.argmax(t - f)], 1e-4, 1))
     else:
         thr[g] = float(scal["GEN_prevalence"][j])
-(ROOT / "artifacts/gen_thresholds.json").write_text(json.dumps(thr))
+if (ROOT / "artifacts/final_spec.json").exists() and "REFIT" in ENS.final_spec().get("description", "") and a.run == "final":
+    # refit models have seen VAL: keep the out-of-sample thresholds calibrated by the 340-patient ensemble
+    thr = json.loads((ROOT / "artifacts/gen_thresholds_340val.json").read_text())
+else:
+    (ROOT / "artifacts/gen_thresholds.json").write_text(json.dumps(thr))
 
 # ---------------- 2. all tasks ----------------
 def unified_scores(pred, idx):
