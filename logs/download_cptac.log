@@ -1,0 +1,46 @@
+{
+ "MUT": {
+  "files": 110,
+  "cases": 108,
+  "tumor_cases": 108
+ },
+ "EXPR": {
+  "files": 232,
+  "cases": 108,
+  "tumor_cases": 108
+ },
+ "CNV": {
+  "files": 108,
+  "cases": 108,
+  "tumor_cases": 108
+ },
+ "METH": {
+  "files": 148,
+  "cases": 108,
+  "tumor_cases": 108
+ },
+ "CLIN": {
+  "files": 0,
+  "cases": 0,
+  "tumor_cases": 0
+ }
+}
+MUT: 10/110
+MUT: 20/110
+MUT: 30/110
+MUT: 40/110
+MUT: 50/110
+MUT: 60/110
+MUT: 70/110
+MUT: 80/110
+MUT: 90/110
+MUT: 100/110
+MUT: 110/110
+EXPR: 10/232
+EXPR: 20/232
+EXPR: 30/232
+EXPR: 40/232
+EXPR: 50/232
+EXPR: 60/232
+EXPR: 70/232
+retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))

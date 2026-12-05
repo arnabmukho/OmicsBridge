@@ -7,3 +7,6 @@ METH        580    528  7.576410
 MUT         511    509  0.029710
 METH: 10/107
 retry 0 ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None)))
+METH: 20/107
+METH: 30/107
+METH: 40/107
