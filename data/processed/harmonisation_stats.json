@@ -1,0 +1,23 @@
+{
+  "mut_binary": {
+    "input": 15093,
+    "mapped": 15038,
+    "unmapped": 55,
+    "final_unique": 15038,
+    "patients": 508
+  },
+  "mut_counts": {
+    "input": 15093,
+    "mapped": 15038,
+    "unmapped": 55,
+    "final_unique": 15038,
+    "patients": 508
+  },
+  "cnv_gistic": {
+    "input": 24776,
+    "mapped": 23241,
+    "unmapped": 1535,
+    "final_unique": 23149,
+    "patients": 522
+  }
+}
