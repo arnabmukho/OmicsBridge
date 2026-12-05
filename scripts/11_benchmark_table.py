@@ -30,7 +30,7 @@ def fmt(df):
     return df.to_markdown(floatfmt=".3f")
 
 
-out = ["# Benchmark (TCGA-HNSC test set, n = 94; hyper-parameters chosen on validation only)\n",
+out = ["# Benchmark (TCGA-HNSC test set, n = 94; hyper-parameters chosen on validation only; all models trained on " + ("400 (train+val)" if REFIT else "340 (train)") + " patients)\n",
        "Median over tasks of each task's headline metric. Continuous metrics are per-gene medians in native space "
        "(TPM, beta); CNV = 5-class balanced accuracy and per-gene Spearman of the expected state; GEN = median per-gene AUROC.\n",
        "## Tier 1 (14 tasks; vanilla AE trained only for these)\n", fmt(d[d.tier == 1].groupby("model")[COLS].median()),

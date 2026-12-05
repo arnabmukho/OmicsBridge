@@ -31,11 +31,11 @@ E:\Anyomics\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:2071: Futu
 E:\Anyomics\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
   warnings.warn(
           endpoint               features  n_train  n_test  pos_rate_test  test_auroc  ci_low  ci_high
-0          hpv_p16  OmicsBridge embedding       84      18          0.389       0.987   0.925    1.000
+0          hpv_p16  OmicsBridge embedding       84      18          0.389       0.935   0.775    1.000
 1          hpv_p16       PCA-50 raw omics       84      18          0.389       1.000   1.000    1.000
-2         nodal_N+  OmicsBridge embedding      340      85          0.718       0.651   0.518    0.776
+2         nodal_N+  OmicsBridge embedding      340      85          0.718       0.631   0.488    0.757
 3         nodal_N+       PCA-50 raw omics      340      85          0.718       0.606   0.472    0.735
-4  new_tumor_event  OmicsBridge embedding      400      94          0.287       0.452   0.311    0.588
+4  new_tumor_event  OmicsBridge embedding      400      94          0.287       0.511   0.385    0.636
 5  new_tumor_event       PCA-50 raw omics      400      94          0.287       0.465   0.327    0.593
-6         death_2y  OmicsBridge embedding      183      35          0.600       0.650   0.457    0.846
+6         death_2y  OmicsBridge embedding      183      35          0.600       0.667   0.471    0.849
 7         death_2y       PCA-50 raw omics      183      35          0.600       0.707   0.482    0.878
