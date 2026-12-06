@@ -23,6 +23,7 @@ from .data import OmicsData
 
 ROOT = Path(__file__).resolve().parents[1]
 _CACHE = {}
+_DATA = {}
 
 
 def _resolve_task(task):
@@ -42,7 +43,12 @@ def load(run="final", ckpt="best.pt", device="cuda"):
         from .build import build_model
         m = build_model(c, c["dims"]).to(device)
         m.load_state_dict(ck["state"]); m.eval()
-        _CACHE[key] = (m, OmicsData(device, pw_cap=c.get("pw_cap", 30.0)))
+        dk = (device, c.get("pw_cap", 30.0))
+        if dk not in _DATA:
+            _DATA[dk] = OmicsData(device, pw_cap=dk[1])          # one shared data object (cis attached once)
+        while len(_CACHE) >= 4:                                  # bounded model cache (GPU memory)
+            _CACHE.pop(next(iter(_CACHE)))
+        _CACHE[key] = (m, _DATA[dk])
     return _CACHE[key]
 
 
@@ -82,8 +88,11 @@ def predict_model_space(model, D, task, idx, x=None):
     for i, m in enumerate(MODS):
         if m in t["inputs"]: roles[:, i] = ROLE_INPUT
         if m in t["targets"]: roles[:, i] = ROLE_TARGET
+    if getattr(model, "uses_cis", False) and x is None:
+        from .cis import attach_cis
+        attach_cis(D)
     x = x if x is not None else D.batch(idx)
-    x = {m: (x[m] if m in t["inputs"] else torch.zeros_like(x[m])) for m in MODS}  # targets never seen
+    x = {m: (x[m] if m in t["inputs"] else torch.zeros_like(x[m])) for m in MODS} | {k: v for k, v in x.items() if k.startswith("cis_")}  # targets never seen; cis gated by roles
     out = model(x, roles)
     res = {}
     for m in t["targets"]:

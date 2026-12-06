@@ -1,17 +1,17 @@
 {
- "description": "Final OmicsBridge = ensemble of 5 transformer seeds (r1 config) + 5 multi-autoencoder seeds (r3 config); each target modality uses that run's best_mod_<M>.pt; outputs averaged (z-scores / probabilities). Embeddings: runs[0] best.pt. REFIT on 400 (train+val) at validation-selected per-modality epochs.",
- "selection": "Validation Tier-1 mean per-gene Spearman 0.3802 (ridge reference 0.3764); results/sel_ens_seeds.csv. Test set not used. Refit declared final BEFORE any test evaluation of it.",
+ "description": "Final OmicsBridge-cis = ensemble of 5 transformer seeds (r1 config) + 5 multi-autoencoder seeds (r3 config); each target modality uses that run's best_mod_<M>.pt; outputs averaged (z-scores / probabilities). Embeddings: runs[0] best.pt. Every member carries per-target cis heads (omicsbridge/cis.py; closed-form init, 10x lr). REFIT on 400 (train+val) at validation-selected per-modality epochs.",
+ "selection": "Validation Tier-1 mean per-gene Spearman 0.3867 (non-cis ensemble 0.3802, ridge 0.3764); results/sel_cis_val.csv. Test set not used. Refit declared final BEFORE any test evaluation of it.",
  "runs": [
-  "r1_tf_ridge_lr1e4_refit400",
-  "r1_s1_refit400",
-  "r1_s2_refit400",
-  "r1_s3_refit400",
-  "r1_s4_refit400",
-  "r3_mae_ridge_lr1e4_refit400",
-  "r3_s1_refit400",
-  "r3_s2_refit400",
-  "r3_s3_refit400",
-  "r3_s4_refit400"
+  "r1_tf_ridge_lr1e4_cis_refit400",
+  "r1_s1_cis_refit400",
+  "r1_s2_cis_refit400",
+  "r1_s3_cis_refit400",
+  "r1_s4_cis_refit400",
+  "r3_mae_ridge_lr1e4_cis_refit400",
+  "r3_s1_cis_refit400",
+  "r3_s2_cis_refit400",
+  "r3_s3_cis_refit400",
+  "r3_s4_cis_refit400"
  ],
  "permod": true
 }

@@ -18,15 +18,18 @@ the limiting factor.
 > **Headline (frozen test set, n = 94; every model, including the baselines, trained on the same 400 patients).**
 >
 > - **OmicsBridge wins:**
->   - CNV state classification (balanced accuracy 0.429 vs 0.386 for ridge on the 3→1 task);
->   - mutation prediction (Tier-1 AUROC 0.622 vs 0.597);
->   - **all Tier-2 tasks with few inputs** (expression per-gene r 0.266 vs 0.238; promoter methylation 0.399 vs 0.358).
-> - **Ridge still leads slightly** on the Tier-1 continuous per-gene correlation:
->   - expression 0.563 vs 0.534;
->   - promoter methylation 0.672 vs 0.648;
->   - CNV per-gene ρ 0.565 vs 0.556.
-> - **Primary task** (GEN+CNV+METH → EXPR): per-gene r is **0.631** in log2TPM, and 96% of genes have r > 0.3.
->   Predictions do not collapse to the mean (predicted/observed spread 0.86).
+>   - CNV state classification (balanced accuracy 0.422 vs 0.386 for ridge on the 3→1 task) and CNV
+>     per-gene ρ (Tier-1 0.570 vs 0.565);
+>   - mutation prediction (Tier-1 AUROC 0.619 vs 0.597);
+>   - **all Tier-2 tasks with few inputs** (expression per-gene r 0.282 vs 0.238; promoter methylation 0.409 vs 0.358).
+> - **Ridge still leads slightly** on Tier-1 expression and methylation per-gene correlation:
+>   - expression 0.563 vs 0.550;
+>   - promoter methylation 0.672 vs 0.663.
+> - **Primary task** (GEN+CNV+METH → EXPR): per-gene r is **0.649** in log2TPM, and 97% of genes have r > 0.3.
+>   Predictions do not collapse to the mean (predicted/observed spread 0.88).
+> - The latest gain comes from **cis-aware heads** (§4): each target gene sees its own CNV, methylation,
+>   expression or mutation, depending on which omics are task inputs. This won a 12-family architecture
+>   benchmark (`results/arch_bench.md`).
 
 ---
 
@@ -100,7 +103,43 @@ OmicsBridge is an **ensemble of two task-conditioned architectures** that share 
                     \                                   /
                      +  linear skip path (both models): Σ_inputs rank-128 linear map,
                         INITIALISED FROM CLOSED-FORM RIDGE (omicsbridge/ridge_init.py)
+                     +  CIS HEADS (omicsbridge/cis.py): for target gene g, g's own values in the
+                        INPUT omics → per-gene linear map + small shared MLP (gene-embedding conditioned)
 ```
+
+**Cis heads (`omicsbridge/cis.py`, `CisBridge`).**
+
+- **Inputs per target gene g.** g's own values in the other omics, taken from the full processed
+  matrices rather than only the top-5000 model-space columns:
+  - EXPR target: CNV_g, promoter and body M-values, mutation;
+  - METH target: CNV_g, log2TPM_g, mutation;
+  - CNV target: log2TPM_g, promoter and body M, mutation;
+  - GEN target: log2TPM_g, CNV_g, promoter and body M.
+- **Task gating.** A channel is used only if its source omics is an input of the current task, so one
+  model still serves all 50 tasks. Missing genes are flagged rather than imputed.
+- **Initialisation.** Each gene's cis weights start from a closed-form ridge fit to 5-fold out-of-fold
+  ridge residuals, on the training split only. They are trained at 10× the base learning rate.
+- **Statistics.** Feature means and SDs come from the 340 TCGA training patients
+  (`artifacts/cis_stats.npz`) and are reused unchanged for CPTAC.
+
+**Why cis heads.** A benchmark of 12 model families (`scripts/13_arch_bench.py`,
+`results/arch_bench.md`) tested which design predicts best. All families got the same split and
+inputs, with no tuning.
+
+- **Families tested:**
+  - ridge and RBF kernel ridge;
+  - MLP, residual MLP, self-normalising net;
+  - TabM BatchEnsemble, mixture of low-rank experts;
+  - ridge + residual networks;
+  - three cis-aware variants.
+- **Flexible networks did not help at n = 340.** Plain deep networks were worse than ridge, and
+  residual networks on top of ridge stopped improving after 2–3 epochs.
+- **Only cis-aware models beat ridge.** They won on expression, methylation and CNV:
+  - test expression r 0.576 vs 0.556;
+  - promoter methylation 0.675 vs 0.661;
+  - CNV ρ 0.609 vs 0.592.
+- **Conclusion.** What limited accuracy was missing biological structure: top-5000 selection hides a
+  gene's own CNV and methylation from its expression. Depth was not the limit.
 
 - **Final model.** 5 seeds of (A) plus 5 seeds of (B), each refitted on 400 patients.
 - **Per-target checkpoints.** For each target modality, each member uses the checkpoint whose epoch
@@ -123,6 +162,7 @@ Score: mean per-gene Spearman over the 14 Tier-1 tasks. The ridge reference is 0
 | v3 | Skip path starts from zero and SGD never reaches the ridge optimum at n = 340 | **ridge-initialised skip** (starts at ridge level), lr 1e-4 | 0.368 | 0.643 |
 | v4 | Single-seed variance; transformer and multi-AE make different errors | **ensemble of 5 transformer + 5 multi-AE seeds** | **0.380** | 0.643 |
 | v5 | Only 340 of 400 development patients used for weights | **refit on all 400** at the validation-chosen epochs | (test only) | |
+| v6 | Top-5000 feature selection hides each gene's own cis signal | **cis heads** on all 10 members (same configs and seeds) | **0.387** | 0.657 |
 
 On its own, the multi-autoencoder (B) is slightly weaker than (A) (0.344–0.363). It preserves variance
 best (spread ratio up to 0.98), and it improves the ensemble.
@@ -198,11 +238,12 @@ Primary task, test, native log2TPM (`figures/final/primary_task_diagnostics.png`
 |---|---|---|---|
 | Cohort-mean predictor | undefined (≈ 0) | 0.835 | 0% |
 | OmicsBridge (first version) | 0.571 | 0.885 | 92.9% |
-| **OmicsBridge (final)** | **0.631** | 0.894 | **96.2%** |
+| OmicsBridge (ensemble, no cis) | 0.631 | 0.894 | 96.2% |
+| **OmicsBridge (final, cis)** | **0.649** | 0.896 | **96.6%** |
 
-- **No mean collapse:** the predicted/observed spread has a median of **0.86**.
-- **Low-expressed genes are handled:** per-gene r is flat across expression quartiles (0.62 / 0.64 /
-  0.64 / 0.63 from lowest to highest).
+- **No mean collapse:** the predicted/observed spread has a median of **0.88**.
+- **Low-expressed genes are handled:** per-gene r is flat across expression quartiles (0.63 / 0.66 /
+  0.65 / 0.65 from lowest to highest).
 - **Why per-patient r misleads:** the cohort-mean predictor already scores 0.835 per patient.
 
 ![diagnostics](figures/final/primary_task_diagnostics.png)
@@ -236,15 +277,15 @@ is in `results/ref340/`.
 | Cohort mean (floor) | – | 0.768 | – | – | 0.250 | – | 0.500 |
 | kNN | 0.379 | 0.834 | 0.506 | 0.471 | 0.306 | 0.297 | 0.568 |
 | Vanilla AE | 0.395 | 0.837 | 0.561 | 0.518 | 0.323 | 0.321 | **0.641** |
-| Ridge | **0.563** | **0.880** | **0.672** | **0.636** | 0.370 | **0.565** | 0.597 |
-| **OmicsBridge** | 0.534 | 0.827 | 0.648 | 0.609 | **0.406** | 0.556 | 0.622 |
+| Ridge | **0.563** | **0.880** | **0.672** | **0.636** | 0.370 | 0.565 | 0.597 |
+| **OmicsBridge** | 0.550 | 0.829 | 0.663 | 0.624 | **0.410** | **0.570** | 0.619 |
 
 **Tier 2, median over 36 tasks** (fewer inputs; the vanilla AE was trained for Tier 1 only):
 
 | Model | EXPR gene r | METH prom. gene r | METH body gene r | CNV bal. acc | CNV gene ρ | GEN AUROC |
 |---|---|---|---|---|---|---|
 | Ridge | 0.238 | 0.358 | 0.320 | 0.368 | **0.563** | 0.607 |
-| **OmicsBridge** | **0.266** | **0.399** | **0.349** | **0.392** | 0.549 | **0.626** |
+| **OmicsBridge** | **0.282** | **0.409** | **0.362** | **0.389** | 0.551 | **0.622** |
 
 **Effect of each improvement on the test set** (Tier-1 medians; the 340-patient models were evaluated
 for reference only and were not used for any decision):
@@ -253,7 +294,8 @@ for reference only and were not used for any decision):
 |---|---|---|---|---|---|
 | First version (single model, 340) | 0.470 | 0.631 | 0.388 | 0.481 | 0.583 |
 | Ensemble (340) | 0.526 | 0.637 | 0.399 | 0.549 | 0.623 |
-| **Ensemble refit (400), final** | **0.534** | **0.648** | **0.406** | **0.556** | 0.622 |
+| Ensemble refit (400) | 0.534 | 0.648 | 0.406 | 0.556 | 0.622 |
+| **+ cis heads, refit (400), final** | **0.550** | **0.663** | **0.410** | **0.570** | 0.619 |
 
 TMO-Net and MOGONET were not run. MOGONET has no cross-omics generation mode; TMO-Net would need
 pan-cancer re-pretraining. Instead, a TMO-Net-style multi-VAE with product-of-experts fusion is part of
@@ -271,10 +313,15 @@ Tier-1 medians:
 
 | Setting | EXPR gene r | METH prom. r | METH body r | CNV bal. acc | CNV ρ | GEN AUROC |
 |---|---|---|---|---|---|---|
-| Zero-shot | 0.375 | 0.423 | 0.389 | 0.393 | 0.407 | 0.572 |
-| Zero-shot + CPTAC input re-standardisation (label-free) | **0.382** | **0.452** | **0.419** | **0.417** | **0.431** | 0.572 |
-| Single member, zero-shot (eval half, 54) | 0.334 | 0.335 | 0.306 | 0.408 | 0.410 | 0.545 |
-| Single member, light fine-tune on the other 54 | 0.260 | 0.314 | 0.303 | 0.403 | 0.375 | 0.561 |
+| Zero-shot | 0.386 | 0.445 | 0.412 | 0.387 | 0.412 | 0.568 |
+| Zero-shot + CPTAC input re-standardisation (label-free) | **0.395** | **0.472** | **0.436** | **0.408** | **0.440** | 0.571 |
+| Single member, zero-shot (eval half, 54) | 0.338 | 0.365 | 0.334 | 0.391 | 0.408 | 0.558 |
+| Single member, light fine-tune on the other 54 | 0.267 | 0.318 | 0.308 | 0.413 | 0.379 | 0.574 |
+
+Compared with the ensemble without cis heads (`results/nocis400/`), zero-shot CPTAC per-gene r
+improved for expression (0.375 → 0.386) and promoter methylation (0.423 → 0.445). CNV balanced
+accuracy fell slightly (0.393 → 0.387), probably because ASCAT-derived CNV states make CPTAC's cis
+CNV channel noisier.
 
 - **Per-gene signal transfers** to an independent cohort at roughly 65–75% of the TCGA level.
 - **Per-patient TPM correlation does not transfer** (≈ 0.12), because absolute expression levels
@@ -310,19 +357,20 @@ Embeddings for all 494 patients are in `artifacts/embeddings_final.parquet`.
 - **Most important omic layer:** **EXPR**, the most informative input, closely followed by **METH**.
   CNV is the most predictable target, and GEN is the least useful layer.
 - **Why per-gene correlation improved** from about 0 for a mean-collapsed model, to 0.571 in the first
-  version, to **0.631** in the final model:
+  version, to **0.649** in the final model:
   1. biological filtering and per-gene z-scoring;
   2. a per-gene correlation loss;
   3. masked denoising;
   4. a ridge-initialised linear skip path;
   5. per-target checkpoint selection;
   6. a transformer + multi-autoencoder seed ensemble;
-  7. refitting on all 400 development patients.
+  7. refitting on all 400 development patients;
+  8. cis-aware heads that give each target gene its own multi-omic values.
 
 ## 9. Limitations
 
-- Training n is only 400. Ridge remains slightly ahead on Tier-1 continuous per-gene correlation
-  (by 0.01–0.03). OmicsBridge's gains are in CNV and GEN, in few-input (Tier-2) tasks, and in
+- Training n is only 400. Ridge remains slightly ahead on Tier-1 expression and methylation per-gene
+  correlation (by 0.009–0.013). OmicsBridge's gains are in CNV and GEN, in few-input (Tier-2) tasks, and in
   flexibility.
 - The final model is a 10-member ensemble, so prediction loads 10 checkpoints per target modality,
   one at a time.

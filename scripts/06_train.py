@@ -41,7 +41,7 @@ def compute_loss(model, D, idx, roles, a, gws, masks=None):
     """Return per-sample total loss (B,) and per-modality target losses dict."""
     x = D.batch(idx)
     if masks:
-        x = {m: x[m] * (1 - masks[m]) if m in masks else x[m] for m in MODS}
+        x = {k: x[k] * (1 - masks[k]) if k in masks else v for k, v in x.items()}
     out = model(x, roles)
     true = D.batch(idx)
     tot = torch.zeros(len(idx), device=idx.device); per = {}
@@ -112,6 +112,7 @@ def main():
     A("--train_split", default="train", choices=["train", "trainval"])
     A("--save_epochs", default=None, help='JSON {"GEN":e,...}: refit mode, save best_mod_<M>.pt at these epochs, no early stopping')
     A("--beta", type=float, default=1e-3); A("--ridge_init", type=float, default=0.0); A("--align_w", type=float, default=0.1)
+    A("--cis", type=int, default=0); A("--cis_lr_mult", type=float, default=10.0)
     A("--p_head", type=float, default=None); A("--skip_rank", type=int, default=0); A("--label_smooth", type=float, default=0.0); A("--pw_cap", type=float, default=30.0)
     a = vars(ap.parse_args())
     torch.manual_seed(a["seed"]); rng = np.random.default_rng(a["seed"])
@@ -122,12 +123,21 @@ def main():
     save_ep = json.loads(a["save_epochs"]) if a["save_epochs"] else None
     if save_ep:
         a["max_epochs"] = max(save_ep.values())
+    if a["cis"]:
+        from omicsbridge.cis import attach_cis
+        attach_cis(D)
     model = build_model(a, D.dims).to(dev)
     if a["ridge_init"] > 0 and a["skip_rank"]:
         from omicsbridge.ridge_init import ridge_init_skip
-        ridge_init_skip(model, D, alpha=a["ridge_init"])
+        ridge_init_skip(getattr(model, "base", model), D, alpha=a["ridge_init"])
+    if a["cis"]:
+        from omicsbridge.cis import cis_init
+        cis_init(model, D, alpha_ridge=a["ridge_init"] or 1e3)
     n_params = sum(p.numel() for p in model.parameters())
-    opt = torch.optim.AdamW(model.parameters(), lr=a["lr"], weight_decay=a["wd"])
+    cis_p = [p for n_, p in model.named_parameters() if n_.startswith("heads.")]
+    base_p = [p for n_, p in model.named_parameters() if not n_.startswith("heads.")]
+    opt = torch.optim.AdamW([{"params": base_p}, {"params": cis_p, "lr": a["lr"] * a["cis_lr_mult"]}] if cis_p else model.parameters(),
+                            lr=a["lr"], weight_decay=a["wd"])
     gws = {m: GeneWeights(D.dims[m], a["gene_alpha"], dev) for m in ("METH", "EXPR")}
     logd = ROOT / "logs" / a["run"]; ckd = ROOT / "artifacts/checkpoints" / a["run"]
     logd.mkdir(parents=True, exist_ok=True); ckd.mkdir(parents=True, exist_ok=True)
