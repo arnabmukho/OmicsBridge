@@ -33,4 +33,4 @@ class OmicsData:
         self.cnv_class_w = (f.sum() / (5 * f)).sqrt()
 
     def batch(self, idx):
-        return {m: self.x[m][idx] for m in MODS}
+        return {m: self.x[m][idx] for m in MODS} | {f"cis_{t}": v[idx] for t, v in (getattr(self, "cis", None) or {}).items()}

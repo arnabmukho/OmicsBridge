@@ -38,6 +38,7 @@ dev = "cuda"
 
 class CptacData:
     """Same interface as OmicsData, built from data/processed_cptac/model_space.npz."""
+    proc_dir = "data/processed_cptac"
     def __init__(self):
         z = np.load(ROOT / "data/processed_cptac/model_space.npz")
         self.cfg, self.n_prom = D.cfg, D.n_prom
@@ -54,7 +55,7 @@ class CptacData:
         self.idx["train"] = self.idx["ft"]
 
     def batch(self, idx):
-        return {m: self.x[m][idx] for m in MODS}
+        return {m: self.x[m][idx] for m in MODS} | {f"cis_{t}": v[idx] for t, v in (getattr(self, "cis", None) or {}).items()}
 
 
 C = CptacData()
@@ -102,7 +103,7 @@ class Renorm(CptacData):
 
     def batch(self, idx, observed=False):
         src = self.x_obs if observed else self.x
-        return {m: src[m][idx] for m in MODS}
+        return {m: src[m][idx] for m in MODS} | {f"cis_{t}": v[idx] for t, v in (getattr(self, "cis", None) or {}).items()}
 
 
 import omicsbridge.evaluate as EV  # noqa: E402
