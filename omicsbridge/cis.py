@@ -30,6 +30,35 @@ def _raw(name):
     return _RAW[name]
 
 
+_CODING = None
+
+
+def _coding():
+    """protein-coding gene symbols (GENCODE v36): the genes a whole-exome MAF actually assays."""
+    global _CODING
+    if _CODING is None:
+        gt = pd.read_csv(ROOT / "data/processed/expr_gene_types.csv")
+        _CODING = set(gt.loc[gt.gene_type == "protein_coding", "gene_name"])
+    return _CODING
+
+
+def _channel(raw_name, d, pats, genes, mu=None, sd=None, stat_rows=None):
+    """One cis channel -> (z, flag, mu, sd). For mutations (whole-exome MAF): a protein-coding gene absent
+    from the MAF matrix is ASSAYED WILD-TYPE (0, flag 1) for every patient with MAF data; non-coding genes
+    (lncRNA, miRNA, pseudogenes ...) are NOT ASSAYED (flag 0). A never-mutated gene has z = 0, flag 1."""
+    a = d.reindex(index=list(pats), columns=genes).to_numpy().astype(np.float64)
+    if raw_name == "GEN":
+        has_maf = np.asarray(pd.Index(list(pats)).isin(d.index))
+        cod = np.array([g in _coding() for g in genes])
+        a[np.ix_(has_maf, cod)] = np.nan_to_num(a[np.ix_(has_maf, cod)], nan=0.0)
+    if mu is None:
+        s_ = a[stat_rows]; mu, sd = np.nanmean(s_, 0), np.nanstd(s_, 0)
+    okg = np.isfinite(mu)
+    z = (a - np.nan_to_num(mu)) / np.where(okg & (sd > 1e-6), sd, np.inf)   # zero-variance -> z = 0
+    flag = np.isfinite(z) & okg[None]
+    return np.where(flag, z, 0.0).clip(-6, 6).astype(np.float32), flag.astype(np.float32), mu, sd
+
+
 CHANNELS = {"EXPR": [("CNV", "CNV"), ("PROM", "METH"), ("BODY", "METH"), ("GEN", "GEN")],
             "METH": [("CNV", "CNV"), ("EXPR", "EXPR"), ("GEN", "GEN")],
             "CNV": [("EXPR", "EXPR"), ("PROM", "METH"), ("BODY", "METH"), ("GEN", "GEN")],
@@ -45,12 +74,8 @@ def build_cis(D, target, inputs, train_idx=None, device="cuda"):
     for raw, src in CHANNELS[target]:
         if src not in inputs:
             continue
-        d = _raw(raw).reindex(index=pats)
-        a = d.reindex(columns=genes).to_numpy()                     # n x G (NaN where gene/patient absent)
-        mu, sd = np.nanmean(a[tr], 0), np.nanstd(a[tr], 0)
-        ok = np.isfinite(mu) & (sd > 1e-6)
-        z = np.where(ok, (a - np.nan_to_num(mu)) / np.where(ok, sd, 1), 0)
-        chans += [np.nan_to_num(z, nan=0.0).clip(-6, 6), np.broadcast_to(ok, a.shape).astype(np.float32)]
+        z, f, _, _ = _channel(raw, _raw(raw), pats, genes, stat_rows=tr)
+        chans += [z, f]
     return torch.tensor(np.stack(chans, -1), dtype=torch.float32, device=device)
 
 
@@ -87,7 +112,7 @@ def _genes(target):
 
 def cis_stats():
     """Per-gene mean/sd of every cis channel on the 340 TCGA training patients (fixed, reused for CPTAC)."""
-    f = ROOT / "artifacts/cis_stats.npz"
+    f = ROOT / "artifacts/cis_stats_v2.npz"   # v2: exome-aware mutation channel
     if f.exists():
         return dict(np.load(f))
     cfg = json.loads((ROOT / "artifacts/transform_config.json").read_text())
@@ -95,8 +120,8 @@ def cis_stats():
     st = {}
     for t, chans in CHANNELS.items():
         for j, (raw, _) in enumerate(chans):
-            a = _raw_dir("data/processed", raw).reindex(index=tr, columns=_genes(t)).to_numpy()
-            st[f"{t}_{j}_mu"], st[f"{t}_{j}_sd"] = np.nanmean(a, 0), np.nanstd(a, 0)
+            _, _, mu, sd = _channel(raw, _raw_dir("data/processed", raw), tr, _genes(t), stat_rows=slice(None))
+            st[f"{t}_{j}_mu"], st[f"{t}_{j}_sd"] = mu, sd
     np.savez(f, **st)
     return st
 
@@ -109,12 +134,8 @@ def attach_cis(Dx, device="cuda"):
     for t, chans in CHANNELS.items():
         cs = []
         for j, (raw, _) in enumerate(chans):
-            a = _raw_dir(proc, raw).reindex(index=list(Dx.patients), columns=_genes(t)).to_numpy()
-            mu, sd = st[f"{t}_{j}_mu"], st[f"{t}_{j}_sd"]
-            ok = np.isfinite(mu) & (sd > 1e-6)
-            z = np.where(ok, (a - np.nan_to_num(mu)) / np.where(ok, sd, 1), np.nan)
-            av = np.isfinite(z)
-            cs += [np.nan_to_num(z, nan=0.0).clip(-6, 6), av.astype(np.float32)]
+            z, f, _, _ = _channel(raw, _raw_dir(proc, raw), Dx.patients, _genes(t), st[f"{t}_{j}_mu"], st[f"{t}_{j}_sd"])
+            cs += [z, f]
         Dx.cis[t] = torch.tensor(np.stack(cs, -1), dtype=torch.float32, device=device)
     return Dx
 
