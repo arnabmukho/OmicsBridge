@@ -10,6 +10,7 @@ Median over tasks of each task's headline metric. Continuous metrics are per-gen
 | kNN                 |              0.379 |                 0.834 |                        0.506 |                    0.471 |       0.306 |          0.297 |       0.568 |
 | Cohort mean (floor) |            nan     |                 0.768 |                      nan     |                  nan     |       0.250 |        nan     |       0.500 |
 | Ridge               |              0.563 |                 0.880 |                        0.672 |                    0.636 |       0.370 |          0.565 |       0.597 |
+| TMO-Net             |              0.504 |                 0.856 |                        0.634 |                    0.594 |       0.319 |          0.513 |       0.500 |
 | Vanilla AE          |              0.395 |                 0.837 |                        0.561 |                    0.518 |       0.323 |          0.321 |       0.641 |
 
 ## Tier 2 (36 tasks)
@@ -20,6 +21,7 @@ Median over tasks of each task's headline metric. Continuous metrics are per-gen
 | kNN                 |              0.207 |                 0.786 |                        0.349 |                    0.298 |       0.290 |          0.292 |       0.571 |
 | Cohort mean (floor) |            nan     |                 0.768 |                      nan     |                  nan     |       0.250 |        nan     |       0.500 |
 | Ridge               |              0.238 |                 0.785 |                        0.358 |                    0.320 |       0.368 |          0.563 |       0.607 |
+| TMO-Net             |              0.195 |                 0.769 |                        0.349 |                    0.299 |       0.322 |          0.496 |       0.500 |
 
 ## GEN+CNV+METH->EXPR
 
@@ -29,6 +31,7 @@ Median over tasks of each task's headline metric. Continuous metrics are per-gen
 | Ridge               |              0.565 |                 0.883 |
 | kNN                 |              0.385 |                 0.834 |
 | Vanilla AE          |              0.491 |                 0.856 |
+| TMO-Net             |              0.504 |                 0.856 |
 | OmicsBridge         |              0.581 |                 0.861 |
 
 ## GEN+CNV+EXPR->METH
@@ -39,6 +42,7 @@ Median over tasks of each task's headline metric. Continuous metrics are per-gen
 | Ridge               |                        0.672 |                    0.636 |
 | kNN                 |                        0.524 |                    0.487 |
 | Vanilla AE          |                        0.632 |                    0.595 |
+| TMO-Net             |                        0.638 |                    0.594 |
 | OmicsBridge         |                        0.683 |                    0.644 |
 
 ## GEN+METH+EXPR->CNV
@@ -49,6 +53,7 @@ Median over tasks of each task's headline metric. Continuous metrics are per-gen
 | Ridge               |       0.386 |          0.597 |
 | kNN                 |       0.310 |          0.344 |
 | Vanilla AE          |       0.345 |          0.403 |
+| TMO-Net             |       0.319 |          0.535 |
 | OmicsBridge         |       0.412 |          0.613 |
 
 ## CNV+METH+EXPR->GEN
@@ -59,6 +64,7 @@ Median over tasks of each task's headline metric. Continuous metrics are per-gen
 | Ridge               |       0.616 |
 | kNN                 |       0.604 |
 | Vanilla AE          |       0.634 |
+| TMO-Net             |       0.500 |
 | OmicsBridge         |       0.619 |
 
 ## Native vs model space (OmicsBridge)
