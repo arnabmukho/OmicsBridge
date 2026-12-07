@@ -15,7 +15,7 @@ b = json.loads((bf if REFIT else ROOT / "results/baselines_test.json").read_text
 t = pd.read_csv(ROOT / f"results/eval_{run}_test.csv").set_index("task")
 COLS = ["EXPR_gene_r(TPM)", "EXPR_patient_r(TPM)", "METH_promoter_gene_r(beta)", "METH_body_gene_r(beta)",
         "CNV_bacc5", "CNV_gene_rho", "GEN_auroc"]
-NAMES = {"mean": "Cohort mean (floor)", "ridge": "Ridge", "knn": "kNN", "vanilla_ae": "Vanilla AE", "OmicsBridge": "OmicsBridge"}
+NAMES = {"mean": "Cohort mean (floor)", "ridge": "Ridge", "knn": "kNN", "vanilla_ae": "Vanilla AE", "tmonet": "TMO-Net", "OmicsBridge": "OmicsBridge"}
 rows = []
 for task, r in b.items():
     for m, v in r.items():

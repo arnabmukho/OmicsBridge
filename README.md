@@ -44,7 +44,7 @@ the limiting factor.
 | Train on 340, select on 60 | **All choices made on 340/60, then every model refitted on all 400** (user request) | More training data at n ≈ 400. The 94 test patients stay frozen; CPTAC is external validation only. |
 | CPTAC "limited or no methylation" | **Methylation is available**: EPIC array, 108 patients | Verified through the GDC API. External validation uses probes shared by EPIC and 450K (93%). |
 | Keep lncRNAs (user request) | All 59,292 GENCODE v36 genes are kept in the expression matrix | lncRNAs compete for the top-5,000 variable genes on equal terms. |
-| TMO-Net / MOGONET benchmarks | **Not run** (§7.4) | MOGONET is a classifier, not a cross-omics translator. TMO-Net needs pan-cancer re-pretraining. A TMO-Net-*style* multi-autoencoder **is** implemented and benchmarked inside OmicsBridge (§4). |
+| TMO-Net / MOGONET benchmarks | **Run on the identical split** (§7.4, §7.6) using the authors' code | TMO-Net was trained from scratch on HNSC; its released pan-cancer weights use a different feature space. MOGONET is a classifier, so it is compared on the clinical endpoints. |
 
 ## 2. Data (TCGA-HNSC only)
 
@@ -331,9 +331,18 @@ for reference only and were not used for any decision):
 | + cis heads, refit (400) | 0.550 | 0.663 | **0.410** | 0.570 | 0.619 |
 | **+ RidgeCis blend, exome-aware cis (final)** | **0.576** | **0.683** | 0.397 | **0.602** | 0.619 |
 
-TMO-Net and MOGONET were not run. MOGONET has no cross-omics generation mode; TMO-Net would need
-pan-cancer re-pretraining. Instead, a TMO-Net-style multi-VAE with product-of-experts fusion is part of
-OmicsBridge (§4).
+**TMO-Net on the identical split** (`scripts/16_tmonet_baseline.py`). This uses the authors' unmodified model
+and training loop (`external/TMO-Net`). It was trained from scratch on the 400 development patients; lr and
+epochs were chosen on validation (lr 1e-4, 70 epochs). Test, Tier-1:
+
+| | EXPR gene r | METH prom. / body r | CNV bal. acc | CNV ρ | GEN AUROC |
+|---|---|---|---|---|---|
+| TMO-Net | 0.504 | 0.638 / 0.594 | 0.319 | 0.535 | 0.500 |
+| Ridge | 0.565 | 0.672 / 0.636 | 0.386 | 0.597 | 0.616 |
+| **OmicsBridge** | **0.576** | **0.683 / 0.644** | **0.412** | **0.613** | 0.619 |
+
+TMO-Net's Gaussian decoder produces a near-constant mutation output (AUROC 0.50). Caveat: TMO-Net is
+designed for pan-cancer pretraining, so it is disadvantaged at n = 400. See `results/benchmark_table.md` for all 50 tasks.
 
 ### 7.5 External validation: CPTAC-HNSC (108 patients, zero-shot)
 
@@ -371,12 +380,17 @@ The single-member rows use one network only, without the blend.
 Logistic regression on the 64-d embedding of the first ensemble member, fitted on the 400 development
 patients and scored on test (`results/clinical_demo_final.csv`, 95% bootstrap CI):
 
-| Endpoint | Embedding AUROC | PCA-50 of raw omics |
-|---|---|---|
-| HPV p16 (n_test = 18) | 0.94 [0.78–1.00] | 1.00 |
-| Nodal metastasis N+ (85) | 0.63 [0.49–0.76] | 0.61 |
-| Death within 2 years (35) | 0.67 [0.47–0.85] | 0.71 |
-| New tumour event (94) | 0.51 [0.39–0.64] | 0.47 |
+| Endpoint | Embedding AUROC | PCA-50 of raw omics | MOGONET (end-to-end) |
+|---|---|---|---|
+| HPV p16 (n_test = 18) | 0.99 [0.93–1.00] | 1.00 | 0.90 [0.66–1.00] |
+| Nodal metastasis N+ (79–85) | 0.60 [0.46–0.73] | 0.61 | **0.77** [0.64–0.88] |
+| Death within 2 years (35) | 0.67 [0.47–0.86] | 0.71 | 0.47 [0.27–0.67] |
+| New tumour event (94) | 0.53 [0.41–0.66] | 0.47 | 0.51 [0.38–0.65] |
+
+MOGONET (`scripts/17_mogonet_baseline.py`) uses the authors' code, with adjacency and epochs chosen on
+validation, then a refit on 400. Its test set for nodal N+ has 79 patients (versus 85) because of label
+handling. MOGONET is trained end-to-end on each label, whereas the embedding is label-agnostic plus a
+linear probe. MOGONET wins on nodal N+; on the other endpoints the wide CIs overlap.
 
 **Embedding interface:**
 
@@ -410,8 +424,9 @@ Embeddings for all 494 patients are in `artifacts/embeddings_final.parquet`.
 
 - Training n is only 400. OmicsBridge now leads ridge on every per-gene metric, but the margins are
   0.01–0.04, and ridge still has the higher per-patient expression r (0.880 vs 0.861).
-- **"Best in the community" is not established.** Published methods (TMO-Net, MOGONET and others) have
-  not been run on this exact split. That comparison is still needed before any such claim.
+- On this split OmicsBridge beats TMO-Net (authors' code, trained from scratch) on every
+  cross-omics metric. For clinical prediction, a supervised MOGONET beats the linear probe on
+  the embedding for nodal N+. Other published methods have not been run.
 - The blend lowers the predicted/observed spread (0.77). Use the network-only ensemble
   (`ensemble.predict_all(..., blend=False)`) when variance preservation matters more than correlation. OmicsBridge's gains are in CNV and GEN, in few-input (Tier-2) tasks, and in
   flexibility.
@@ -424,7 +439,6 @@ Embeddings for all 494 patients are in `artifacts/embeddings_final.parquet`.
   ASCAT.
 - Tissue source site is associated with expression PC1; it was not corrected (it is confounded with HPV
   status and subsite).
-- TMO-Net and MOGONET were not benchmarked directly.
 
 ## 10. Reproduce
 
