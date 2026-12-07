@@ -33,11 +33,13 @@ def _resolve(task):
 
 
 @torch.no_grad()
-def predict_all(tasks, cohorts, runs=None, device="cuda"):
+def predict_all(tasks, cohorts, runs=None, device="cuda", blend=True):
     """tasks: list of task names/dicts; cohorts: {name: (Dx, idx)}.
     Returns {(task_name, cohort): {M: model-space prediction (numpy)}}."""
     from .predict import predict_model_space
     runs = runs or final_spec()["runs"]
+    if blend is True and runs != final_spec().get("runs"):
+        blend = False
     tasks = [_resolve(t) for t in tasks]
     acc = {}
     for run in runs:
@@ -52,7 +54,33 @@ def predict_all(tasks, cohorts, runs=None, device="cuda"):
                     _, p = predict_model_space(model, Dx, t["name"], idx)
                     acc.setdefault((t["name"], cname), {}).setdefault(m, []).append(p[m])
             del model; torch.cuda.empty_cache()
-    return {k: {m: np.mean(v, 0) for m, v in d.items()} for k, d in acc.items()}
+    res = {k: {m: np.mean(v, 0) for m, v in d.items()} for k, d in acc.items()}
+    spec = final_spec() if (ROOT / "artifacts/final_spec.json").exists() else {}
+    wts = spec.get("ridge_blend") if blend and runs == spec.get("runs") else (blend if isinstance(blend, dict) else None)
+    if wts:
+        res = blend_ridge(res, tasks, cohorts, wts, refit="REFIT" in spec.get("description", "") and runs == spec.get("runs"), device=device, run0=runs[0])
+    return res
+
+
+def _train_data(run0, device="cuda"):
+    from .predict import load
+    return load(run0, "best.pt", device)[1]
+
+
+def blend_ridge(res, tasks, cohorts, wts, refit=False, device="cuda", run0=None):
+    """OmicsBridge-final = w * RidgeCis + (1 - w) * network ensemble, per target modality and tier
+    (weights chosen on validation, artifacts/final_spec.json["ridge_blend"] = {"<tier>:<M>": w}).
+    RidgeCis is fitted on the same patients as the networks (train, or train+val for the refit)."""
+    from . import ridge_cis
+    D = _train_data(run0 or final_spec()["runs"][0], device)
+    tr = torch.cat([D.idx["train"], D.idx["val"]]) if refit else D.idx["train"]
+    for t in tasks:
+        rc = ridge_cis.fit_predict(D, t, tr, cohorts)
+        for c in cohorts:
+            for m, p in res[(t["name"], c)].items():
+                w = wts.get(f"{t['tier']}:{m}", 0.0)
+                res[(t["name"], c)][m] = w * rc[c][m] + (1 - w) * p
+    return res
 
 
 def embedding_model(device="cuda"):

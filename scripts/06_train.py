@@ -112,7 +112,7 @@ def main():
     A("--train_split", default="train", choices=["train", "trainval"])
     A("--save_epochs", default=None, help='JSON {"GEN":e,...}: refit mode, save best_mod_<M>.pt at these epochs, no early stopping')
     A("--beta", type=float, default=1e-3); A("--ridge_init", type=float, default=0.0); A("--align_w", type=float, default=0.1)
-    A("--cis", type=int, default=0); A("--cis_lr_mult", type=float, default=10.0)
+    A("--cis", type=int, default=0); A("--save_task_ckpt", type=int, default=0); A("--cis_lr_mult", type=float, default=10.0)
     A("--p_head", type=float, default=None); A("--skip_rank", type=int, default=0); A("--label_smooth", type=float, default=0.0); A("--pw_cap", type=float, default=30.0)
     a = vars(ap.parse_args())
     torch.manual_seed(a["seed"]); rng = np.random.default_rng(a["seed"])
@@ -212,7 +212,8 @@ def main():
         for i in t1:
             if v[i]["loss"] < best_task[i]:
                 best_task[i] = v[i]["loss"]
-                torch.save({"state": model.state_dict(), "epoch": ep, "task": TASKS[i]["name"]}, ckd / f"best_task{i:02d}.pt")
+                if a["save_task_ckpt"]:  # per-task checkpoints are unused by the ensemble; off by default (disk)
+                    torch.save({"state": model.state_dict(), "epoch": ep, "task": TASKS[i]["name"]}, ckd / f"best_task{i:02d}.pt")
         crit = vl if a["stop_on"] == "loss" else -row["val_r_mean"]
         if save_ep:
             if ep == a["max_epochs"]:

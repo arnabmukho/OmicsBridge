@@ -28,6 +28,7 @@ bl = importlib.util.module_from_spec(spec); spec.loader.exec_module(bl)
 from omicsbridge.tasks import TASKS  # noqa: E402
 from omicsbridge.evaluate import evaluate_preds, headline  # noqa: E402
 from omicsbridge.cis import build_cis  # noqa: E402
+from omicsbridge import ridge_cis  # noqa: E402
 
 D, dev, scal = bl.D, bl.dev, bl.scal
 tr, va, te = D.idx["train"], D.idx["val"], D.idx["test"]
@@ -153,6 +154,25 @@ class MoE(nn.Module):
         return torch.einsum("ber,ero->bo", z, s.B) + s.bias
 
 
+class DualAE(nn.Module):
+    """Cross-modal dual autoencoder: encoder E_x (inputs) and E_y (target) map into one latent space;
+    one decoder D_y. Training: D_y(E_x(x)) (translation) + D_y(E_y(y)) (target reconstruction) +
+    ||E_x(x) - E_y(y)||^2 (latent alignment). Test: D_y(E_x(x)). With zero_out it predicts a residual."""
+    def __init__(s, din, dout, h=1024, z=256, zero_out=False):
+        super().__init__()
+        s.ex = nn.Sequential(nn.Dropout(0.2), nn.Linear(din, h), nn.GELU(), nn.Dropout(0.3), nn.Linear(h, z))
+        s.ey = nn.Sequential(nn.Dropout(0.2), nn.Linear(dout, h), nn.GELU(), nn.Dropout(0.3), nn.Linear(h, z))
+        s.dec = nn.Sequential(nn.GELU(), nn.Linear(z, h), nn.GELU(), nn.Dropout(0.3), nn.Linear(h, dout))
+        if zero_out: nn.init.zeros_(s.dec[4].weight); nn.init.zeros_(s.dec[4].bias)
+        s.y_in, s.align = None, None
+    def forward(s, x):
+        zx = s.ex(x)
+        if s.y_in is None:
+            return s.dec(zx)
+        zy = s.ey(s.y_in); s.align = ((zx - zy) ** 2).mean()
+        return s.dec(zy)
+
+
 class CisTrans(nn.Module):
     """o = trans(x) + per-gene linear cis term + shared non-linear cis network (gene embedding conditioned).
     trans: ResMLP (cis_resmlp), zero-initialised ResMLP on a ridge base (cis_stack), or nothing (cis_ridge)."""
@@ -171,19 +191,21 @@ class CisTrans(nn.Module):
 def make(arch, din, dout, n_genes=0, k=0):
     if arch.startswith("cis"):
         c = dout // n_genes
-        trans = {"cis_ridge": None, "cis_stack": ResMLP(din, dout, zero_out=True), "cis_resmlp": ResMLP(din, dout)}[arch]
+        trans = {"cis_ridge": None, "cis_stack": ResMLP(din, dout, zero_out=True), "cis_resmlp": ResMLP(din, dout),
+                 "cis_dual": DualAE(din, dout, zero_out=True)}[arch]
         return CisTrans(din, n_genes, k, c, trans)
 
     return {"mlp": lambda: MLP(din, dout), "resmlp": lambda: ResMLP(din, dout), "snn": lambda: SNN(din, dout),
             "tabm": lambda: TabM(din, dout), "moe": lambda: MoE(din, dout),
             "stack_resmlp": lambda: ResMLP(din, dout, zero_out=True),
-            "stack_tabm": lambda: TabM(din, dout, zero_out=True)}[arch]()
+            "stack_tabm": lambda: TabM(din, dout, zero_out=True), "dual_ae": lambda: DualAE(din, dout),
+            "stack_dual": lambda: DualAE(din, dout, zero_out=True)}[arch]()
 
 
 # ---------------------------------------------------------------- training
 def train_nn(arch, t, seed=0, epochs=200, patience=25, lr=None):
     torch.manual_seed(seed); m = t["targets"][0]
-    stack = arch.startswith("stack") or arch in ("cis_ridge", "cis_stack")
+    stack = arch.startswith("stack") or arch in ("cis_ridge", "cis_stack", "cis_dual")
     C = build_cis(D, m, t["inputs"]) if arch.startswith("cis") else None
     base = ridge_bases(t, PREV[t["name"]]["ridge"]["alpha"]) if stack else None
     Xs = {"train": bl.X(t, tr), "val": bl.X(t, va), "test": bl.X(t, te)}
@@ -209,6 +231,10 @@ def train_nn(arch, t, seed=0, epochs=200, patience=25, lr=None):
             idx = tr[rows]; o = fwd("train", rows)
             if o.dim() == 3: l = sum(loss_fn(m, oi, idx) for oi in o) / len(o)
             else: l = loss_fn(m, o, idx)
+            dual = net if isinstance(net, DualAE) else getattr(net, "trans", None)
+            if isinstance(dual, DualAE):   # second pass through the target encoder + latent alignment
+                dual.y_in = Y(m, idx); o2 = fwd("train", rows); dual.y_in = None
+                l = l + 0.5 * loss_fn(m, o2, idx) + dual.align
             opt.zero_grad(); l.backward(); opt.step()
         net.eval()
         with torch.no_grad():
@@ -221,6 +247,10 @@ def train_nn(arch, t, seed=0, epochs=200, patience=25, lr=None):
     net.load_state_dict(state); net.eval()
     with torch.no_grad():
         return {m: outputs_to_pred(m, fwd("test"))}, {m: outputs_to_pred(m, fwd("val"))}, best, best_ep
+
+
+def blend(p1, p2, w):
+    return {m: w * p1[m] + (1 - w) * p2[m] for m in p1}
 
 
 def krr_rbf(t, idx_q):
@@ -248,17 +278,23 @@ if __name__ == "__main__":
             r["ridge"] = headline(evaluate_preds(bl.ridge(t, a, te), D, te, scal)) | {"val": bl.score_val(t, bl.ridge(t, a, va))}
         if "krr_rbf" not in r:
             p, lam = krr_rbf(t, te); r["krr_rbf"] = headline(evaluate_preds(p, D, te, scal)) | {"lambda": lam, "val": bl.score_val(t, krr_rbf(t, va)[0])}
+        rc = ridge_cis.fit_predict(D, t, tr, {"val": (D, va), "test": (D, te)})
+        r["ridge_cis (closed form)"] = headline(evaluate_preds(rc["test"], D, te, scal)) | {"val": bl.score_val(t, rc["val"])}
         for arch in ARCHS:
             t0 = time.time()
-            p, _, vs, ep = train_nn(arch, t)
+            p, pv, vs, ep = train_nn(arch, t)
             r[arch] = headline(evaluate_preds(p, D, te, scal)) | {"val": vs, "epoch": ep, "sec": round(time.time() - t0)}
             print(name, arch, json.dumps(r[arch]), flush=True)
+            # ridge-family blend: weight chosen on VAL only
+            w = max([0, .25, .5, .75, 1], key=lambda w_: bl.score_val(t, blend(rc["val"], pv, w_)))
+            r[f"blend ridge_cis+{arch}"] = headline(evaluate_preds(blend(rc["test"], p, w), D, te, scal)) | {
+                "val": bl.score_val(t, blend(rc["val"], pv, w)), "w_ridge": w}
             out_p.write_text(json.dumps(res, indent=1))
         out_p.write_text(json.dumps(res, indent=1))
     # markdown table: VAL selection score + TEST headline per task
     lines = ["# Architecture benchmark (train 340 / select on val 60 / test 94)", ""]
     for name, r in res.items():
-        keys = [k for k in next(iter(r.values())) if k not in ("val", "epoch", "sec", "lambda", "alpha", "k") and "patient" not in k]
+        keys = [k for k in next(iter(r.values())) if k not in ("val", "epoch", "sec", "lambda", "alpha", "k", "w_ridge") and "patient" not in k]
         lines += [f"## {name}", "", "| model | val score | " + " | ".join(keys) + " |", "|---" * (len(keys) + 2) + "|"]
         for a_, h in sorted(r.items(), key=lambda kv: -kv[1].get("val", 0)):
             lines.append(f"| {a_} | {h.get('val', float('nan')):.3f} | " + " | ".join(f"{h.get(k, float('nan')):.3f}" for k in keys) + " |")
