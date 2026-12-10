@@ -1,20 +1,20 @@
 {
- "best_criterion": -0.35357040863683714,
+ "best_criterion": -0.3503023861724484,
  "stop_on": "metric",
- "best_epoch": 14,
+ "best_epoch": 21,
  "best_mod_epoch": {
-  "GEN": 8,
-  "CNV": 35,
-  "METH": 12,
-  "EXPR": 26
+  "GEN": 6,
+  "CNV": 30,
+  "METH": 10,
+  "EXPR": 22
  },
  "best_mod_val_r": {
-  "GEN": 0.030142414782728468,
-  "CNV": 0.48553219863346647,
-  "METH": 0.47114115953445435,
-  "EXPR": 0.48765699778284344
+  "GEN": 0.0413664382483278,
+  "CNV": 0.4824585020542145,
+  "METH": 0.460287121789796,
+  "EXPR": 0.4803214839526585
  },
- "stopped_epoch": 44,
+ "stopped_epoch": 51,
  "n_params": 44764851,
- "peak_vram_gb_max": 0.9310517311096191
+ "peak_vram_gb_max": 0.9782090187072754
 }

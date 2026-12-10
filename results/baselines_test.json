@@ -2,21 +2,21 @@
  "GEN+CNV+METH->EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914
+   "EXPR_patient_r(TPM)": 0.767447512207245
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5560866751632744,
-   "EXPR_patient_r(TPM)": 0.8801107161640963,
+   "EXPR_gene_r(TPM)": 0.5560267661905398,
+   "EXPR_patient_r(TPM)": 0.8801033783428633,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.3732830341613961,
-   "EXPR_patient_r(TPM)": 0.8255324597929566,
+   "EXPR_gene_r(TPM)": 0.3732830375220516,
+   "EXPR_patient_r(TPM)": 0.8255324599288945,
    "k": 20
   },
   "vanilla_ae": {
-   "EXPR_gene_r(TPM)": 0.4954637194976607,
-   "EXPR_patient_r(TPM)": 0.872688002593591
+   "EXPR_gene_r(TPM)": 0.4933135041090562,
+   "EXPR_patient_r(TPM)": 0.860964134534826
   }
  },
  "GEN+CNV+EXPR->METH": {
@@ -25,46 +25,46 @@
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6614110089888295,
-   "METH_body_gene_r(beta)": 0.6262636421181431,
+   "METH_promoter_gene_r(beta)": 0.6614168927732518,
+   "METH_body_gene_r(beta)": 0.6260882138295554,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.5120201792213004,
-   "METH_body_gene_r(beta)": 0.4759445104617176,
+   "METH_promoter_gene_r(beta)": 0.5120602713553764,
+   "METH_body_gene_r(beta)": 0.4761569896034953,
    "k": 20
   },
   "vanilla_ae": {
-   "METH_promoter_gene_r(beta)": 0.620401305313091,
-   "METH_body_gene_r(beta)": 0.5844901467405972
+   "METH_promoter_gene_r(beta)": 0.6244971454779651,
+   "METH_body_gene_r(beta)": 0.5867093652466724
   }
  },
  "GEN+CNV->METH+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "METH_promoter_gene_r(beta)": NaN,
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.23691183712645142,
-   "EXPR_patient_r(TPM)": 0.7792894346951216,
-   "METH_promoter_gene_r(beta)": 0.34744850198743554,
-   "METH_body_gene_r(beta)": 0.31092321786834115,
+   "EXPR_gene_r(TPM)": 0.23706810123723346,
+   "EXPR_patient_r(TPM)": 0.779329302523943,
+   "METH_promoter_gene_r(beta)": 0.34744786241189496,
+   "METH_body_gene_r(beta)": 0.31097031286022964,
    "alpha": 10000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.2035897811597183,
-   "EXPR_patient_r(TPM)": 0.7793943593645716,
-   "METH_promoter_gene_r(beta)": 0.3446309644942822,
-   "METH_body_gene_r(beta)": 0.2968846887165384,
-   "k": 40
+   "EXPR_gene_r(TPM)": 0.18505396002598665,
+   "EXPR_patient_r(TPM)": 0.7806114400877692,
+   "METH_promoter_gene_r(beta)": 0.31633644902966185,
+   "METH_body_gene_r(beta)": 0.26842348318534726,
+   "k": 20
   },
   "vanilla_ae": {
-   "EXPR_gene_r(TPM)": 0.21971008152094884,
-   "EXPR_patient_r(TPM)": 0.8029468032965534,
-   "METH_promoter_gene_r(beta)": 0.38376533876216545,
-   "METH_body_gene_r(beta)": 0.34375522552257565
+   "EXPR_gene_r(TPM)": 0.22111735865565774,
+   "EXPR_patient_r(TPM)": 0.8083278381437813,
+   "METH_promoter_gene_r(beta)": 0.3782744190670885,
+   "METH_body_gene_r(beta)": 0.3410907617723803
   }
  },
  "GEN+CNV->METH": {
@@ -73,29 +73,29 @@
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.34744850198743554,
-   "METH_body_gene_r(beta)": 0.31092321786834115,
+   "METH_promoter_gene_r(beta)": 0.34744786241189496,
+   "METH_body_gene_r(beta)": 0.31097031286022964,
    "alpha": 10000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.3168783237572634,
-   "METH_body_gene_r(beta)": 0.26962794899630793,
+   "METH_promoter_gene_r(beta)": 0.31633644902966185,
+   "METH_body_gene_r(beta)": 0.26842348318534726,
    "k": 20
   }
  },
  "GEN+CNV->EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914
+   "EXPR_patient_r(TPM)": 0.767447512207245
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.23691183712645142,
-   "EXPR_patient_r(TPM)": 0.7792894346951216,
+   "EXPR_gene_r(TPM)": 0.23706810123723346,
+   "EXPR_patient_r(TPM)": 0.779329302523943,
    "alpha": 10000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.2035897811597183,
-   "EXPR_patient_r(TPM)": 0.7793943593645716,
+   "EXPR_gene_r(TPM)": 0.203798031037557,
+   "EXPR_patient_r(TPM)": 0.7827582988320652,
    "k": 40
   }
  },
@@ -106,45 +106,45 @@
   },
   "ridge": {
    "CNV_bacc5": 0.38878950506857485,
-   "CNV_gene_rho": 0.5915085561602456,
+   "CNV_gene_rho": 0.5915617542241972,
    "alpha": 1000.0
   },
   "knn": {
    "CNV_bacc5": 0.31008921112304566,
-   "CNV_gene_rho": 0.3159290751041321,
+   "CNV_gene_rho": 0.31660884881232665,
    "k": 20
   },
   "vanilla_ae": {
-   "CNV_bacc5": 0.3357094463801781,
-   "CNV_gene_rho": 0.3977245047226386
+   "CNV_bacc5": 0.32351684263448965,
+   "CNV_gene_rho": 0.3668581404830699
   }
  },
  "GEN+METH->CNV+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "CNV_bacc5": 0.25,
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5571439913405076,
-   "EXPR_patient_r(TPM)": 0.8708597130982059,
+   "EXPR_gene_r(TPM)": 0.5571439868110033,
+   "EXPR_patient_r(TPM)": 0.8708597070045214,
    "CNV_bacc5": 0.37092391304347827,
-   "CNV_gene_rho": 0.5555585983188459,
+   "CNV_gene_rho": 0.5555921947131357,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.36661313328955364,
-   "EXPR_patient_r(TPM)": 0.822688738840299,
+   "EXPR_gene_r(TPM)": 0.3666131336038646,
+   "EXPR_patient_r(TPM)": 0.8226887390054443,
    "CNV_bacc5": 0.3001623376623377,
-   "CNV_gene_rho": 0.2949451648121106,
+   "CNV_gene_rho": 0.2949556260000308,
    "k": 20
   },
   "vanilla_ae": {
-   "EXPR_gene_r(TPM)": 0.48038915844374835,
-   "EXPR_patient_r(TPM)": 0.8647799042955207,
-   "CNV_bacc5": 0.34184102934102933,
-   "CNV_gene_rho": 0.4052761376429978
+   "EXPR_gene_r(TPM)": 0.46151064031758215,
+   "EXPR_patient_r(TPM)": 0.8551383218936001,
+   "CNV_bacc5": 0.3317411182240192,
+   "CNV_gene_rho": 0.39143094951939483
   }
  },
  "GEN+METH->CNV": {
@@ -154,12 +154,12 @@
   },
   "ridge": {
    "CNV_bacc5": 0.37092391304347827,
-   "CNV_gene_rho": 0.5555585983188459,
+   "CNV_gene_rho": 0.5555921947131357,
    "alpha": 1000.0
   },
   "knn": {
    "CNV_bacc5": 0.28908692933083174,
-   "CNV_gene_rho": 0.2703082045570253,
+   "CNV_gene_rho": 0.2710841576098971,
    "k": 40
   }
  },
@@ -171,60 +171,60 @@
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6649755955262371,
-   "METH_body_gene_r(beta)": 0.6304293176494031,
+   "METH_promoter_gene_r(beta)": 0.6649756050710955,
+   "METH_body_gene_r(beta)": 0.6304293246980333,
    "CNV_bacc5": 0.3699874686716792,
    "CNV_gene_rho": 0.5937142815647479,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.49337969686357885,
-   "METH_body_gene_r(beta)": 0.4605130313391426,
-   "CNV_bacc5": 0.2969187675070028,
-   "CNV_gene_rho": 0.29391789499192944,
+   "METH_promoter_gene_r(beta)": 0.49337970197011416,
+   "METH_body_gene_r(beta)": 0.46051304814592964,
+   "CNV_bacc5": 0.29681103210514975,
+   "CNV_gene_rho": 0.2940683347996803,
    "k": 20
   },
   "vanilla_ae": {
-   "METH_promoter_gene_r(beta)": 0.6177280521914709,
-   "METH_body_gene_r(beta)": 0.5824336984348242,
-   "CNV_bacc5": 0.36199204021784664,
-   "CNV_gene_rho": 0.4222641945279245
+   "METH_promoter_gene_r(beta)": 0.6275643160329885,
+   "METH_body_gene_r(beta)": 0.5881973618821958,
+   "CNV_bacc5": 0.36619861619861616,
+   "CNV_gene_rho": 0.4489136038032558
   }
  },
  "GEN->CNV+METH+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "METH_promoter_gene_r(beta)": NaN,
    "METH_body_gene_r(beta)": NaN,
    "CNV_bacc5": 0.25,
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.1334451552086873,
-   "EXPR_patient_r(TPM)": 0.768878340178793,
-   "METH_promoter_gene_r(beta)": 0.2886690409495817,
-   "METH_body_gene_r(beta)": 0.24030090623559341,
+   "EXPR_gene_r(TPM)": 0.13344508221163087,
+   "EXPR_patient_r(TPM)": 0.7688783402676517,
+   "METH_promoter_gene_r(beta)": 0.28866896268521325,
+   "METH_body_gene_r(beta)": 0.24030093592145774,
    "CNV_bacc5": 0.25,
    "CNV_gene_rho": 0.06267861777567034,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.11521300997778126,
-   "EXPR_patient_r(TPM)": 0.7721089917371933,
-   "METH_promoter_gene_r(beta)": 0.22276498964851438,
-   "METH_body_gene_r(beta)": 0.1673467924347432,
+   "EXPR_gene_r(TPM)": 0.11521301565374292,
+   "EXPR_patient_r(TPM)": 0.7721089920457173,
+   "METH_promoter_gene_r(beta)": 0.22276498669439418,
+   "METH_body_gene_r(beta)": 0.16734682003555257,
    "CNV_bacc5": 0.2580749354005168,
-   "CNV_gene_rho": 0.04360808125253752,
+   "CNV_gene_rho": 0.04339134608544051,
    "k": 20
   },
   "vanilla_ae": {
-   "EXPR_gene_r(TPM)": 0.15096684335212357,
-   "EXPR_patient_r(TPM)": 0.7588044752806249,
-   "METH_promoter_gene_r(beta)": 0.26197518256597724,
-   "METH_body_gene_r(beta)": 0.20342678337158568,
-   "CNV_bacc5": 0.2623752475505524,
-   "CNV_gene_rho": 0.11055634552928684
+   "EXPR_gene_r(TPM)": 0.15101578023790702,
+   "EXPR_patient_r(TPM)": 0.7605530405973161,
+   "METH_promoter_gene_r(beta)": 0.26235886928235164,
+   "METH_body_gene_r(beta)": 0.20276990922711077,
+   "CNV_bacc5": 0.2624198717948718,
+   "CNV_gene_rho": 0.10450980961829659
   }
  },
  "GEN->CNV+METH": {
@@ -235,17 +235,17 @@
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.28889351859735835,
-   "METH_body_gene_r(beta)": 0.2373249391112461,
+   "METH_promoter_gene_r(beta)": 0.2888935087368013,
+   "METH_body_gene_r(beta)": 0.23732494054888753,
    "CNV_bacc5": 0.2585978835978836,
    "CNV_gene_rho": 0.06014060172650723,
    "alpha": 100.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.22276498964851438,
-   "METH_body_gene_r(beta)": 0.1673467924347432,
+   "METH_promoter_gene_r(beta)": 0.22276498669439418,
+   "METH_body_gene_r(beta)": 0.16734682003555257,
    "CNV_bacc5": 0.2580749354005168,
-   "CNV_gene_rho": 0.04360808125253752,
+   "CNV_gene_rho": 0.04339134608544051,
    "k": 20
   }
  },
@@ -261,29 +261,29 @@
   },
   "knn": {
    "CNV_bacc5": 0.2820855614973262,
-   "CNV_gene_rho": 0.29377046348472036,
+   "CNV_gene_rho": 0.29432786125084076,
    "k": 40
   }
  },
  "GEN->CNV+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "CNV_bacc5": 0.25,
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.1334451552086873,
-   "EXPR_patient_r(TPM)": 0.768878340178793,
+   "EXPR_gene_r(TPM)": 0.13344508221163087,
+   "EXPR_patient_r(TPM)": 0.7688783402676517,
    "CNV_bacc5": 0.25,
    "CNV_gene_rho": 0.06267861777567034,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.1092807582798605,
-   "EXPR_patient_r(TPM)": 0.7717274337412212,
+   "EXPR_gene_r(TPM)": 0.1092807569901755,
+   "EXPR_patient_r(TPM)": 0.7717274336684306,
    "CNV_bacc5": 0.25,
-   "CNV_gene_rho": 0.050293115361036644,
+   "CNV_gene_rho": 0.04882443939361909,
    "k": 40
   }
  },
@@ -299,23 +299,23 @@
   },
   "knn": {
    "CNV_bacc5": 0.25,
-   "CNV_gene_rho": 0.050293115361036644,
+   "CNV_gene_rho": 0.04882443939361909,
    "k": 40
   }
  },
  "GEN+METH->EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914
+   "EXPR_patient_r(TPM)": 0.767447512207245
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5571439913405076,
-   "EXPR_patient_r(TPM)": 0.8708597130982059,
+   "EXPR_gene_r(TPM)": 0.5571439868110033,
+   "EXPR_patient_r(TPM)": 0.8708597070045214,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.36661313328955364,
-   "EXPR_patient_r(TPM)": 0.822688738840299,
+   "EXPR_gene_r(TPM)": 0.3666131336038646,
+   "EXPR_patient_r(TPM)": 0.8226887390054443,
    "k": 20
   }
  },
@@ -325,35 +325,35 @@
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6649755955262371,
-   "METH_body_gene_r(beta)": 0.6304293176494031,
+   "METH_promoter_gene_r(beta)": 0.6649756050710955,
+   "METH_body_gene_r(beta)": 0.6304293246980333,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.49337969686357885,
-   "METH_body_gene_r(beta)": 0.4605130313391426,
+   "METH_promoter_gene_r(beta)": 0.49337970197011416,
+   "METH_body_gene_r(beta)": 0.46051304814592964,
    "k": 20
   }
  },
  "GEN->METH+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "METH_promoter_gene_r(beta)": NaN,
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.12544711131851144,
-   "EXPR_patient_r(TPM)": 0.7737397727562962,
-   "METH_promoter_gene_r(beta)": 0.28889351859735835,
-   "METH_body_gene_r(beta)": 0.2373249391112461,
+   "EXPR_gene_r(TPM)": 0.12544710987024724,
+   "EXPR_patient_r(TPM)": 0.7737397742275509,
+   "METH_promoter_gene_r(beta)": 0.2888935087368013,
+   "METH_body_gene_r(beta)": 0.23732494054888753,
    "alpha": 100.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.11521300997778126,
-   "EXPR_patient_r(TPM)": 0.7721089917371933,
-   "METH_promoter_gene_r(beta)": 0.22276498964851438,
-   "METH_body_gene_r(beta)": 0.1673467924347432,
+   "EXPR_gene_r(TPM)": 0.11521301565374292,
+   "EXPR_patient_r(TPM)": 0.7721089920457173,
+   "METH_promoter_gene_r(beta)": 0.22276498669439418,
+   "METH_body_gene_r(beta)": 0.16734682003555257,
    "k": 20
   }
  },
@@ -363,29 +363,29 @@
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.28889351859735835,
-   "METH_body_gene_r(beta)": 0.2373249391112461,
+   "METH_promoter_gene_r(beta)": 0.2888935087368013,
+   "METH_body_gene_r(beta)": 0.23732494054888753,
    "alpha": 100.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.22276498964851438,
-   "METH_body_gene_r(beta)": 0.1673467924347432,
+   "METH_promoter_gene_r(beta)": 0.22276498669439418,
+   "METH_body_gene_r(beta)": 0.16734682003555257,
    "k": 20
   }
  },
  "GEN->EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914
+   "EXPR_patient_r(TPM)": 0.767447512207245
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.1334451552086873,
-   "EXPR_patient_r(TPM)": 0.768878340178793,
+   "EXPR_gene_r(TPM)": 0.13344508221163087,
+   "EXPR_patient_r(TPM)": 0.7688783402676517,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.11521300997778126,
-   "EXPR_patient_r(TPM)": 0.7721089917371933,
+   "EXPR_gene_r(TPM)": 0.11521301565374292,
+   "EXPR_patient_r(TPM)": 0.7721089920457173,
    "k": 20
   }
  },
@@ -402,31 +402,31 @@
    "k": 40
   },
   "vanilla_ae": {
-   "GEN_auroc": 0.615530303030303
+   "GEN_auroc": 0.5947426067907996
   }
  },
  "CNV+METH->GEN+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5562602162448183,
-   "EXPR_patient_r(TPM)": 0.8804690253731822,
+   "EXPR_gene_r(TPM)": 0.5562801231982137,
+   "EXPR_patient_r(TPM)": 0.8803794991864128,
    "GEN_auroc": 0.5795454545454546,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.3732205363295428,
-   "EXPR_patient_r(TPM)": 0.8255324597929566,
+   "EXPR_gene_r(TPM)": 0.3732205418443339,
+   "EXPR_patient_r(TPM)": 0.8255324599288945,
    "GEN_auroc": 0.5775280898876405,
    "k": 20
   },
   "vanilla_ae": {
-   "EXPR_gene_r(TPM)": 0.3841670886912003,
-   "EXPR_patient_r(TPM)": 0.826081558272926,
-   "GEN_auroc": 0.6630434782608696
+   "EXPR_gene_r(TPM)": 0.3865874236078326,
+   "EXPR_patient_r(TPM)": 0.8211706793251214,
+   "GEN_auroc": 0.6606741573033708
   }
  },
  "CNV+METH->GEN": {
@@ -434,7 +434,7 @@
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "GEN_auroc": 0.6089887640449438,
+   "GEN_auroc": 0.6075533661740559,
    "alpha": 10000.0
   },
   "knn": {
@@ -449,53 +449,53 @@
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6614551397826831,
-   "METH_body_gene_r(beta)": 0.6260801502180701,
-   "GEN_auroc": 0.5775280898876405,
+   "METH_promoter_gene_r(beta)": 0.6615372457752511,
+   "METH_body_gene_r(beta)": 0.6260433539775778,
+   "GEN_auroc": 0.5769230769230769,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.5120983182767473,
-   "METH_body_gene_r(beta)": 0.4761975122197151,
+   "METH_promoter_gene_r(beta)": 0.512098285381356,
+   "METH_body_gene_r(beta)": 0.4761975191602297,
    "GEN_auroc": 0.5695970695970696,
    "k": 20
   },
   "vanilla_ae": {
-   "METH_promoter_gene_r(beta)": 0.5383753931661353,
-   "METH_body_gene_r(beta)": 0.492289511197048,
-   "GEN_auroc": 0.6444444444444445
+   "METH_promoter_gene_r(beta)": 0.5546008859802952,
+   "METH_body_gene_r(beta)": 0.51358371597928,
+   "GEN_auroc": 0.6306818181818181
   }
  },
  "CNV->GEN+METH+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "METH_promoter_gene_r(beta)": NaN,
    "METH_body_gene_r(beta)": NaN,
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.23486031098430002,
-   "EXPR_patient_r(TPM)": 0.7783265690261276,
-   "METH_promoter_gene_r(beta)": 0.34193697385254407,
-   "METH_body_gene_r(beta)": 0.3055117071886895,
+   "EXPR_gene_r(TPM)": 0.23495121315663103,
+   "EXPR_patient_r(TPM)": 0.7783667096851462,
+   "METH_promoter_gene_r(beta)": 0.34206965644359943,
+   "METH_body_gene_r(beta)": 0.3056966025448,
    "GEN_auroc": 0.5194444444444444,
    "alpha": 10000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.1963134255250079,
-   "EXPR_patient_r(TPM)": 0.7718745969301812,
-   "METH_promoter_gene_r(beta)": 0.3364882985418582,
-   "METH_body_gene_r(beta)": 0.2865553968650114,
+   "EXPR_gene_r(TPM)": 0.1960047251315196,
+   "EXPR_patient_r(TPM)": 0.7718746279618736,
+   "METH_promoter_gene_r(beta)": 0.33802143215060243,
+   "METH_body_gene_r(beta)": 0.28728102275490563,
    "GEN_auroc": 0.5111111111111111,
    "k": 40
   },
   "vanilla_ae": {
-   "EXPR_gene_r(TPM)": 0.20326345736704882,
-   "EXPR_patient_r(TPM)": 0.7738058729605237,
-   "METH_promoter_gene_r(beta)": 0.3549866622603306,
-   "METH_body_gene_r(beta)": 0.3150494517124032,
-   "GEN_auroc": 0.5416666666666667
+   "EXPR_gene_r(TPM)": 0.1961884173107588,
+   "EXPR_patient_r(TPM)": 0.7867033912436405,
+   "METH_promoter_gene_r(beta)": 0.31269113570804796,
+   "METH_body_gene_r(beta)": 0.2742140463479892,
+   "GEN_auroc": 0.5378787878787878
   }
  },
  "CNV->GEN+METH": {
@@ -505,14 +505,14 @@
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.34193697385254407,
-   "METH_body_gene_r(beta)": 0.3055117071886895,
+   "METH_promoter_gene_r(beta)": 0.34206965644359943,
+   "METH_body_gene_r(beta)": 0.3056966025448,
    "GEN_auroc": 0.5194444444444444,
    "alpha": 10000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.3364882985418582,
-   "METH_body_gene_r(beta)": 0.2865553968650114,
+   "METH_promoter_gene_r(beta)": 0.33802143215060243,
+   "METH_body_gene_r(beta)": 0.28728102275490563,
    "GEN_auroc": 0.5111111111111111,
    "k": 40
   }
@@ -526,25 +526,25 @@
    "alpha": 10000.0
   },
   "knn": {
-   "GEN_auroc": 0.5960591133004925,
+   "GEN_auroc": 0.5958333333333334,
    "k": 40
   }
  },
  "CNV->GEN+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.23486031098430002,
-   "EXPR_patient_r(TPM)": 0.7783265690261276,
+   "EXPR_gene_r(TPM)": 0.23495121315663103,
+   "EXPR_patient_r(TPM)": 0.7783667096851462,
    "GEN_auroc": 0.5194444444444444,
    "alpha": 10000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.1963134255250079,
-   "EXPR_patient_r(TPM)": 0.7718745969301812,
+   "EXPR_gene_r(TPM)": 0.1960047251315196,
+   "EXPR_patient_r(TPM)": 0.7718746279618736,
    "GEN_auroc": 0.5111111111111111,
    "k": 40
   }
@@ -554,7 +554,7 @@
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "GEN_auroc": 0.5258426966292136,
+   "GEN_auroc": 0.5256410256410257,
    "alpha": 1000.0
   },
   "knn": {
@@ -569,53 +569,53 @@
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "CNV_bacc5": 0.3567996137849079,
+   "CNV_bacc5": 0.3568429805111448,
    "CNV_gene_rho": 0.5587112479703474,
    "GEN_auroc": 0.6079545454545454,
    "alpha": 10000.0
   },
   "knn": {
    "CNV_bacc5": 0.3110104456616084,
-   "CNV_gene_rho": 0.31679288040120424,
+   "CNV_gene_rho": 0.316873192416436,
    "GEN_auroc": 0.5763888888888888,
    "k": 20
   },
   "vanilla_ae": {
-   "CNV_bacc5": 0.29901264483065954,
-   "CNV_gene_rho": 0.23915399042602425,
-   "GEN_auroc": 0.6358695652173914
+   "CNV_bacc5": 0.3013347002708705,
+   "CNV_gene_rho": 0.24646022068804968,
+   "GEN_auroc": 0.6263736263736264
   }
  },
  "METH->GEN+CNV+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "CNV_bacc5": 0.25,
    "CNV_gene_rho": NaN,
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5568545762362298,
-   "EXPR_patient_r(TPM)": 0.8706922500609218,
-   "CNV_bacc5": 0.3707512533041655,
+   "EXPR_gene_r(TPM)": 0.5568545853677815,
+   "EXPR_patient_r(TPM)": 0.8706922447481159,
+   "CNV_bacc5": 0.37079254375281767,
    "CNV_gene_rho": 0.5555533162001347,
    "GEN_auroc": 0.5879120879120878,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.3665125984402793,
-   "EXPR_patient_r(TPM)": 0.822688738840299,
+   "EXPR_gene_r(TPM)": 0.36651254266477495,
+   "EXPR_patient_r(TPM)": 0.8226887390054443,
    "CNV_bacc5": 0.3001623376623377,
-   "CNV_gene_rho": 0.29639080245323746,
+   "CNV_gene_rho": 0.29669925995044455,
    "GEN_auroc": 0.5915750915750916,
    "k": 20
   },
   "vanilla_ae": {
-   "EXPR_gene_r(TPM)": 0.3939373166638932,
-   "EXPR_patient_r(TPM)": 0.8489624571082559,
-   "CNV_bacc5": 0.3145292207792208,
-   "CNV_gene_rho": 0.29354743532434824,
-   "GEN_auroc": 0.6497093023255814
+   "EXPR_gene_r(TPM)": 0.39206366320012354,
+   "EXPR_patient_r(TPM)": 0.8485925745984806,
+   "CNV_bacc5": 0.3105307426174131,
+   "CNV_gene_rho": 0.3037957503997607,
+   "GEN_auroc": 0.6519298245614035
   }
  },
  "METH->GEN+CNV": {
@@ -632,7 +632,7 @@
   },
   "knn": {
    "CNV_bacc5": 0.3001623376623377,
-   "CNV_gene_rho": 0.29639080245323746,
+   "CNV_gene_rho": 0.29669925995044455,
    "GEN_auroc": 0.5915750915750916,
    "k": 20
   }
@@ -646,26 +646,26 @@
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6652704314096383,
-   "METH_body_gene_r(beta)": 0.6304076122653468,
+   "METH_promoter_gene_r(beta)": 0.6652704236300194,
+   "METH_body_gene_r(beta)": 0.6304076082448178,
    "CNV_bacc5": 0.3699874686716792,
-   "CNV_gene_rho": 0.5941275622250015,
+   "CNV_gene_rho": 0.5941595996703114,
    "GEN_auroc": 0.586080586080586,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.4940382009729363,
-   "METH_body_gene_r(beta)": 0.46118084131040743,
+   "METH_promoter_gene_r(beta)": 0.4940381907771709,
+   "METH_body_gene_r(beta)": 0.4611808382596584,
    "CNV_bacc5": 0.29667919799498743,
-   "CNV_gene_rho": 0.29411280616044855,
+   "CNV_gene_rho": 0.29499119961336984,
    "GEN_auroc": 0.5685393258426967,
    "k": 20
   },
   "vanilla_ae": {
-   "METH_promoter_gene_r(beta)": 0.5785068807603059,
-   "METH_body_gene_r(beta)": 0.5312207670611269,
-   "CNV_bacc5": 0.3148644475679359,
-   "CNV_gene_rho": 0.2814927753936201,
+   "METH_promoter_gene_r(beta)": 0.5765703653349603,
+   "METH_body_gene_r(beta)": 0.5370923034118908,
+   "CNV_bacc5": 0.31660292322057026,
+   "CNV_gene_rho": 0.2915153399765187,
    "GEN_auroc": 0.6467391304347826
   }
  },
@@ -676,14 +676,14 @@
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "CNV_bacc5": 0.336452497665733,
+   "CNV_bacc5": 0.33650793650793653,
    "CNV_gene_rho": 0.5229473772567075,
    "GEN_auroc": 0.6086956521739131,
    "alpha": 10000.0
   },
   "knn": {
    "CNV_bacc5": 0.28188552188552185,
-   "CNV_gene_rho": 0.2961985504059696,
+   "CNV_gene_rho": 0.29555339578611944,
    "GEN_auroc": 0.5972222222222222,
    "k": 40
   }
@@ -704,18 +704,18 @@
  "METH->GEN+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5568545762362298,
-   "EXPR_patient_r(TPM)": 0.8706922500609218,
+   "EXPR_gene_r(TPM)": 0.5568545853677815,
+   "EXPR_patient_r(TPM)": 0.8706922447481159,
    "GEN_auroc": 0.5879120879120878,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.3665125984402793,
-   "EXPR_patient_r(TPM)": 0.822688738840299,
+   "EXPR_gene_r(TPM)": 0.36651254266477495,
+   "EXPR_patient_r(TPM)": 0.8226887390054443,
    "GEN_auroc": 0.5915750915750916,
    "k": 20
   }
@@ -740,14 +740,14 @@
    "GEN_auroc": 0.5
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6652704314096383,
-   "METH_body_gene_r(beta)": 0.6304076122653468,
+   "METH_promoter_gene_r(beta)": 0.6652704236300194,
+   "METH_body_gene_r(beta)": 0.6304076082448178,
    "GEN_auroc": 0.586080586080586,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.4940382009729363,
-   "METH_body_gene_r(beta)": 0.46118084131040743,
+   "METH_promoter_gene_r(beta)": 0.4940381907771709,
+   "METH_body_gene_r(beta)": 0.4611808382596584,
    "GEN_auroc": 0.5685393258426967,
    "k": 20
   }
@@ -768,16 +768,16 @@
  "CNV+METH->EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914
+   "EXPR_patient_r(TPM)": 0.767447512207245
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5562602162448183,
-   "EXPR_patient_r(TPM)": 0.8804690253731822,
+   "EXPR_gene_r(TPM)": 0.5562801231982137,
+   "EXPR_patient_r(TPM)": 0.8803794991864128,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.3732205363295428,
-   "EXPR_patient_r(TPM)": 0.8255324597929566,
+   "EXPR_gene_r(TPM)": 0.3732205418443339,
+   "EXPR_patient_r(TPM)": 0.8255324599288945,
    "k": 20
   }
  },
@@ -787,35 +787,35 @@
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6614551397826831,
-   "METH_body_gene_r(beta)": 0.6260801502180701,
+   "METH_promoter_gene_r(beta)": 0.6615372457752511,
+   "METH_body_gene_r(beta)": 0.6260433539775778,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.5120983182767473,
-   "METH_body_gene_r(beta)": 0.4761975122197151,
+   "METH_promoter_gene_r(beta)": 0.512098285381356,
+   "METH_body_gene_r(beta)": 0.4761975191602297,
    "k": 20
   }
  },
  "CNV->METH+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "METH_promoter_gene_r(beta)": NaN,
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.23486031098430002,
-   "EXPR_patient_r(TPM)": 0.7783265690261276,
-   "METH_promoter_gene_r(beta)": 0.34193697385254407,
-   "METH_body_gene_r(beta)": 0.3055117071886895,
+   "EXPR_gene_r(TPM)": 0.23495121315663103,
+   "EXPR_patient_r(TPM)": 0.7783667096851462,
+   "METH_promoter_gene_r(beta)": 0.34206965644359943,
+   "METH_body_gene_r(beta)": 0.3056966025448,
    "alpha": 10000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.1963134255250079,
-   "EXPR_patient_r(TPM)": 0.7718745969301812,
-   "METH_promoter_gene_r(beta)": 0.3364882985418582,
-   "METH_body_gene_r(beta)": 0.2865553968650114,
+   "EXPR_gene_r(TPM)": 0.1960047251315196,
+   "EXPR_patient_r(TPM)": 0.7718746279618736,
+   "METH_promoter_gene_r(beta)": 0.33802143215060243,
+   "METH_body_gene_r(beta)": 0.28728102275490563,
    "k": 40
   }
  },
@@ -825,29 +825,29 @@
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.3216968418096571,
-   "METH_body_gene_r(beta)": 0.289773506215139,
+   "METH_promoter_gene_r(beta)": 0.32176831066871575,
+   "METH_body_gene_r(beta)": 0.28987710163295133,
    "alpha": 100000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.3364882985418582,
-   "METH_body_gene_r(beta)": 0.2865553968650114,
+   "METH_promoter_gene_r(beta)": 0.33802143215060243,
+   "METH_body_gene_r(beta)": 0.28728102275490563,
    "k": 40
   }
  },
  "CNV->EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914
+   "EXPR_patient_r(TPM)": 0.767447512207245
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.23486031098430002,
-   "EXPR_patient_r(TPM)": 0.7783265690261276,
+   "EXPR_gene_r(TPM)": 0.23495121315663103,
+   "EXPR_patient_r(TPM)": 0.7783667096851462,
    "alpha": 10000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.1963134255250079,
-   "EXPR_patient_r(TPM)": 0.7718745969301812,
+   "EXPR_gene_r(TPM)": 0.1960047251315196,
+   "EXPR_patient_r(TPM)": 0.7718746279618736,
    "k": 40
   }
  },
@@ -857,35 +857,35 @@
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "CNV_bacc5": 0.3882997396632796,
+   "CNV_bacc5": 0.3884374469869753,
    "CNV_gene_rho": 0.5911636107795183,
    "alpha": 1000.0
   },
   "knn": {
    "CNV_bacc5": 0.3110104456616084,
-   "CNV_gene_rho": 0.31679288040120424,
+   "CNV_gene_rho": 0.316873192416436,
    "k": 20
   }
  },
  "METH->CNV+EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914,
+   "EXPR_patient_r(TPM)": 0.767447512207245,
    "CNV_bacc5": 0.25,
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5568545762362298,
-   "EXPR_patient_r(TPM)": 0.8706922500609218,
-   "CNV_bacc5": 0.3707512533041655,
+   "EXPR_gene_r(TPM)": 0.5568545853677815,
+   "EXPR_patient_r(TPM)": 0.8706922447481159,
+   "CNV_bacc5": 0.37079254375281767,
    "CNV_gene_rho": 0.5555533162001347,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.3665125984402793,
-   "EXPR_patient_r(TPM)": 0.822688738840299,
+   "EXPR_gene_r(TPM)": 0.36651254266477495,
+   "EXPR_patient_r(TPM)": 0.8226887390054443,
    "CNV_bacc5": 0.3001623376623377,
-   "CNV_gene_rho": 0.29639080245323746,
+   "CNV_gene_rho": 0.29669925995044455,
    "k": 20
   }
  },
@@ -895,13 +895,13 @@
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "CNV_bacc5": 0.3707512533041655,
+   "CNV_bacc5": 0.37079254375281767,
    "CNV_gene_rho": 0.5555533162001347,
    "alpha": 1000.0
   },
   "knn": {
    "CNV_bacc5": 0.28908692933083174,
-   "CNV_gene_rho": 0.2679487310910099,
+   "CNV_gene_rho": 0.2685189061720764,
    "k": 40
   }
  },
@@ -913,17 +913,17 @@
    "CNV_gene_rho": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6652704314096383,
-   "METH_body_gene_r(beta)": 0.6304076122653468,
+   "METH_promoter_gene_r(beta)": 0.6652704236300194,
+   "METH_body_gene_r(beta)": 0.6304076082448178,
    "CNV_bacc5": 0.3699874686716792,
-   "CNV_gene_rho": 0.5941275622250015,
+   "CNV_gene_rho": 0.5941595996703114,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.4940382009729363,
-   "METH_body_gene_r(beta)": 0.46118084131040743,
+   "METH_promoter_gene_r(beta)": 0.4940381907771709,
+   "METH_body_gene_r(beta)": 0.4611808382596584,
    "CNV_bacc5": 0.29667919799498743,
-   "CNV_gene_rho": 0.29411280616044855,
+   "CNV_gene_rho": 0.29499119961336984,
    "k": 20
   }
  },
@@ -934,28 +934,28 @@
   },
   "ridge": {
    "CNV_bacc5": 0.3699874686716792,
-   "CNV_gene_rho": 0.5941275622250015,
+   "CNV_gene_rho": 0.5941595996703114,
    "alpha": 1000.0
   },
   "knn": {
    "CNV_bacc5": 0.28188552188552185,
-   "CNV_gene_rho": 0.2961985504059696,
+   "CNV_gene_rho": 0.29555339578611944,
    "k": 40
   }
  },
  "METH->EXPR": {
   "mean": {
    "EXPR_gene_r(TPM)": NaN,
-   "EXPR_patient_r(TPM)": 0.7674475121645914
+   "EXPR_patient_r(TPM)": 0.767447512207245
   },
   "ridge": {
-   "EXPR_gene_r(TPM)": 0.5568545762362298,
-   "EXPR_patient_r(TPM)": 0.8706922500609218,
+   "EXPR_gene_r(TPM)": 0.5568545853677815,
+   "EXPR_patient_r(TPM)": 0.8706922447481159,
    "alpha": 1000.0
   },
   "knn": {
-   "EXPR_gene_r(TPM)": 0.3665125984402793,
-   "EXPR_patient_r(TPM)": 0.822688738840299,
+   "EXPR_gene_r(TPM)": 0.36651254266477495,
+   "EXPR_patient_r(TPM)": 0.8226887390054443,
    "k": 20
   }
  },
@@ -965,13 +965,13 @@
    "METH_body_gene_r(beta)": NaN
   },
   "ridge": {
-   "METH_promoter_gene_r(beta)": 0.6652704314096383,
-   "METH_body_gene_r(beta)": 0.6304076122653468,
+   "METH_promoter_gene_r(beta)": 0.6652704236300194,
+   "METH_body_gene_r(beta)": 0.6304076082448178,
    "alpha": 1000.0
   },
   "knn": {
-   "METH_promoter_gene_r(beta)": 0.4940382009729363,
-   "METH_body_gene_r(beta)": 0.46118084131040743,
+   "METH_promoter_gene_r(beta)": 0.4940381907771709,
+   "METH_body_gene_r(beta)": 0.4611808382596584,
    "k": 20
   }
  }

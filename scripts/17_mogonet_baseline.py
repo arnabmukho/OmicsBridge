@@ -21,7 +21,7 @@ from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT.parent / "external/MOGONET"))
+sys.path.insert(0, str(next((p for p in (ROOT / "external/MOGONET", ROOT.parent / "external/MOGONET") if p.exists()), ROOT / "external/MOGONET")))
 np.asscalar = getattr(np, "asscalar", lambda a: a.item())  # removed in NumPy >= 1.23; exact equivalent
 from models import init_model_dict, init_optim  # noqa: E402  (authors' code)
 from train_test import train_epoch, test_epoch, gen_trte_adj_mat  # noqa: E402

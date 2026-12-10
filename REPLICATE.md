@@ -63,3 +63,23 @@ OmicsBridge is a pretrained cross-omics model for TCGA-HNSC.
 - `data/` (download scripts).
 - `checkpoints/` and `artifacts/*.pt` (training).
 - `logs/`.
+
+## Running on a Linux HPC (PBS Pro, A100) — this rebuild
+- **Environment:** `ob_torch` conda env, Python 3.11, `torch==2.7.1` from the cu118 index (the A100 nodes' driver
+  515 cannot run CUDA-12 wheels), plus `numpy<2.3 pandas scikit-learn scipy pyarrow requests tabulate matplotlib
+  umap-learn tensorboard`. `pbs/env.sh` activates it and pins one GPU.
+- **Data from scratch:** `scripts/00_fetch_annotations.py` (HGNC, GPL13534 450K manifest, Xena GISTIC2 — previously
+  undocumented manual downloads), then `01_download_gdc.py` / `01c_download_cptac.py`. Every GDC file is now
+  md5-checked against the GDC manifest; `--seed-from MOD=DIR` reuses an earlier download only where the md5 matches.
+- **Split:** `04_cohort_qc.py` keeps the committed `data/splits.json` when all its patients are complete in the
+  current GDC release (they are: 494 → 340 / 60 / 94), so results compare directly with the published run.
+- **Jobs:** `pbs/run.pbs` runs `pbs/jobs/<step>.sh` on one GPU (`qsub -q simulationq -v JOB=pbs/jobs/<step>.sh pbs/run.pbs`).
+  Order: 01_build (CPU) → 12_baselines → 11_cis_r1/r3 + 10_base_r1/r3 → 16_arch_bench → 13_select_blend_ref340 →
+  14_refit_baselines_tmonet → 20_gnn → 15_final_eval → 17_benchmark_plots. `pbs/driver*.sh` chain them from the
+  login node instead of `-W depend` (finished jobs on this cluster can hang in state E and never release dependents);
+  `pbs/reaper.sh` force-clears such jobs.
+- **External baselines:** TMO-Net and MOGONET are cloned into `external/` (commits in `results/external_upstream_commits.txt`).
+- **Fixes in this rebuild:** stale `artifacts/cis_stats*.npz` (statistics of the original data, silently reused by
+  `omicsbridge/cis.py`) are no longer tracked and are regenerated; Windows-only paths in the baseline scripts replaced.
+- **New baseline:** `scripts/20_gnn_baseline.py` — graph neural network on a patient-similarity graph, all 50 tasks,
+  same validation-selection / 400-refit / single-test-evaluation protocol. Figures: `scripts/19_benchmark_plots.py`.

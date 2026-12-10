@@ -1,0 +1,20 @@
+{
+ "best_criterion": -0.3639878163147452,
+ "stop_on": "metric",
+ "best_epoch": 10,
+ "best_mod_epoch": {
+  "GEN": 6,
+  "CNV": 14,
+  "METH": 10,
+  "EXPR": 10
+ },
+ "best_mod_val_r": {
+  "GEN": 0.03091388488454478,
+  "CNV": 0.47553841131074087,
+  "METH": 0.484780877828598,
+  "EXPR": 0.49003784571375164
+ },
+ "stopped_epoch": 40,
+ "n_params": 87836246,
+ "peak_vram_gb_max": 2.313148021697998
+}

@@ -12,58 +12,58 @@
    "val": 0.6230229735374451
   },
   "mlp": {
-   "EXPR_gene_r(TPM)": 0.48385585471109527,
-   "EXPR_patient_r(TPM)": 0.8506597669942548,
-   "val": 0.5887919664382935,
+   "EXPR_gene_r(TPM)": 0.49046847735468735,
+   "EXPR_patient_r(TPM)": 0.8604669229633162,
+   "val": 0.5877397060394287,
    "epoch": 19,
-   "sec": 6
+   "sec": 5
   },
   "resmlp": {
-   "EXPR_gene_r(TPM)": 0.5387293193211533,
-   "EXPR_patient_r(TPM)": 0.841304662385246,
-   "val": 0.6196392178535461,
-   "epoch": 29,
-   "sec": 7
+   "EXPR_gene_r(TPM)": 0.5426770349093061,
+   "EXPR_patient_r(TPM)": 0.8486402103602975,
+   "val": 0.622984766960144,
+   "epoch": 19,
+   "sec": 3
   },
   "snn": {
-   "EXPR_gene_r(TPM)": 0.4785838868573574,
-   "EXPR_patient_r(TPM)": 0.8239300392602122,
-   "val": 0.5959863662719727,
-   "epoch": 58,
-   "sec": 10
+   "EXPR_gene_r(TPM)": 0.4777482732927424,
+   "EXPR_patient_r(TPM)": 0.830237113214551,
+   "val": 0.5988248586654663,
+   "epoch": 47,
+   "sec": 7
   },
   "tabm": {
-   "EXPR_gene_r(TPM)": 0.4161550481976404,
-   "EXPR_patient_r(TPM)": 0.8382983322105579,
-   "val": 0.5476111173629761,
-   "epoch": 19,
-   "sec": 4
+   "EXPR_gene_r(TPM)": 0.43250736899467335,
+   "EXPR_patient_r(TPM)": 0.8312047468086106,
+   "val": 0.5411504507064819,
+   "epoch": 22,
+   "sec": 5
   },
   "moe": {
-   "EXPR_gene_r(TPM)": 0.4458534137256744,
-   "EXPR_patient_r(TPM)": 0.8457553023811141,
-   "val": 0.5594428777694702,
-   "epoch": 21,
+   "EXPR_gene_r(TPM)": 0.4584657055831851,
+   "EXPR_patient_r(TPM)": 0.859906866566193,
+   "val": 0.5654090046882629,
+   "epoch": 26,
    "sec": 3
   },
   "stack_resmlp": {
-   "EXPR_gene_r(TPM)": 0.5500672908859314,
-   "EXPR_patient_r(TPM)": 0.861975845113842,
-   "val": 0.621613621711731,
+   "EXPR_gene_r(TPM)": 0.5540306073708825,
+   "EXPR_patient_r(TPM)": 0.8754504325775121,
+   "val": 0.6197161674499512,
    "epoch": 3,
-   "sec": 3
+   "sec": 2
   },
   "stack_tabm": {
-   "EXPR_gene_r(TPM)": 0.556382688081484,
-   "EXPR_patient_r(TPM)": 0.8806390951075043,
-   "val": 0.6279498934745789,
-   "epoch": 2,
-   "sec": 3
+   "EXPR_gene_r(TPM)": 0.5504805995023978,
+   "EXPR_patient_r(TPM)": 0.8763177232287624,
+   "val": 0.62962806224823,
+   "epoch": 41,
+   "sec": 7
   },
   "ridge_cis (closed form)": {
-   "EXPR_gene_r(TPM)": 0.5749048272305466,
-   "EXPR_patient_r(TPM)": 0.8793550779837451,
-   "val": 0.6447929739952087
+   "EXPR_gene_r(TPM)": 0.574889802882782,
+   "EXPR_patient_r(TPM)": 0.8793950542254314,
+   "val": 0.644795298576355
   },
   "dual_ae": {
    "EXPR_gene_r(TPM)": 0.39926803209196504,
@@ -92,16 +92,16 @@
    "w_ridge": 0.75
   },
   "cis_ridge": {
-   "EXPR_gene_r(TPM)": 0.5761877780404365,
-   "EXPR_patient_r(TPM)": 0.878524452803136,
-   "val": 0.6458873748779297,
+   "EXPR_gene_r(TPM)": 0.5760147149335502,
+   "EXPR_patient_r(TPM)": 0.8785423358904483,
+   "val": 0.6458896994590759,
    "epoch": 67,
-   "sec": 8
+   "sec": 7
   },
   "blend ridge_cis+cis_ridge": {
-   "EXPR_gene_r(TPM)": 0.5761877780404365,
-   "EXPR_patient_r(TPM)": 0.878524452803136,
-   "val": 0.6458873748779297,
+   "EXPR_gene_r(TPM)": 0.5760147149335502,
+   "EXPR_patient_r(TPM)": 0.8785423358904483,
+   "val": 0.6458896994590759,
    "w_ridge": 0
   },
   "cis_dual": {
@@ -118,41 +118,71 @@
    "w_ridge": 0.5
   },
   "cis_stack": {
-   "EXPR_gene_r(TPM)": 0.559349297047687,
-   "EXPR_patient_r(TPM)": 0.8699996484595411,
-   "val": 0.6296809911727905,
+   "EXPR_gene_r(TPM)": 0.5636138496373579,
+   "EXPR_patient_r(TPM)": 0.8751799731060963,
+   "val": 0.6278704404830933,
    "epoch": 3,
-   "sec": 7
+   "sec": 3
   },
   "blend ridge_cis+cis_stack": {
-   "EXPR_gene_r(TPM)": 0.5749048272305466,
-   "EXPR_patient_r(TPM)": 0.8793550779837451,
-   "val": 0.6447929739952087,
+   "EXPR_gene_r(TPM)": 0.574889802882782,
+   "EXPR_patient_r(TPM)": 0.8793950542254314,
+   "val": 0.644795298576355,
    "w_ridge": 1
   },
   "cis_resmlp": {
-   "EXPR_gene_r(TPM)": 0.5634075187187335,
-   "EXPR_patient_r(TPM)": 0.8466294313412499,
-   "val": 0.636654257774353,
-   "epoch": 23,
-   "sec": 8
+   "EXPR_gene_r(TPM)": 0.5711388717799049,
+   "EXPR_patient_r(TPM)": 0.8508180569649302,
+   "val": 0.639005184173584,
+   "epoch": 19,
+   "sec": 4
   },
   "blend ridge_cis+cis_resmlp": {
-   "EXPR_gene_r(TPM)": 0.5839577942270145,
-   "EXPR_patient_r(TPM)": 0.8721945145231319,
-   "val": 0.6504120230674744,
-   "w_ridge": 0.75
+   "EXPR_gene_r(TPM)": 0.5876789491535651,
+   "EXPR_patient_r(TPM)": 0.8726965862363949,
+   "val": 0.6515634655952454,
+   "w_ridge": 0.5
   },
   "blend ridge_cis+stack_resmlp": {
-   "EXPR_gene_r(TPM)": 0.5749048272305466,
-   "EXPR_patient_r(TPM)": 0.8793550779837451,
-   "val": 0.6447929739952087,
+   "EXPR_gene_r(TPM)": 0.574889802882782,
+   "EXPR_patient_r(TPM)": 0.8793950542254314,
+   "val": 0.644795298576355,
    "w_ridge": 1
   },
   "blend ridge_cis+resmlp": {
-   "EXPR_gene_r(TPM)": 0.5784507656064182,
-   "EXPR_patient_r(TPM)": 0.87551982506837,
-   "val": 0.6464695334434509,
+   "EXPR_gene_r(TPM)": 0.580499973664059,
+   "EXPR_patient_r(TPM)": 0.8750208071380439,
+   "val": 0.6485161185264587,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+mlp": {
+   "EXPR_gene_r(TPM)": 0.5798329343367215,
+   "EXPR_patient_r(TPM)": 0.8846470367082749,
+   "val": 0.6517446041107178,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+snn": {
+   "EXPR_gene_r(TPM)": 0.5770324325639429,
+   "EXPR_patient_r(TPM)": 0.8743654862846058,
+   "val": 0.6507803201675415,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+tabm": {
+   "EXPR_gene_r(TPM)": 0.5788585897730361,
+   "EXPR_patient_r(TPM)": 0.8851174275296609,
+   "val": 0.648914635181427,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+moe": {
+   "EXPR_gene_r(TPM)": 0.5742126917102284,
+   "EXPR_patient_r(TPM)": 0.8834152867966754,
+   "val": 0.648409366607666,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+stack_tabm": {
+   "EXPR_gene_r(TPM)": 0.5737769888244115,
+   "EXPR_patient_r(TPM)": 0.8815787275850204,
+   "val": 0.6452268362045288,
    "w_ridge": 0.75
   }
  },
@@ -169,58 +199,58 @@
    "val": 0.5971012711524963
   },
   "mlp": {
-   "METH_promoter_gene_r(beta)": 0.6146839938854509,
-   "METH_body_gene_r(beta)": 0.5820209348980854,
-   "val": 0.5740426182746887,
-   "epoch": 18,
-   "sec": 5
+   "METH_promoter_gene_r(beta)": 0.6193447258266837,
+   "METH_body_gene_r(beta)": 0.5850779769489105,
+   "val": 0.5720577239990234,
+   "epoch": 24,
+   "sec": 4
   },
   "resmlp": {
-   "METH_promoter_gene_r(beta)": 0.6418999988397273,
-   "METH_body_gene_r(beta)": 0.6110721147341309,
-   "val": 0.6007801294326782,
-   "epoch": 18,
-   "sec": 7
+   "METH_promoter_gene_r(beta)": 0.6453716505968646,
+   "METH_body_gene_r(beta)": 0.6111622806892378,
+   "val": 0.6057962775230408,
+   "epoch": 17,
+   "sec": 3
   },
   "snn": {
-   "METH_promoter_gene_r(beta)": 0.6223028041471248,
-   "METH_body_gene_r(beta)": 0.5793964838085164,
-   "val": 0.5812743306159973,
+   "METH_promoter_gene_r(beta)": 0.6200886297895869,
+   "METH_body_gene_r(beta)": 0.5803695663265788,
+   "val": 0.5825013518333435,
    "epoch": 35,
-   "sec": 8
+   "sec": 6
   },
   "tabm": {
-   "METH_promoter_gene_r(beta)": 0.5807970579283284,
-   "METH_body_gene_r(beta)": 0.5395922185377221,
-   "val": 0.5373387336730957,
-   "epoch": 19,
+   "METH_promoter_gene_r(beta)": 0.5916165111705662,
+   "METH_body_gene_r(beta)": 0.5525807617547122,
+   "val": 0.5481392741203308,
+   "epoch": 17,
    "sec": 5
   },
   "moe": {
-   "METH_promoter_gene_r(beta)": 0.5823304637105706,
-   "METH_body_gene_r(beta)": 0.5520441358816587,
-   "val": 0.5438832640647888,
-   "epoch": 15,
-   "sec": 3
+   "METH_promoter_gene_r(beta)": 0.580245366909668,
+   "METH_body_gene_r(beta)": 0.5454566547403132,
+   "val": 0.5468226671218872,
+   "epoch": 10,
+   "sec": 2
   },
   "stack_resmlp": {
-   "METH_promoter_gene_r(beta)": 0.6545906017571355,
-   "METH_body_gene_r(beta)": 0.6185880044471359,
-   "val": 0.6045832633972168,
-   "epoch": 4,
-   "sec": 6
+   "METH_promoter_gene_r(beta)": 0.6571794580413763,
+   "METH_body_gene_r(beta)": 0.6211277198840088,
+   "val": 0.6016322374343872,
+   "epoch": 3,
+   "sec": 2
   },
   "stack_tabm": {
-   "METH_promoter_gene_r(beta)": 0.66399377760516,
-   "METH_body_gene_r(beta)": 0.6269622020931571,
-   "val": 0.612234354019165,
-   "epoch": 6,
+   "METH_promoter_gene_r(beta)": 0.6684617167454698,
+   "METH_body_gene_r(beta)": 0.6308267033059445,
+   "val": 0.6123266220092773,
+   "epoch": 5,
    "sec": 4
   },
   "ridge_cis (closed form)": {
-   "METH_promoter_gene_r(beta)": 0.6751749799615707,
-   "METH_body_gene_r(beta)": 0.6377077524943561,
-   "val": 0.6202598214149475
+   "METH_promoter_gene_r(beta)": 0.6751599748765353,
+   "METH_body_gene_r(beta)": 0.6376443266112788,
+   "val": 0.6202661991119385
   },
   "dual_ae": {
    "METH_promoter_gene_r(beta)": 0.5573890675427681,
@@ -249,16 +279,16 @@
    "w_ridge": 1
   },
   "cis_ridge": {
-   "METH_promoter_gene_r(beta)": 0.6752296812233713,
-   "METH_body_gene_r(beta)": 0.6376904923271419,
-   "val": 0.6205888390541077,
-   "epoch": 45,
-   "sec": 11
+   "METH_promoter_gene_r(beta)": 0.6750991676731637,
+   "METH_body_gene_r(beta)": 0.6373286408087875,
+   "val": 0.6205580830574036,
+   "epoch": 39,
+   "sec": 7
   },
   "blend ridge_cis+cis_ridge": {
-   "METH_promoter_gene_r(beta)": 0.6752296812233713,
-   "METH_body_gene_r(beta)": 0.6376904923271419,
-   "val": 0.6205888390541077,
+   "METH_promoter_gene_r(beta)": 0.6750991676731637,
+   "METH_body_gene_r(beta)": 0.6373286408087875,
+   "val": 0.6205580830574036,
    "w_ridge": 0
   },
   "cis_dual": {
@@ -275,41 +305,71 @@
    "w_ridge": 0.5
   },
   "cis_stack": {
-   "METH_promoter_gene_r(beta)": 0.659566508305272,
-   "METH_body_gene_r(beta)": 0.6219878687786651,
-   "val": 0.6089300513267517,
+   "METH_promoter_gene_r(beta)": 0.6568979651598332,
+   "METH_body_gene_r(beta)": 0.6220061945635342,
+   "val": 0.6050666570663452,
    "epoch": 4,
-   "sec": 9
+   "sec": 4
   },
   "blend ridge_cis+cis_stack": {
-   "METH_promoter_gene_r(beta)": 0.6751749799615707,
-   "METH_body_gene_r(beta)": 0.6377077524943561,
-   "val": 0.6202598214149475,
+   "METH_promoter_gene_r(beta)": 0.6751599748765353,
+   "METH_body_gene_r(beta)": 0.6376443266112788,
+   "val": 0.6202661991119385,
    "w_ridge": 1
   },
   "cis_resmlp": {
-   "METH_promoter_gene_r(beta)": 0.6574289773786668,
-   "METH_body_gene_r(beta)": 0.6259752593284134,
-   "val": 0.6108531951904297,
-   "epoch": 18,
-   "sec": 11
+   "METH_promoter_gene_r(beta)": 0.6620665489416334,
+   "METH_body_gene_r(beta)": 0.6267764981785049,
+   "val": 0.6141919493675232,
+   "epoch": 11,
+   "sec": 5
   },
   "blend ridge_cis+cis_resmlp": {
-   "METH_promoter_gene_r(beta)": 0.6796459647102642,
-   "METH_body_gene_r(beta)": 0.6448566191862024,
-   "val": 0.6280159950256348,
+   "METH_promoter_gene_r(beta)": 0.6864270813255,
+   "METH_body_gene_r(beta)": 0.6498904415148001,
+   "val": 0.6335209012031555,
    "w_ridge": 0.5
   },
   "blend ridge_cis+stack_resmlp": {
-   "METH_promoter_gene_r(beta)": 0.6751749799615707,
-   "METH_body_gene_r(beta)": 0.6377077524943561,
-   "val": 0.6202598214149475,
+   "METH_promoter_gene_r(beta)": 0.6751599748765353,
+   "METH_body_gene_r(beta)": 0.6376443266112788,
+   "val": 0.6202661991119385,
    "w_ridge": 1
   },
   "blend ridge_cis+resmlp": {
-   "METH_promoter_gene_r(beta)": 0.6787826139249364,
-   "METH_body_gene_r(beta)": 0.6425415623972777,
-   "val": 0.626395583152771,
+   "METH_promoter_gene_r(beta)": 0.680073361545356,
+   "METH_body_gene_r(beta)": 0.6428666447393945,
+   "val": 0.6282337307929993,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+mlp": {
+   "METH_promoter_gene_r(beta)": 0.6818212380247779,
+   "METH_body_gene_r(beta)": 0.6456144937909718,
+   "val": 0.6275708675384521,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+snn": {
+   "METH_promoter_gene_r(beta)": 0.6808656968141045,
+   "METH_body_gene_r(beta)": 0.6440300494921083,
+   "val": 0.6293847560882568,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+tabm": {
+   "METH_promoter_gene_r(beta)": 0.6801647163020729,
+   "METH_body_gene_r(beta)": 0.6436616571572893,
+   "val": 0.6264618039131165,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+moe": {
+   "METH_promoter_gene_r(beta)": 0.6804397777672705,
+   "METH_body_gene_r(beta)": 0.6430639070391073,
+   "val": 0.6253230571746826,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+stack_tabm": {
+   "METH_promoter_gene_r(beta)": 0.6771180701314843,
+   "METH_body_gene_r(beta)": 0.6399507855298552,
+   "val": 0.6218155026435852,
    "w_ridge": 0.75
   }
  },
@@ -326,58 +386,58 @@
    "val": 0.2577020525932312
   },
   "mlp": {
-   "CNV_bacc5": 0.38822358673508295,
-   "CNV_gene_rho": 0.4514799896087195,
-   "val": 0.2549949586391449,
-   "epoch": 16,
-   "sec": 22
+   "CNV_bacc5": 0.36585129687445084,
+   "CNV_gene_rho": 0.46569581068842003,
+   "val": 0.25232046842575073,
+   "epoch": 10,
+   "sec": 30
   },
   "resmlp": {
-   "CNV_bacc5": 0.3533834586466165,
-   "CNV_gene_rho": 0.4716813263886375,
-   "val": 0.26821368932724,
-   "epoch": 6,
-   "sec": 22
+   "CNV_bacc5": 0.37943686838144386,
+   "CNV_gene_rho": 0.5252473626745967,
+   "val": 0.2652892768383026,
+   "epoch": 10,
+   "sec": 28
   },
   "snn": {
-   "CNV_bacc5": 0.385042735042735,
-   "CNV_gene_rho": 0.4779280458440317,
-   "val": 0.24125704169273376,
-   "epoch": 16,
-   "sec": 20
+   "CNV_bacc5": 0.3823179271708684,
+   "CNV_gene_rho": 0.4678039809651268,
+   "val": 0.23693722486495972,
+   "epoch": 13,
+   "sec": 30
   },
   "tabm": {
-   "CNV_bacc5": 0.3700988666505908,
-   "CNV_gene_rho": 0.4178987153014348,
-   "val": 0.2533586919307709,
-   "epoch": 10,
-   "sec": 18
+   "CNV_bacc5": 0.3663413943512628,
+   "CNV_gene_rho": 0.4032033067387293,
+   "val": 0.2439579963684082,
+   "epoch": 13,
+   "sec": 46
   },
   "moe": {
-   "CNV_bacc5": 0.3289955658376711,
-   "CNV_gene_rho": 0.30682830062077215,
-   "val": 0.2091299146413803,
+   "CNV_bacc5": 0.31494889445139757,
+   "CNV_gene_rho": 0.30500367363332753,
+   "val": 0.21592643857002258,
    "epoch": 8,
-   "sec": 15
+   "sec": 27
   },
   "stack_resmlp": {
-   "CNV_bacc5": 0.38418803418803416,
-   "CNV_gene_rho": 0.5752740879417366,
-   "val": 0.2814047932624817,
+   "CNV_bacc5": 0.38208742477035157,
+   "CNV_gene_rho": 0.5702185522053029,
+   "val": 0.27849382162094116,
    "epoch": 3,
-   "sec": 19
+   "sec": 27
   },
   "stack_tabm": {
-   "CNV_bacc5": 0.3806274959970369,
-   "CNV_gene_rho": 0.588082439764138,
-   "val": 0.277570903301239,
-   "epoch": 4,
-   "sec": 18
+   "CNV_bacc5": 0.37462406015037597,
+   "CNV_gene_rho": 0.5838219379978229,
+   "val": 0.2761569619178772,
+   "epoch": 3,
+   "sec": 40
   },
   "ridge_cis (closed form)": {
-   "CNV_bacc5": 0.3922512198754592,
+   "CNV_bacc5": 0.39226030069475093,
    "CNV_gene_rho": 0.6145407375031399,
-   "val": 0.28427234292030334
+   "val": 0.2842589318752289
   },
   "dual_ae": {
    "CNV_bacc5": 0.33275862068965517,
@@ -406,16 +466,16 @@
    "w_ridge": 0.75
   },
   "cis_ridge": {
-   "CNV_bacc5": 0.391361531986532,
-   "CNV_gene_rho": 0.6084498346386042,
-   "val": 0.29221683740615845,
+   "CNV_bacc5": 0.39148481973434535,
+   "CNV_gene_rho": 0.6084931802741176,
+   "val": 0.2921999990940094,
    "epoch": 52,
-   "sec": 20
+   "sec": 31
   },
   "blend ridge_cis+cis_ridge": {
-   "CNV_bacc5": 0.391361531986532,
-   "CNV_gene_rho": 0.6084498346386042,
-   "val": 0.29221683740615845,
+   "CNV_bacc5": 0.39148481973434535,
+   "CNV_gene_rho": 0.6084931802741176,
+   "val": 0.2921999990940094,
    "w_ridge": 0
   },
   "cis_dual": {
@@ -432,42 +492,72 @@
    "w_ridge": 0.5
   },
   "cis_stack": {
-   "CNV_bacc5": 0.38859439124487005,
-   "CNV_gene_rho": 0.5890162081636101,
-   "val": 0.28737375140190125,
+   "CNV_bacc5": 0.38636363636363635,
+   "CNV_gene_rho": 0.5839852221705559,
+   "val": 0.284236878156662,
    "epoch": 3,
-   "sec": 27
+   "sec": 31
   },
   "blend ridge_cis+cis_stack": {
-   "CNV_bacc5": 0.39145299145299145,
-   "CNV_gene_rho": 0.6120769839569912,
-   "val": 0.29032567143440247,
+   "CNV_bacc5": 0.3902560957478442,
+   "CNV_gene_rho": 0.6085861018345632,
+   "val": 0.28867626190185547,
    "w_ridge": 0.5
   },
   "cis_resmlp": {
-   "CNV_bacc5": 0.35731132075471694,
-   "CNV_gene_rho": 0.5071382631263353,
-   "val": 0.2743886113166809,
+   "CNV_bacc5": 0.3619576648841355,
+   "CNV_gene_rho": 0.48722919852970803,
+   "val": 0.27507269382476807,
    "epoch": 6,
-   "sec": 26
+   "sec": 37
   },
   "blend ridge_cis+cis_resmlp": {
-   "CNV_bacc5": 0.3717926273073332,
-   "CNV_gene_rho": 0.5952448776147128,
-   "val": 0.2993432283401489,
+   "CNV_bacc5": 0.3748892232613163,
+   "CNV_gene_rho": 0.58201642039214,
+   "val": 0.29689061641693115,
    "w_ridge": 0.5
   },
   "blend ridge_cis+stack_resmlp": {
-   "CNV_bacc5": 0.3867153025689611,
-   "CNV_gene_rho": 0.6085324879414087,
-   "val": 0.2878115177154541,
-   "w_ridge": 0.5
+   "CNV_bacc5": 0.3900381045508164,
+   "CNV_gene_rho": 0.6123611013263717,
+   "val": 0.2865076959133148,
+   "w_ridge": 0.75
   },
   "blend ridge_cis+resmlp": {
-   "CNV_bacc5": 0.36955873583780563,
-   "CNV_gene_rho": 0.5864223151918322,
-   "val": 0.2966402769088745,
-   "w_ridge": 0.5
+   "CNV_bacc5": 0.3912147793726741,
+   "CNV_gene_rho": 0.6103415656025306,
+   "val": 0.29263171553611755,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+mlp": {
+   "CNV_bacc5": 0.38974358974358975,
+   "CNV_gene_rho": 0.6101686399168909,
+   "val": 0.2922219932079315,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+snn": {
+   "CNV_bacc5": 0.3944020409200363,
+   "CNV_gene_rho": 0.5968801166103561,
+   "val": 0.28787297010421753,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+tabm": {
+   "CNV_bacc5": 0.39446125907990315,
+   "CNV_gene_rho": 0.6057059248706276,
+   "val": 0.292307049036026,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+moe": {
+   "CNV_bacc5": 0.3786324786324786,
+   "CNV_gene_rho": 0.6024491035031762,
+   "val": 0.2914623022079468,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+stack_tabm": {
+   "CNV_bacc5": 0.38679045893719805,
+   "CNV_gene_rho": 0.6153326895952276,
+   "val": 0.28485068678855896,
+   "w_ridge": 0.75
   }
  },
  "CNV+METH+EXPR->GEN": {
@@ -481,50 +571,50 @@
    "val": 0.05768482759594917
   },
   "mlp": {
-   "GEN_auroc": 0.6263736263736264,
-   "val": 0.06771786510944366,
-   "epoch": 6,
+   "GEN_auroc": 0.6269662921348315,
+   "val": 0.06502775102853775,
+   "epoch": 5,
    "sec": 4
   },
   "resmlp": {
-   "GEN_auroc": 0.6157635467980296,
-   "val": 0.05132260173559189,
-   "epoch": 13,
-   "sec": 6
+   "GEN_auroc": 0.6336996336996338,
+   "val": 0.04809478670358658,
+   "epoch": 4,
+   "sec": 3
   },
   "snn": {
-   "GEN_auroc": 0.6195652173913044,
-   "val": 0.04955535754561424,
-   "epoch": 4,
-   "sec": 4
+   "GEN_auroc": 0.6314606741573034,
+   "val": 0.04964441433548927,
+   "epoch": 6,
+   "sec": 6
   },
   "tabm": {
-   "GEN_auroc": 0.628832354859752,
-   "val": 0.061912037432193756,
-   "epoch": 9,
+   "GEN_auroc": 0.6584269662921348,
+   "val": 0.06606009602546692,
+   "epoch": 5,
    "sec": 4
   },
   "moe": {
-   "GEN_auroc": 0.6535303776683087,
-   "val": 0.05815635994076729,
-   "epoch": 3,
+   "GEN_auroc": 0.5707865168539326,
+   "val": 0.05719650164246559,
+   "epoch": 12,
    "sec": 3
   },
   "stack_resmlp": {
-   "GEN_auroc": 0.6609848484848485,
-   "val": 0.06871350109577179,
-   "epoch": 8,
-   "sec": 7
+   "GEN_auroc": 0.6551724137931034,
+   "val": 0.0661669373512268,
+   "epoch": 6,
+   "sec": 3
   },
   "stack_tabm": {
-   "GEN_auroc": 0.5897435897435898,
-   "val": 0.06032086908817291,
-   "epoch": 4,
+   "GEN_auroc": 0.627906976744186,
+   "val": 0.062339842319488525,
+   "epoch": 2,
    "sec": 4
   },
   "ridge_cis (closed form)": {
    "GEN_auroc": 0.5970695970695971,
-   "val": 0.054546937346458435
+   "val": 0.054543327540159225
   },
   "dual_ae": {
    "GEN_auroc": 0.6069444444444444,
@@ -550,13 +640,13 @@
   },
   "cis_ridge": {
    "GEN_auroc": 0.6190476190476191,
-   "val": 0.05577293410897255,
+   "val": 0.05576959252357483,
    "epoch": 6,
    "sec": 2
   },
   "blend ridge_cis+cis_ridge": {
    "GEN_auroc": 0.6194444444444444,
-   "val": 0.057166580110788345,
+   "val": 0.05716315656900406,
    "w_ridge": 0.5
   },
   "cis_dual": {
@@ -571,35 +661,60 @@
    "w_ridge": 0.25
   },
   "cis_stack": {
-   "GEN_auroc": 0.6598214285714286,
-   "val": 0.06540321558713913,
+   "GEN_auroc": 0.6527777777777777,
+   "val": 0.06812247633934021,
    "epoch": 6,
-   "sec": 6
+   "sec": 4
   },
   "blend ridge_cis+cis_stack": {
-   "GEN_auroc": 0.6583333333333333,
-   "val": 0.06662362813949585,
+   "GEN_auroc": 0.6555555555555556,
+   "val": 0.0691191554069519,
    "w_ridge": 0.5
   },
   "cis_resmlp": {
-   "GEN_auroc": 0.6269662921348315,
-   "val": 0.05294143781065941,
-   "epoch": 15,
-   "sec": 7
+   "GEN_auroc": 0.6361111111111111,
+   "val": 0.05177409201860428,
+   "epoch": 4,
+   "sec": 4
   },
   "blend ridge_cis+cis_resmlp": {
-   "GEN_auroc": 0.6111111111111112,
-   "val": 0.06059042736887932,
+   "GEN_auroc": 0.6371100164203612,
+   "val": 0.05713852867484093,
    "w_ridge": 0.75
   },
   "blend ridge_cis+stack_resmlp": {
-   "GEN_auroc": 0.6611111111111112,
-   "val": 0.06989011913537979,
+   "GEN_auroc": 0.6590909090909091,
+   "val": 0.0673823207616806,
    "w_ridge": 0.5
   },
   "blend ridge_cis+resmlp": {
-   "GEN_auroc": 0.6067415730337079,
-   "val": 0.06033096835017204,
+   "GEN_auroc": 0.5970695970695971,
+   "val": 0.054543327540159225,
+   "w_ridge": 1
+  },
+  "blend ridge_cis+mlp": {
+   "GEN_auroc": 0.6444444444444445,
+   "val": 0.06768599152565002,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+snn": {
+   "GEN_auroc": 0.6277777777777778,
+   "val": 0.05589471012353897,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+tabm": {
+   "GEN_auroc": 0.6535303776683087,
+   "val": 0.06965577602386475,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+moe": {
+   "GEN_auroc": 0.6084388185654008,
+   "val": 0.06443744897842407,
+   "w_ridge": 0.75
+  },
+  "blend ridge_cis+stack_tabm": {
+   "GEN_auroc": 0.623859649122807,
+   "val": 0.0651368722319603,
    "w_ridge": 0.75
   }
  }
