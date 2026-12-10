@@ -19,12 +19,14 @@
     "EXPR": 0.0,
     "CNV": 0.0
   },
+  "split_source": "existing data/splits.json kept",
+  "complete_not_in_split": [],
   "split_counts": {
     "train": 340,
     "val": 60,
     "test": 94
   },
-  "tpm_column_sums_median": 999997.25,
+  "tpm_column_sums_median": 999997.1875,
   "expr_genes_total": 59292,
   "expr_genes_zero_inflated_(TPM<0.1 in >=90%)": 22459,
   "meth_expr_spearman_median": {
@@ -89,8 +91,8 @@
     "TTN": 0.368,
     "FAT1": 0.213,
     "CDKN2A": 0.204,
-    "CSMD3": 0.176,
     "MUC16": 0.176,
+    "CSMD3": 0.176,
     "NOTCH1": 0.174,
     "SYNE1": 0.164,
     "PIK3CA": 0.164,

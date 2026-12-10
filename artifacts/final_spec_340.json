@@ -1,6 +1,6 @@
 {
- "description": "Final OmicsBridge-cis = ensemble of 5 transformer seeds (r1 config) + 5 multi-autoencoder seeds (r3 config); each target modality uses that run's best_mod_<M>.pt; outputs averaged (z-scores / probabilities). Embeddings: runs[0] best.pt. Every member carries per-target cis heads (omicsbridge/cis.py; closed-form init, 10x lr). Final prediction = per-(tier, modality) blend of RidgeCis (omicsbridge/ridge_cis.py) and the network ensemble; weights chosen on validation (results/blend_val.json).",
- "selection": "Validation Tier-1 mean per-gene Spearman 0.3867 (non-cis ensemble 0.3802, ridge 0.3764); results/sel_cis_val.csv. Test set not used.",
+ "description": "Final OmicsBridge-cis = ensemble of 5 transformer seeds (r1 config) + 5 multi-autoencoder seeds (r3 config); each target modality uses that run's best_mod_<M>.pt; outputs averaged (z-scores / probabilities). Embeddings: runs[0] best.pt. Every member carries per-target cis heads (omicsbridge/cis.py; closed-form init, 10x lr). Final prediction = per-(tier, modality) blend of RidgeCis and the network ensemble; weights chosen on validation. Final prediction = per-(tier, modality) blend of RidgeCis (omicsbridge/ridge_cis.py) and the network ensemble; weights chosen on validation (results/blend_val.json).",
+ "selection": "Validation Tier-1 mean per-gene Spearman: r1_tf_ridge_lr1e4_cis+r1... 0.3869, r1_tf_ridge_lr1e4+r1_s1+... 0.3801. results/sel_cis_val.csv. Test set not used.",
  "runs": [
   "r1_tf_ridge_lr1e4_cis",
   "r1_s1_cis",
@@ -15,13 +15,13 @@
  ],
  "permod": true,
  "ridge_blend": {
-  "1:GEN": 0.1,
-  "1:CNV": 0.7,
+  "1:GEN": 0.0,
+  "1:CNV": 0.9,
   "1:METH": 0.5,
   "1:EXPR": 0.6,
-  "2:GEN": 0.3,
-  "2:CNV": 0.7,
-  "2:METH": 0.3,
+  "2:GEN": 0.0,
+  "2:CNV": 0.8,
+  "2:METH": 0.4,
   "2:EXPR": 0.6
  }
 }

@@ -22,8 +22,8 @@
   },
   "expr_tpm": {
     "input": 60660,
-    "hgnc_mapped": 42608,
-    "kept_gencode_name_or_ensembl": 18052,
+    "hgnc_mapped": 42628,
+    "kept_gencode_name_or_ensembl": 18032,
     "final_unique": 59292,
     "patients": 520,
     "gene_types": {

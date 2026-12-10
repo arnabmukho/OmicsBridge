@@ -40,13 +40,14 @@ def query(mod):
         for c in h.get("cases", [{}]):
             for s in c.get("samples") or [{}]:
                 rows.append({"modality": mod, "file_id": h["file_id"], "file_name": h["file_name"],
-                             "file_size": h.get("file_size"), "case": c.get("submitter_id"),
+                             "file_size": h.get("file_size"), "md5": h.get("md5sum"), "case": c.get("submitter_id"),
                              "sample": s.get("submitter_id"), "sample_type": s.get("sample_type")})
     return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="data/raw_cptac"); ap.add_argument("--manifest-only", action="store_true")
+    ap.add_argument("--seed-from", nargs="*", default=[], metavar="MOD=DIR", help="reuse md5-verified files from an earlier download")
     a = ap.parse_args(); out = ROOT / a.out; out.mkdir(parents=True, exist_ok=True)
     man = pd.concat([query(m) for m in Q], ignore_index=True)
     man.to_csv(out / "gdc_manifest.csv", index=False)
@@ -58,4 +59,12 @@ if __name__ == "__main__":
     print(json.dumps(av, indent=1))
     if not a.manifest_only:
         for m in Q:
+            for sf in a.seed_from:
+                k, d = sf.split("=", 1)
+                if k == m:
+                    print(m, "seeded (md5-verified):", dl.seed_from_cache(man, m, out / m, Path(d)), flush=True)
             dl.download(sorted(man.loc[man.modality == m, "file_id"].unique()), out / m)
+            bad = dl.verify(man, m, out / m)
+            print(m, "md5 check:", "all OK" if not bad else f"{len(bad)} BAD", flush=True)
+            if bad:
+                raise SystemExit(f"md5 mismatch in {m}")

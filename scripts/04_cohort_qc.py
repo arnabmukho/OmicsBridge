@@ -59,10 +59,21 @@ q["missing_fraction"] = {"METH_promoter": float(mp.isna().mean().mean()), "METH_
                          "EXPR": float(tpm.isna().mean().mean()), "CNV": float(cnv.isna().mean().mean())}
 
 # ---------------- split ----------------
-rng = np.random.default_rng(SEED)
-perm = list(rng.permutation(complete))
-train_all, test = sorted(perm[:400]), sorted(perm[400:])
-val = sorted(rng.choice(train_all, 60, replace=False).tolist()); train = sorted(set(train_all) - set(val))
+sp_file = ROOT / "data/splits.json"
+old = json.loads(sp_file.read_text()) if sp_file.exists() else None
+if old and set(old["train"] + old["val"] + old["test"]) <= set(complete):
+    # keep the published split (comparability with earlier results); patients complete now but not in it stay out
+    train, val, test = old["train"], old["val"], old["test"]
+    q["split_source"] = "existing data/splits.json kept"
+    q["complete_not_in_split"] = sorted(set(complete) - set(train + val + test))
+    complete = sorted(train + val + test)
+else:
+    rng = np.random.default_rng(SEED)
+    perm = list(rng.permutation(complete))
+    train_all, test = sorted(perm[:400]), sorted(perm[400:])
+    val = sorted(rng.choice(train_all, 60, replace=False).tolist()); train = sorted(set(train_all) - set(val))
+    q["split_source"] = f"new split, seed {SEED}" + (" (published split had patients not complete in this release)" if old else "")
+train_all = sorted(train + val)
 splits = {"seed": SEED, "train": train, "val": val, "test": test}
 assert not (set(train) & set(val)) and not (set(train_all) & set(test))
 (ROOT / "data/splits.json").write_text(json.dumps(splits, indent=1))

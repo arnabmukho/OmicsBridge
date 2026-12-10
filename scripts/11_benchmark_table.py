@@ -12,10 +12,14 @@ run = next((x for x in sys.argv[1:] if not x.startswith("--")), "final")
 bf = ROOT / "results/baselines_test_refit400.json"
 REFIT = "--refit400" in sys.argv
 b = json.loads((bf if REFIT else ROOT / "results/baselines_test.json").read_text())
+gf = ROOT / "results/gnn_test_refit400.json"          # graph baseline (scripts/20_gnn_baseline.py), refit protocol
+if REFIT and gf.exists():
+    for task, v in json.loads(gf.read_text()).items():
+        b[task]["gnn"] = v
 t = pd.read_csv(ROOT / f"results/eval_{run}_test.csv").set_index("task")
 COLS = ["EXPR_gene_r(TPM)", "EXPR_patient_r(TPM)", "METH_promoter_gene_r(beta)", "METH_body_gene_r(beta)",
         "CNV_bacc5", "CNV_gene_rho", "GEN_auroc"]
-NAMES = {"mean": "Cohort mean (floor)", "ridge": "Ridge", "knn": "kNN", "vanilla_ae": "Vanilla AE", "tmonet": "TMO-Net", "OmicsBridge": "OmicsBridge"}
+NAMES = {"mean": "Cohort mean (floor)", "ridge": "Ridge", "knn": "kNN", "vanilla_ae": "Vanilla AE", "tmonet": "TMO-Net", "gnn": "GNN (patient graph)", "OmicsBridge": "OmicsBridge"}
 rows = []
 for task, r in b.items():
     for m, v in r.items():

@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np, torch
 
 ROOT = Path(__file__).resolve().parents[1]
-EXT = ROOT.parent / "external/TMO-Net"
+EXT = next((p for p in (ROOT / "external/TMO-Net", ROOT.parent / "external/TMO-Net") if p.exists()), ROOT / "external/TMO-Net")
 sys.path.insert(0, str(ROOT))
 # the authors' loss module imports lifelines only for survival C-index (unused here)
 sys.modules.setdefault("lifelines", types.ModuleType("lifelines"))

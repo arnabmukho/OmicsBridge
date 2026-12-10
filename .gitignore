@@ -11,3 +11,9 @@ data/raw_cptac/
 data/processed/*.npz
 data/processed_cptac/
 results/predictions/*/CNV_prob.parquet
+
+external/
+logs/hpc/
+data/annotation/dl/
+data/raw/
+artifacts/cis_stats*.npz

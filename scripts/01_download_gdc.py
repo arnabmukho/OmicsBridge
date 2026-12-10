@@ -26,7 +26,7 @@ QUERIES = {
     "CLIN": [("data_type", "Clinical Supplement"), ("data_format", "BCR XML")],
 }
 FIELDS = ",".join([
-    "file_id", "file_name", "file_size", "data_type", "platform", "analysis.workflow_type",
+    "file_id", "file_name", "file_size", "md5sum", "data_type", "platform", "analysis.workflow_type",
     "cases.submitter_id", "cases.samples.submitter_id", "cases.samples.sample_type",
     "cases.samples.is_ffpe", "cases.samples.preservation_method",
 ])
@@ -45,10 +45,49 @@ def query(mod):
             samples = c.get("samples") or [{}]
             for s in samples:
                 rows.append({"modality": mod, "file_id": h["file_id"], "file_name": h["file_name"],
-                             "file_size": h.get("file_size"), "case": c.get("submitter_id"),
+                             "file_size": h.get("file_size"), "md5": h.get("md5sum"), "case": c.get("submitter_id"),
                              "sample": s.get("submitter_id"), "sample_type": s.get("sample_type"),
                              "is_ffpe": s.get("is_ffpe"), "preservation": s.get("preservation_method")})
     return pd.DataFrame(rows)
+
+
+def _md5(path, block=1 << 22):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as fh:
+        for b in iter(lambda: fh.read(block), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def seed_from_cache(man, mod, dest, cache):
+    """Hard-link files from an earlier raw download (<cache>/<file_id> or <cache>/<file_id>/<name>) into
+    dest/<file_id>/<file_name>, but ONLY if the GDC md5 of the current release matches. Returns #seeded."""
+    dest.mkdir(parents=True, exist_ok=True); n = 0
+    for fid, name, md5 in man.loc[man.modality == mod, ["file_id", "file_name", "md5"]].drop_duplicates("file_id").itertuples(index=False):
+        if (dest / fid).exists() or not isinstance(md5, str):
+            continue
+        cand = [cache / fid] if (cache / fid).is_file() else list((cache / fid).glob("*")) if (cache / fid).is_dir() else []
+        for c in cand:
+            if c.is_file() and _md5(c) == md5:
+                tmp = dest / f".seed_{fid}"; tmp.mkdir(exist_ok=True)
+                try:
+                    os.link(c, tmp / name)
+                except OSError:
+                    shutil.copy2(c, tmp / name)
+                tmp.rename(dest / fid); n += 1
+                break
+    return n
+
+
+def verify(man, mod, dest):
+    """md5 of every downloaded file against the GDC manifest; returns list of bad file_ids."""
+    bad = []
+    for fid, name, md5 in man.loc[man.modality == mod, ["file_id", "file_name", "md5"]].drop_duplicates("file_id").itertuples(index=False):
+        f = dest / fid / name
+        if not f.exists() or (isinstance(md5, str) and _md5(f) != md5):
+            bad.append(fid)
+    return bad
 
 
 def download(ids, dest, chunk=10, tag=""):
@@ -93,6 +132,8 @@ if __name__ == "__main__":
     ap.add_argument("--manifest-only", action="store_true")
     ap.add_argument("--only", nargs="*", default=list(QUERIES))
     ap.add_argument("--shard", default="0/1", help="i/n: download every n-th file starting at i (parallel runs)")
+    ap.add_argument("--seed-from", nargs="*", default=[], metavar="MOD=DIR",
+                    help="reuse md5-verified files from an earlier download, e.g. EXPR=/old/raw/RNA")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     man = pd.concat([query(m) for m in QUERIES], ignore_index=True)
@@ -102,5 +143,14 @@ if __name__ == "__main__":
     if not a.manifest_only:
         for m in a.only:
             i, n = map(int, a.shard.split("/"))
+            for sf in a.seed_from:
+                k, d = sf.split("=", 1)
+                if k == m:
+                    print(m, "seeded (md5-verified) from cache:", seed_from_cache(man, m, out / m, Path(d)), flush=True)
             ids = sorted(man.loc[man.modality == m, "file_id"].unique())[i::n]
             download(ids, out / m, tag=f"_{i}")
+            if n == 1:
+                bad = verify(man, m, out / m)
+                print(m, "md5 check:", "all OK" if not bad else f"{len(bad)} BAD {bad[:5]}", flush=True)
+                if bad:
+                    raise SystemExit(f"md5 mismatch in {m}")
