@@ -35,6 +35,159 @@ the limiting factor.
 
 ---
 
+## 0. December 2026: rebuilt from scratch on a GPU cluster, with a full benchmark
+
+The whole pipeline was re-run from an empty folder on a Linux PBS cluster (NVIDIA A100, PyTorch 2.7.1 + CUDA 11.8).
+Setup and job order: [REPLICATE.md](REPLICATE.md#running-on-a-linux-hpc-pbs-pro-a100--this-rebuild).
+
+- **Data:** everything was re-downloaded from GDC and UCSC Xena, and every GDC file was md5-checked.
+- **Same cohort and split as before:** the 494 complete patients and the committed split (340 / 60 / 94) are unchanged.
+- **Same recipe as before:** the 10-member cis ensemble (5 transformer + 5 multi-AE seeds), the RidgeCis blend
+  chosen on validation, and a refit on 400 patients.
+- **Test set:** scored once.
+
+**The published results reproduce.**
+
+- **On validation:**
+  - Tier-1 mean per-gene Spearman is 0.3869 (published 0.3867);
+  - without cis heads it is 0.3801 (published 0.3802).
+- **On test:** the Tier-1 numbers are in the table below.
+- **Primary task** (GEN+CNV+METH → EXPR):
+  - per-gene r is 0.666 in log2TPM (published 0.667);
+  - 96.8% of genes have r > 0.3;
+  - median predicted/observed spread is 0.77.
+- **CPTAC zero-shot:** expression r 0.404 (published 0.403), promoter methylation r 0.476 (published 0.476).
+- **Blend weights chosen on validation:** EXPR 0.6 and METH 0.5 are identical to the published ones; CNV is 0.9
+  (published 0.7) and GEN is 0.0 (published 0.1). The heavier CNV weight probably explains the slightly lower
+  CNV balanced accuracy.
+- **Tried and rejected:** a modified closed-form component (per-modality multiple-kernel ridge with per-gene
+  leave-one-out penalties and an arm-local stage) was worse than the published RidgeCis on validation, so it was
+  dropped and is not part of the code. The published design stays final.
+
+### 0.1 Benchmark: OmicsBridge vs TMO-Net, MOGONET, classical ML and deep-learning models
+
+**Protocol.** All models are compared on the same split and inputs, using each model's own code:
+
+- **Classical ML:** ridge, kNN, cohort-mean floor.
+- **Deep learning:** vanilla autoencoder, **TMO-Net** (authors' code), and the new **graph neural network**
+  (§0.2).
+- **Same protocol for every model:**
+  - hyper-parameters and epochs are chosen on validation;
+  - every model is refit on the same 400 patients;
+  - the test set (n = 94) is scored once.
+- **MOGONET** (authors' code) is a classifier, so it is compared on the clinical endpoints.
+
+Full tables: [results/benchmark_summary.md](results/benchmark_summary.md) and [results/benchmark_table.md](results/benchmark_table.md).
+
+**Tier 1, median over 14 tasks (test):**
+
+| Model | EXPR gene r | METH prom. r | METH body r | CNV bal. acc | CNV gene ρ | GEN AUROC | EXPR patient r |
+|---|---|---|---|---|---|---|---|
+| **OmicsBridge (rebuilt)** | **0.576** | **0.684** | **0.646** | **0.381** | **0.597** | 0.620 | 0.861 |
+| OmicsBridge (published) | 0.576 | 0.683 | 0.644 | 0.397 | 0.602 | 0.619 | 0.861 |
+| Ridge | 0.563 | 0.672 | 0.636 | 0.370 | 0.566 | 0.597 | **0.880** |
+| TMO-Net | 0.502 | 0.641 | 0.594 | 0.317 | 0.496 | 0.500 | 0.871 |
+| GNN (patient graph) | 0.433 | 0.562 | 0.526 | 0.372 | 0.490 | 0.595 | 0.820 |
+| Vanilla AE | 0.396 | 0.584 | 0.542 | 0.323 | 0.320 | **0.644** | 0.843 |
+| kNN | 0.379 | 0.506 | 0.471 | 0.306 | 0.297 | 0.568 | 0.834 |
+| Cohort mean (floor) | – | – | – | 0.250 | – | 0.500 | 0.768 |
+
+**Tier 2, median over 36 tasks with fewer inputs (test):**
+
+| Model | EXPR gene r | METH prom. r | METH body r | CNV bal. acc | CNV gene ρ | GEN AUROC |
+|---|---|---|---|---|---|---|
+| **OmicsBridge (rebuilt)** | **0.282** | **0.407** | **0.360** | **0.374** | **0.571** | **0.624** |
+| Ridge | 0.238 | 0.358 | 0.321 | 0.368 | 0.563 | 0.607 |
+| GNN (patient graph) | 0.211 | 0.341 | 0.299 | 0.370 | 0.461 | 0.599 |
+| kNN | 0.209 | 0.349 | 0.300 | 0.290 | 0.292 | 0.571 |
+| TMO-Net | 0.203 | 0.353 | 0.304 | 0.317 | 0.462 | 0.500 |
+
+**Per-task wins.** Each target modality has 19 tasks (7 Tier-1 + 12 Tier-2).
+
+- **vs TMO-Net and kNN:** OmicsBridge wins all 19 on every per-gene expression and methylation metric.
+- **vs ridge:**
+  - expression: 19/19;
+  - methylation: promoter 18/19, body 15/19;
+  - CNV: ρ 16/19, balanced accuracy 16/19;
+  - mutations: 17/19.
+- **Vanilla AE:** it has the best Tier-1 mutation AUROC (0.644 vs 0.620).
+
+**What the benchmark shows.**
+
+- **OmicsBridge is the best model on every per-gene metric in both tiers,** except the vanilla AE's Tier-1
+  mutation AUROC.
+- **Ridge keeps the per-patient expression lead.** That metric is dominated by the shared expression profile:
+  even the cohort mean scores 0.77 on it.
+- **TMO-Net's mutation AUROC is exactly 0.500 in every task.** Its Gaussian decoder outputs one near-constant
+  value for every gene.
+
+![cross-omics benchmark](figures/benchmark/cross_omics_benchmark.png)
+
+![per-task comparison](figures/benchmark/per_task_vs_baselines.png)
+
+**Clinical endpoints (test AUROC, 95% bootstrap CI).**
+
+- **What is compared:**
+  - OmicsBridge: the label-agnostic patient embedding plus a logistic-regression probe;
+  - PCA-50 of the raw omics, with the same probe;
+  - MOGONET, a 4-omics GCN + VCDN classifier trained end to end on each label.
+- **Protocol:** every method is fitted on the 400 development patients and scored on test.
+
+| Endpoint | OmicsBridge embedding | PCA-50 raw omics | MOGONET |
+|---|---|---|---|
+| HPV p16 (n_test = 18) | 0.948 | 1.000 | 0.935 |
+| Nodal N+ (85; MOGONET 79) | 0.602 | 0.603 | **0.695** |
+| Death within 2 years (35) | 0.697 | **0.707** | 0.388 |
+| New tumour event (94) | 0.510 | 0.465 | 0.499 |
+
+- **MOGONET wins on nodal N+ only.** The published run gave 0.77; this run gives 0.695.
+- **The embedding and PCA beat MOGONET on 2-year death.**
+- **New tumour event is at chance level for all three methods.**
+- **The test sets are small,** so the confidence intervals are wide: see the figure.
+
+![clinical endpoints](figures/benchmark/clinical_endpoints.png)
+
+**Architecture benchmark (25 models on the 3→1 tasks; train 340 / val 60 / test 94).** This was re-run on the
+rebuilt data.
+
+- **Cis-aware models and RidgeCis blends lead on expression, methylation and CNV.**
+- **Generic deep families are below ridge:** MLP, self-normalising net, mixture of experts, TabM and dual
+  autoencoders.
+
+![architecture benchmark](figures/benchmark/architecture_benchmark.png)
+
+### 0.2 New: graph-based deep-learning model (`scripts/20_gnn_baseline.py`)
+
+**GraphOmics-GNN** is a graph neural network for cross-omics translation, trained once per task on all 50 tasks.
+
+- **Graph:**
+  - one node per patient (all 494, transductive like MOGONET);
+  - each patient is joined to its k nearest neighbours by cosine similarity of the task's **input** omics;
+  - target omics never enter the graph or the node features, and test labels are never used.
+- **Model:** a 512-d input layer, then two GraphSAGE-style message-passing layers
+  (self + normalised-neighbour transform, LayerNorm, residual, dropout), then per-modality output heads.
+- **Losses:** the same as the vanilla autoencoder.
+- **Protocol:**
+  - k ∈ {10, 20} and the epoch are chosen on validation;
+  - the model is refit on 400 patients and scored once on test.
+- **Choices and results:** `results/gnn_val.json`, `results/gnn_test_refit400.json`.
+
+**Results.**
+
+- **vs vanilla AE and kNN:**
+  - better on expression, methylation and CNV;
+  - CNV balanced accuracy 0.372, level with ridge.
+- **Below ridge and OmicsBridge on per-gene correlations.**
+- **Why:** with n = 400, neighbourhood smoothing over similar patients mostly recovers the shared
+  (cohort-level) signal. Gene-specific linear and cis relations, which ridge and OmicsBridge's cis heads
+  capture, carry most of the per-gene accuracy.
+
+> The numbers in sections 7.1–7.6 below are those of the **published** run (commit 89f6b8b). The figures under
+> `figures/final/` and the result files under `results/` now come from this rebuild. The two agree to within the
+> differences listed above.
+
+---
+
 ## 1. What changed from the original specification (and why)
 
 | Spec | What was done | Why |
