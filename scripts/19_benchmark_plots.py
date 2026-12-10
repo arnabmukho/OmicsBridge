@@ -57,25 +57,33 @@ for m, name, _ in present[1:]:
 wl = pd.DataFrame(wl)
 out += ["\n## Per-task wins of OmicsBridge over each baseline (all tasks where both were evaluated)\n",
         wl.pivot(index="baseline", columns="metric", values="OmicsBridge better").astype("Int64").to_markdown(),
-        "\n(number of tasks; denominators: 50 for most baselines, 14 for the vanilla AE)\n"]
+        "\n(number of tasks in which OmicsBridge scores higher, out of the 19 tasks that target that modality (7 Tier-1 + 12 Tier-2); the vanilla AE was trained for Tier-1 only, so its denominator is 7)\n"]
 
 # ---------------- figure 1: cross-omics benchmark, dot plot per metric and tier
-fig, axs = plt.subplots(2, 6, figsize=(17, 7.2), sharey="row")
+fig, axs = plt.subplots(2, 6, figsize=(18, 7.6))
 for r, t in enumerate((1, 2)):
-    for ax, (c, cn) in zip(axs[r], COLS[:6]):
-        rows = [(n, col, med[t].loc[m, c]) for m, n, col in present if m in med[t].index and not (t == 2 and m == "vanilla_ae")]
-        rows = [x for x in rows if np.isfinite(x[2])]
-        y = np.arange(len(rows))[::-1]
-        for yi, (n, col, v) in zip(y, rows):
+    rows = [(m, n, col) for m, n, col in present if m in med[t].index and not (t == 2 and m == "vanilla_ae")]
+    y = np.arange(len(rows))[::-1]                      # fixed rows per tier; undefined metric -> empty row
+    for j, (ax, (c, cn)) in enumerate(zip(axs[r], COLS[:6])):
+        vals = []
+        for yi, (m, n, col) in zip(y, rows):
+            v = med[t].loc[m, c]
+            if not np.isfinite(v):
+                continue
+            vals.append(v)
             ax.plot([0, v], [yi, yi], color=GRID, lw=2, zorder=1, solid_capstyle="round")
             ax.scatter(v, yi, s=60, color=col, edgecolors="white", linewidths=2, zorder=3)
-            ax.text(v, yi + 0.28, f"{v:.3f}", ha="center", va="bottom", fontsize=6.5, color=INK)
         pv = pmed[t].loc["OmicsBridge", c]
         if np.isfinite(pv):
-            ax.scatter(pv, y[0], s=70, facecolors="none", edgecolors="#257de0", linewidths=1.2, zorder=4)
-        ax.set_yticks(y); ax.set_yticklabels([n for n, _, _ in rows])
-        vals = [v for _, _, v in rows] + [pv]
-        lo = min(np.nanmin(vals) - 0.05, 0.45 if "AUROC" in cn else 0.2); ax.set_xlim(max(0, lo), np.nanmax(vals) + 0.06)
+            ax.scatter(pv, y[0], s=80, facecolors="none", edgecolors="#257de0", linewidths=1.2, zorder=4)
+        lo = min(min(vals) - 0.04, 0.45 if "AUROC" in cn else 0.2); hi = max(vals + [pv]) ; span = hi - max(0, lo)
+        ax.set_xlim(max(0, lo), hi + 0.22 * span)
+        for yi, (m, n, col) in zip(y, rows):
+            v = med[t].loc[m, c]
+            if np.isfinite(v):
+                ax.text(max(v, pv if m == "OmicsBridge" and np.isfinite(pv) else v) + 0.03 * span, yi, f"{v:.3f}", va="center", fontsize=6.5, color=INK)
+        ax.set_yticks(y); ax.set_yticklabels([n for _, n, _ in rows] if j == 0 else [])
+        ax.set_ylim(-0.6, len(rows) - 0.4)
         ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
         ax.set_title(f"Tier {t}: {cn}", fontsize=8)
 fig.suptitle("Cross-omics translation on the frozen TCGA-HNSC test set (n = 94), median over tasks "
@@ -120,7 +128,7 @@ if mf.exists() and ef.exists():
             if np.isfinite(v): ax.text(1.02, yy, f"{v:.2f}", va="center", fontsize=6.5, color=INK, transform=ax.get_yaxis_transform())
     ax.axvline(0.5, color=INK2, lw=0.8, ls="--")
     ax.set_yticks(np.arange(len(eps)) * 4 + 1); ax.set_yticklabels(eps); ax.set_xlabel("test AUROC (95% bootstrap CI)")
-    ax.set_xlim(0.2, 1.0); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    ax.set_xlim(0.2, 1.03); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
     ax.legend(frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3)
     plt.tight_layout(); plt.savefig(FIG / "clinical_endpoints.png", dpi=150); plt.close()
     tab = c.pivot(index="endpoint", columns="features", values="test_auroc")[feats]
