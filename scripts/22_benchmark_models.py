@@ -46,7 +46,7 @@ D, dev = bl.D, bl.dev
 TR, VA, TE = D.idx["train"], D.idx["val"], D.idx["test"]
 DEV = torch.cat([TR, VA])
 PRED = ROOT / "artifacts/bench_preds"; PRED.mkdir(parents=True, exist_ok=True)
-HP = ROOT / "results/bench"; HP.mkdir(parents=True, exist_ok=True)
+HP = ROOT / "results/bench/hparams"; HP.mkdir(parents=True, exist_ok=True)
 BASE = json.loads((ROOT / "results/baselines_test.json").read_text())
 
 
@@ -57,7 +57,7 @@ def save(model, preds, hp=None):
             z[f"{tn}|{m}"] = np.round(np.asarray(a) * 255).astype(np.uint8) if m == "CNV" else np.asarray(a, np.float16)
     np.savez_compressed(PRED / f"{model}.npz", **z)
     if hp is not None:
-        (HP / f"hparams_{model}.json").write_text(json.dumps(hp, indent=1, default=float))
+        (HP / f"{model}.json").write_text(json.dumps(hp, indent=1, default=float))
     print(f"[saved] {model}: {len(preds)} tasks", flush=True)
 
 

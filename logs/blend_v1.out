@@ -1,8 +1,0 @@
-1 GEN {'net': np.float64(0.0688), 'ridge_cis': np.float64(0.0468), 'best': np.float64(0.0688), 'w': 0.0}
-1 CNV {'net': np.float64(0.4935), 'ridge_cis': np.float64(0.514), 'best': np.float64(0.5183), 'w': 0.9}
-1 METH {'net': np.float64(0.4888), 'ridge_cis': np.float64(0.4698), 'best': np.float64(0.4937), 'w': 0.5}
-1 EXPR {'net': np.float64(0.4966), 'ridge_cis': np.float64(0.4979), 'best': np.float64(0.5069), 'w': 0.6}
-2 GEN {'net': np.float64(0.066), 'ridge_cis': np.float64(0.0545), 'best': np.float64(0.066), 'w': 0.0}
-2 CNV {'net': np.float64(0.4462), 'ridge_cis': np.float64(0.4611), 'best': np.float64(0.4665), 'w': 0.8}
-2 METH {'net': np.float64(0.4391), 'ridge_cis': np.float64(0.4134), 'best': np.float64(0.4435), 'w': 0.4}
-2 EXPR {'net': np.float64(0.4324), 'ridge_cis': np.float64(0.4287), 'best': np.float64(0.44), 'w': 0.6}

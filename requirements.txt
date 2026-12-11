@@ -1,0 +1,15 @@
+# Tested with Python 3.11 on Linux (A100, CUDA 11.8). CPU-only inference also works.
+# For a CUDA 11.8 build of PyTorch: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
+torch>=2.3
+numpy>=1.26,<2.3
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+pyarrow>=14
+matplotlib>=3.8
+
+# Only needed to rerun the full pipeline (downloads, UMAP figures, training logs)
+requests>=2.31
+umap-learn>=0.5
+tabulate>=0.9
+tensorboard>=2.15

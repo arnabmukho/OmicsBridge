@@ -1,21 +1,40 @@
-.venv/
+# Python
 __pycache__/
-data/raw/
-data/processed/*.parquet
-data/processed/*.csv.gz
-artifacts/checkpoints/
-logs/tensorboard/
-*.tar.gz
-data/annotation/dl/
-data/raw_cptac/
-data/processed/*.npz
-data/processed_cptac/
-results/predictions/*/CNV_prob.parquet
+*.pyc
+.venv/
 
-external/
-logs/hpc/
-data/annotation/dl/
+# Downloaded and processed data (rebuilt by scripts 00-05)
 data/raw/
-artifacts/cis_stats*.npz
-artifacts/bench_preds/
-artifacts/bench_scores/
+data/raw_cptac/
+data/processed/
+data/processed_cptac/
+data/annotation/dl/
+
+# Training outputs, checkpoints and per-run logs (rebuilt by train_final.py)
+artifacts/*
+!artifacts/final_spec.json
+logs/
+
+# Intermediate results (rebuilt by the pipeline); curated results stay tracked
+results/predictions/
+results/ref340/
+results/*_refit400.json
+results/eval_final_*.json
+results/clinical_demo_*.csv
+results/cptac_availability.json
+results/cptac_finetune.csv
+results/cptac_harmonisation.json
+results/diagnostics_*.json
+results/modality_*_final.csv
+results/mogonet_clinical.csv
+results/preprocess_report.json
+results/qc_summary.json
+results/saturation_*.json
+results/sel_*.csv
+figures/final/
+figures/final_340ref/
+
+# Local-only: cluster job files, cloned third-party baselines, archives
+pbs/
+external/
+*.tar.gz

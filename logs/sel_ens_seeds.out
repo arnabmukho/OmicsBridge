@@ -1,5 +1,0 @@
-                                                                                                GEN     CNV    METH    EXPR    mean  prim_gene_r  prim_patient_r  prim_sd_ratio  params_M
-run                                                                                                                                                                                      
-r1_tf_ridge_lr1e4+r1_s1+r1_s2+r1_s3+r1_s4+r3_mae_ridge_lr1e4+r3_s1+r3_s2+r3_s3+r3_s4:permod  0.0656  0.4869  0.4827  0.4850  0.3801       0.6425          0.6322         0.8995  447.6485
-r1_tf_ridge_lr1e4:permod                                                                     0.0659  0.4849  0.4501  0.4705  0.3679       0.6369          0.6203         0.8498   44.7649
-r3_mae_ridge_lr1e4:permod                                                                    0.0616  0.4652  0.4671  0.4619  0.3640       0.6343          0.6220         0.9940   87.1636
