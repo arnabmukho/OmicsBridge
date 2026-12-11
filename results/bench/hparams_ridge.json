@@ -1,0 +1,152 @@
+{
+ "GEN+CNV+METH->EXPR": {
+  "alpha": 1000.0
+ },
+ "GEN+CNV+EXPR->METH": {
+  "alpha": 1000.0
+ },
+ "GEN+CNV->METH+EXPR": {
+  "alpha": 10000.0
+ },
+ "GEN+CNV->METH": {
+  "alpha": 10000.0
+ },
+ "GEN+CNV->EXPR": {
+  "alpha": 10000.0
+ },
+ "GEN+METH+EXPR->CNV": {
+  "alpha": 1000.0
+ },
+ "GEN+METH->CNV+EXPR": {
+  "alpha": 1000.0
+ },
+ "GEN+METH->CNV": {
+  "alpha": 1000.0
+ },
+ "GEN+EXPR->CNV+METH": {
+  "alpha": 1000.0
+ },
+ "GEN->CNV+METH+EXPR": {
+  "alpha": 1000.0
+ },
+ "GEN->CNV+METH": {
+  "alpha": 100.0
+ },
+ "GEN+EXPR->CNV": {
+  "alpha": 1000.0
+ },
+ "GEN->CNV+EXPR": {
+  "alpha": 1000.0
+ },
+ "GEN->CNV": {
+  "alpha": 1000.0
+ },
+ "GEN+METH->EXPR": {
+  "alpha": 1000.0
+ },
+ "GEN+EXPR->METH": {
+  "alpha": 1000.0
+ },
+ "GEN->METH+EXPR": {
+  "alpha": 100.0
+ },
+ "GEN->METH": {
+  "alpha": 100.0
+ },
+ "GEN->EXPR": {
+  "alpha": 1000.0
+ },
+ "CNV+METH+EXPR->GEN": {
+  "alpha": 100000.0
+ },
+ "CNV+METH->GEN+EXPR": {
+  "alpha": 1000.0
+ },
+ "CNV+METH->GEN": {
+  "alpha": 10000.0
+ },
+ "CNV+EXPR->GEN+METH": {
+  "alpha": 1000.0
+ },
+ "CNV->GEN+METH+EXPR": {
+  "alpha": 10000.0
+ },
+ "CNV->GEN+METH": {
+  "alpha": 10000.0
+ },
+ "CNV+EXPR->GEN": {
+  "alpha": 10000.0
+ },
+ "CNV->GEN+EXPR": {
+  "alpha": 10000.0
+ },
+ "CNV->GEN": {
+  "alpha": 1000.0
+ },
+ "METH+EXPR->GEN+CNV": {
+  "alpha": 10000.0
+ },
+ "METH->GEN+CNV+EXPR": {
+  "alpha": 1000.0
+ },
+ "METH->GEN+CNV": {
+  "alpha": 10000.0
+ },
+ "EXPR->GEN+CNV+METH": {
+  "alpha": 1000.0
+ },
+ "EXPR->GEN+CNV": {
+  "alpha": 10000.0
+ },
+ "METH+EXPR->GEN": {
+  "alpha": 100000.0
+ },
+ "METH->GEN+EXPR": {
+  "alpha": 1000.0
+ },
+ "METH->GEN": {
+  "alpha": 10000.0
+ },
+ "EXPR->GEN+METH": {
+  "alpha": 1000.0
+ },
+ "EXPR->GEN": {
+  "alpha": 10000.0
+ },
+ "CNV+METH->EXPR": {
+  "alpha": 1000.0
+ },
+ "CNV+EXPR->METH": {
+  "alpha": 1000.0
+ },
+ "CNV->METH+EXPR": {
+  "alpha": 10000.0
+ },
+ "CNV->METH": {
+  "alpha": 100000.0
+ },
+ "CNV->EXPR": {
+  "alpha": 10000.0
+ },
+ "METH+EXPR->CNV": {
+  "alpha": 1000.0
+ },
+ "METH->CNV+EXPR": {
+  "alpha": 1000.0
+ },
+ "METH->CNV": {
+  "alpha": 1000.0
+ },
+ "EXPR->CNV+METH": {
+  "alpha": 1000.0
+ },
+ "EXPR->CNV": {
+  "alpha": 1000.0
+ },
+ "METH->EXPR": {
+  "alpha": 1000.0
+ },
+ "EXPR->METH": {
+  "alpha": 1000.0
+ }
+}

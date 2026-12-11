@@ -1,0 +1,252 @@
+{
+ "GEN+CNV+METH->EXPR": {
+  "k": 20,
+  "epochs": 135,
+  "val_score": 0.5289239883422852
+ },
+ "GEN+CNV+EXPR->METH": {
+  "k": 20,
+  "epochs": 110,
+  "val_score": 0.561089813709259
+ },
+ "GEN+CNV->METH+EXPR": {
+  "k": 20,
+  "epochs": 55,
+  "val_score": 0.29978030920028687
+ },
+ "GEN+CNV->METH": {
+  "k": 20,
+  "epochs": 80,
+  "val_score": 0.2584686279296875
+ },
+ "GEN+CNV->EXPR": {
+  "k": 20,
+  "epochs": 35,
+  "val_score": 0.31950846314430237
+ },
+ "GEN+METH+EXPR->CNV": {
+  "k": 20,
+  "epochs": 40,
+  "val_score": 0.2482011616230011
+ },
+ "GEN+METH->CNV+EXPR": {
+  "k": 10,
+  "epochs": 80,
+  "val_score": 0.40565504133701324
+ },
+ "GEN+METH->CNV": {
+  "k": 10,
+  "epochs": 35,
+  "val_score": 0.25027701258659363
+ },
+ "GEN+EXPR->CNV+METH": {
+  "k": 20,
+  "epochs": 75,
+  "val_score": 0.4184510409832001
+ },
+ "GEN->CNV+METH+EXPR": {
+  "k": 10,
+  "epochs": 30,
+  "val_score": 0.19542783002058664
+ },
+ "GEN->CNV+METH": {
+  "k": 10,
+  "epochs": 25,
+  "val_score": 0.20340624079108238
+ },
+ "GEN+EXPR->CNV": {
+  "k": 20,
+  "epochs": 35,
+  "val_score": 0.2570576071739197
+ },
+ "GEN->CNV+EXPR": {
+  "k": 20,
+  "epochs": 30,
+  "val_score": 0.15141458064317703
+ },
+ "GEN->CNV": {
+  "k": 10,
+  "epochs": 20,
+  "val_score": 0.13753093779087067
+ },
+ "GEN+METH->EXPR": {
+  "k": 20,
+  "epochs": 300,
+  "val_score": 0.5954626798629761
+ },
+ "GEN+EXPR->METH": {
+  "k": 20,
+  "epochs": 95,
+  "val_score": 0.594251275062561
+ },
+ "GEN->METH+EXPR": {
+  "k": 10,
+  "epochs": 30,
+  "val_score": 0.21736688166856766
+ },
+ "GEN->METH": {
+  "k": 10,
+  "epochs": 25,
+  "val_score": 0.2761472463607788
+ },
+ "GEN->EXPR": {
+  "k": 20,
+  "epochs": 25,
+  "val_score": 0.1394084095954895
+ },
+ "CNV+METH+EXPR->GEN": {
+  "k": 20,
+  "epochs": 10,
+  "val_score": 0.04634937271475792
+ },
+ "CNV+METH->GEN+EXPR": {
+  "k": 20,
+  "epochs": 95,
+  "val_score": 0.2841422110795975
+ },
+ "CNV+METH->GEN": {
+  "k": 10,
+  "epochs": 10,
+  "val_score": 0.054213788360357285
+ },
+ "CNV+EXPR->GEN+METH": {
+  "k": 20,
+  "epochs": 65,
+  "val_score": 0.27569339610636234
+ },
+ "CNV->GEN+METH+EXPR": {
+  "k": 20,
+  "epochs": 35,
+  "val_score": 0.19750082741181055
+ },
+ "CNV->GEN+METH": {
+  "k": 10,
+  "epochs": 25,
+  "val_score": 0.13517890870571136
+ },
+ "CNV+EXPR->GEN": {
+  "k": 10,
+  "epochs": 10,
+  "val_score": 0.03736888989806175
+ },
+ "CNV->GEN+EXPR": {
+  "k": 20,
+  "epochs": 40,
+  "val_score": 0.16664914414286613
+ },
+ "CNV->GEN": {
+  "k": 20,
+  "epochs": 10,
+  "val_score": 0.034433409571647644
+ },
+ "METH+EXPR->GEN+CNV": {
+  "k": 20,
+  "epochs": 30,
+  "val_score": 0.139784200116992
+ },
+ "METH->GEN+CNV+EXPR": {
+  "k": 20,
+  "epochs": 65,
+  "val_score": 0.2823462014396985
+ },
+ "METH->GEN+CNV": {
+  "k": 20,
+  "epochs": 30,
+  "val_score": 0.13500442169606686
+ },
+ "EXPR->GEN+CNV+METH": {
+  "k": 20,
+  "epochs": 55,
+  "val_score": 0.28196856752038
+ },
+ "EXPR->GEN+CNV": {
+  "k": 20,
+  "epochs": 40,
+  "val_score": 0.13645320758223534
+ },
+ "METH+EXPR->GEN": {
+  "k": 10,
+  "epochs": 10,
+  "val_score": 0.0543074905872345
+ },
+ "METH->GEN+EXPR": {
+  "k": 20,
+  "epochs": 80,
+  "val_score": 0.30764671601355076
+ },
+ "METH->GEN": {
+  "k": 10,
+  "epochs": 15,
+  "val_score": 0.04507832229137421
+ },
+ "EXPR->GEN+METH": {
+  "k": 10,
+  "epochs": 65,
+  "val_score": 0.3000705521553755
+ },
+ "EXPR->GEN": {
+  "k": 20,
+  "epochs": 10,
+  "val_score": 0.039617378264665604
+ },
+ "CNV+METH->EXPR": {
+  "k": 20,
+  "epochs": 110,
+  "val_score": 0.5404691696166992
+ },
+ "CNV+EXPR->METH": {
+  "k": 20,
+  "epochs": 85,
+  "val_score": 0.5561880469322205
+ },
+ "CNV->METH+EXPR": {
+  "k": 10,
+  "epochs": 75,
+  "val_score": 0.29946868121623993
+ },
+ "CNV->METH": {
+  "k": 10,
+  "epochs": 40,
+  "val_score": 0.24752213060855865
+ },
+ "CNV->EXPR": {
+  "k": 20,
+  "epochs": 30,
+  "val_score": 0.32725048065185547
+ },
+ "METH+EXPR->CNV": {
+  "k": 20,
+  "epochs": 35,
+  "val_score": 0.25150999426841736
+ },
+ "METH->CNV+EXPR": {
+  "k": 10,
+  "epochs": 75,
+  "val_score": 0.40821249037981033
+ },
+ "METH->CNV": {
+  "k": 10,
+  "epochs": 35,
+  "val_score": 0.24554872512817383
+ },
+ "EXPR->CNV+METH": {
+  "k": 20,
+  "epochs": 60,
+  "val_score": 0.42281073331832886
+ },
+ "EXPR->CNV": {
+  "k": 20,
+  "epochs": 40,
+  "val_score": 0.25235506892204285
+ },
+ "METH->EXPR": {
+  "k": 10,
+  "epochs": 165,
+  "val_score": 0.6027908325195312
+ },
+ "EXPR->METH": {
+  "k": 10,
+  "epochs": 95,
+  "val_score": 0.5977990031242371
+ }
+}
