@@ -37,6 +37,7 @@ CPTAC-HNSC (108 patients), which no modelling decision used.
 7. [Repository layout](#repository-layout)
 8. [Limitations](#limitations)
 9. [Acknowledgements](#acknowledgements)
+10. [License](#license)
 
 ---
 
@@ -359,3 +360,8 @@ artifacts/final_spec.json   ensemble members and blend weights of the released m
 - **Data:** TCGA-HNSC (NCI Genomic Data Commons), GISTIC2 calls via UCSC Xena, and CPTAC-HNSC.
 - **Baselines:** [TMO-Net](https://github.com/FengAoWang/TMO-Net) and [MOGONET](https://github.com/txWang/MOGONET)
   were run from their authors' code. OmicsBridge's design was inspired by TMO-Net, but no code was copied.
+
+## License
+
+The code is released under the [MIT License](LICENSE). TCGA and CPTAC data are subject to their own data-use
+policies, and TMO-Net and MOGONET are covered by their authors' licenses.
