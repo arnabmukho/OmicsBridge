@@ -25,7 +25,9 @@ from omicsbridge.plotstyle import plt, MODELS, INK2, label, style_ax  # noqa: E4
 dev = "cuda"
 OUT = ROOT / "results/bench"; FIG = ROOT / "figures/bench"
 scal = dict(np.load(ROOT / "artifacts/scalers.npz"))
-spec = ENS.final_spec(); _, D = load(spec["runs"][0])
+PLOT_ONLY = "--plot-only" in sys.argv
+if not PLOT_ONLY:
+    spec = ENS.final_spec(); _, D = load(spec["runs"][0])
 BASE = json.loads((ROOT / "results/baselines_test.json").read_text())
 GENE = {"EXPR": ("EXPR", "native_tpm", "_gene_r"), "METH_promoter": ("METH_promoter", "native_beta", "_gene_r"),
         "METH_body": ("METH_body", "native_beta", "_gene_r"), "CNV": ("CNV", "native_state", "_gene_rho"), "GEN": ("GEN", "native_binary", "_auroc")}
@@ -61,7 +63,33 @@ def knn(t, k, Dq, q):
     return out
 
 
-if __name__ == "__main__":
+NAMES = {"omicsbridge": "OmicsBridge", "ob_ridgecis": "RidgeCis only", "ridge": "Ridge", "knn": "kNN", "tmonet": "TMO-Net"}
+KEYS = ["EXPR_gene_r(TPM)", "METH_promoter_gene_r(beta)", "METH_body_gene_r(beta)", "CNV_gene_rho", "CNV_bacc5", "GEN_auroc"]
+
+
+def tier1_tables(long, tcga):
+    order = list(NAMES)
+    return {coh: df[(df.tier == 1) & df.model.isin(order)].groupby(["model", "metric"]).value.median().unstack()[KEYS].reindex(order).rename(index=NAMES)
+            for coh, df in (("CPTAC zero-shot (n = 108)", long), ("TCGA test (n = 94)", tcga))}
+
+
+def plot(tabs):
+    """Figure 12: Tier-1 medians on TCGA test vs zero-shot CPTAC."""
+    fig, axes = plt.subplots(1, 4, figsize=(12, 3))
+    for ax, k, nm in zip(axes, KEYS[:4], ["EXPR per-gene r", "METH promoter r", "METH body r", "CNV per-gene ρ"]):
+        for i, (cn, v) in enumerate(tabs.items()):
+            col = ["#257de0", "#f47230"][i]
+            ax.scatter(v[k], range(len(v)), s=40, color=col, edgecolors="white", label=cn, zorder=3)
+        ax.set_yticks(range(len(v)), v.index); ax.invert_yaxis(); ax.set_title(nm, fontsize=8); style_ax(ax)
+    axes[0].legend(fontsize=6.5, loc="lower left")
+    fig.suptitle("Tier-1 medians: TCGA test vs zero-shot transfer to CPTAC-HNSC (all models trained on TCGA only)",
+                 x=0.01, ha="left", fontweight="bold", fontsize=9)
+    fig.tight_layout(); fig.savefig(FIG / "12_cptac_vs_tcga.png"); plt.close(fig)
+
+
+if __name__ == "__main__" and PLOT_ONLY:   # redraw figure 12 from the saved CSVs
+    plot(tier1_tables(pd.read_csv(OUT / "cptac_baselines_long.csv"), pd.read_csv(OUT / "benchmark_full_long.csv")))
+elif __name__ == "__main__":
     C = CptacData(); q = C.idx["all"]; coh = {"c": (C, q)}
     DEV = torch.cat([D.idx["train"], D.idx["val"]])
     preds = {"omicsbridge": {tn: d for (tn, _), d in ENS.predict_all(TASKS, coh).items()}}
@@ -86,11 +114,7 @@ if __name__ == "__main__":
 
     # TCGA test medians for the same models (scripts/23) side by side
     tcga = pd.read_csv(OUT / "benchmark_full_long.csv")
-    keys = ["EXPR_gene_r(TPM)", "METH_promoter_gene_r(beta)", "METH_body_gene_r(beta)", "CNV_gene_rho", "CNV_bacc5", "GEN_auroc"]
-    names = {"omicsbridge": "OmicsBridge (final)", "ob_ridgecis": "RidgeCis only", "ridge": "Ridge", "knn": "kNN", "tmonet": "TMO-Net"}
-    tabs = {}
-    for coh_name, df in (("CPTAC zero-shot (n = 108)", long), ("TCGA test (n = 94)", tcga[tcga.model.isin(list(preds))])):
-        tabs[coh_name] = df[df.tier == 1].groupby(["model", "metric"]).value.median().unstack()[keys].reindex(list(preds)).rename(index=names)
+    tabs = tier1_tables(long, tcga)
     gt = []
     for m in preds:
         if m == "omicsbridge": continue
@@ -98,7 +122,7 @@ if __name__ == "__main__":
             if mm != "omicsbridge" or (m, tn, blk) not in G: continue
             b = G[(m, tn, blk)]; ok = np.isfinite(a) & np.isfinite(b); d = a[ok] - b[ok]
             p = wilcoxon(a[ok], b[ok]).pvalue if (d != 0).any() else 1.0
-            gt.append({"model": names[m], "task": tn, "block": blk, "median_delta": float(np.median(d)), "p": p})
+            gt.append({"model": NAMES[m], "task": tn, "block": blk, "median_delta": float(np.median(d)), "p": p})
     gt = pd.DataFrame(gt); n = len(gt); o = np.argsort(gt.p.values)
     q_ = np.empty(n); q_[o] = np.minimum.accumulate((gt.p.values[o] * n / np.arange(1, n + 1))[::-1])[::-1]; gt["q"] = np.minimum(q_, 1)
     wtl = gt.assign(res=np.where(gt.q >= 0.05, "n.s.", np.where(gt.median_delta > 0, "OB better", "OB worse"))).groupby(["model", "res"]).size().unstack(fill_value=0)
@@ -108,14 +132,4 @@ if __name__ == "__main__":
     md += ["## Gene-level paired Wilcoxon on CPTAC (OmicsBridge vs each model; all 50 tasks; BH-FDR 5%)", "", wtl.to_markdown(), ""]
     (OUT / "cptac_baselines.md").write_text("\n".join(md)); print("\n".join(md))
 
-    # figure: TCGA-test lead vs CPTAC lead over each baseline (Tier-1 medians)
-    fig, axes = plt.subplots(1, 4, figsize=(12, 3))
-    for ax, k, nm in zip(axes, keys[:4], ["EXPR per-gene r", "METH promoter r", "METH body r", "CNV per-gene ρ"]):
-        for i, (cn, v) in enumerate(tabs.items()):
-            col = ["#257de0", "#f47230"][i]
-            ax.scatter(v[k], range(len(v)), s=40, color=col, edgecolors="white", label=cn, zorder=3)
-        ax.set_yticks(range(len(v)), v.index); ax.invert_yaxis(); ax.set_title(nm, fontsize=8); style_ax(ax)
-    axes[0].legend(fontsize=6.5, loc="lower left")
-    fig.suptitle("Tier-1 medians: TCGA test vs zero-shot transfer to CPTAC-HNSC (all models trained on TCGA only)",
-                 x=0.01, ha="left", fontweight="bold", fontsize=9)
-    fig.tight_layout(); fig.savefig(FIG / "12_cptac_vs_tcga.png"); plt.close(fig)
+    plot(tabs)

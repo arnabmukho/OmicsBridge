@@ -63,6 +63,7 @@ scalers are fitted on the 340 training patients only.
 ## Architecture
 
 <p align="center"><img src="figures/architecture.png" width="100%"></p>
+<p align="center"><sub>Editable PowerPoint version: <a href="docs/architecture.pptx">docs/architecture.pptx</a></sub></p>
 
 The final prediction blends two complementary parts. Each blend weight is set separately per tier and target
 modality, on validation data.
@@ -120,18 +121,18 @@ blend weights were chosen on one half and the variant was scored on the other ha
 
 | Variant (validation, cross-fitted) | Overall | Tier 1 | Tier 2 |
 |---|---|---|---|
-| **Blend: ensemble + cis ×10 + RidgeCis (final)** | **0.377** | **0.399** | **0.356** |
-| Blend: ensemble ×10 (no cis) + RidgeCis | 0.376 | 0.397 | 0.355 |
-| Ensemble + cis ×10 | 0.371 | 0.391 | 0.351 |
-| RidgeCis alone | 0.362 | 0.383 | 0.340 |
-| Ensemble ×10 (no cis) | 0.365 | 0.385 | 0.345 |
-| Ridge | 0.356 | 0.375 | 0.336 |
-| Single transformer | 0.351 | 0.370 | 0.331 |
+| **OmicsBridge** (network ensemble with cis heads + RidgeCis) | **0.377** | **0.399** | **0.356** |
+| OmicsBridge without cis heads | 0.376 | 0.397 | 0.355 |
+| Network ensemble ×10, with cis (no RidgeCis) | 0.371 | 0.391 | 0.351 |
+| Network ensemble ×10, no cis | 0.365 | 0.385 | 0.345 |
+| RidgeCis only | 0.362 | 0.383 | 0.340 |
+| Ridge (reference) | 0.355 | 0.375 | 0.336 |
+| Transformer ×1, no cis | 0.350 | 0.370 | 0.331 |
 
 The score is the median per-gene Spearman correlation, averaged over target modalities. Each component
 contributes: ensembling beats a single network, cis heads add to both architectures, and blending with RidgeCis
-adds again. The final variant beat every other variant in all 20 cross-fitting halves; the only exception is
-the same blend without cis heads, which it beat in 19 of 20. The full table is in
+adds again. OmicsBridge beat every other variant in all 20 cross-fitting halves; the only exception is
+OmicsBridge without cis heads, which it beat in 19 of 20. The full table is in
 [`results/variants/variant_selection.md`](results/variants/variant_selection.md).
 
 ## Benchmark

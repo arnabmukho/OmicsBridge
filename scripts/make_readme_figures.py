@@ -1,59 +1,15 @@
-"""README figures: architecture schematic and headline benchmark (from results/bench/*.csv).
+"""README headline benchmark figure (from results/bench/*.csv). The architecture diagram is scripts/architecture_figure.py.
 
-usage: python scripts/make_readme_figures.py   ->  figures/architecture.png, figures/benchmark_headline.png
+usage: python scripts/make_readme_figures.py   ->  figures/benchmark_headline.png
 """
 import sys
 from pathlib import Path
 import numpy as np, pandas as pd
-from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from omicsbridge.plotstyle import plt, MODELS, INK, INK2, GRID, SLOTS, label, style_ax  # noqa: E402
 
 FIG = ROOT / "figures"
-MOD_COL = {"GEN": SLOTS[7], "CNV": SLOTS[5], "METH": SLOTS[6], "EXPR": SLOTS[0]}
-
-
-def box(ax, x, y, w, h, text, fc="#f4f6f8", ec=INK2, fs=7.5, bold=False, tc=INK):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.008,rounding_size=0.012", fc=fc, ec=ec, lw=1))
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=tc, fontweight="bold" if bold else "normal", linespacing=1.35)
-
-
-def arrow(ax, x0, y0, x1, y1):
-    ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>", color=INK2, lw=1.1, shrinkA=0, shrinkB=0))
-
-
-def architecture():
-    fig, ax = plt.subplots(figsize=(12, 5.6)); ax.set_xlim(0, 1.01); ax.set_ylim(0, 1); ax.axis("off")
-    ax.text(0.065, 0.95, "Any input subset", ha="center", fontsize=8.5, fontweight="bold")
-    for i, (m, sub) in enumerate([("GEN", "somatic mutations"), ("CNV", "copy-number state"), ("METH", "promoter + body β"), ("EXPR", "TPM")]):
-        box(ax, 0.01, 0.75 - i * 0.18, 0.11, 0.13, f"{m}\n{sub}", fc=MOD_COL[m] + "22", ec=MOD_COL[m], fs=7.3)
-    ax.text(0.065, 0.13, "each modality is an\ninput, a target or unused", ha="center", fontsize=6.8, color=INK2)
-    box(ax, 0.145, 0.24, 0.135, 0.52, "Model space\n\nlog2 TPM, M-values,\nz-scored with the\ntraining cohort\n\n5,000 genes per block\n371 mutated genes\n\n+ per-gene cis channels\n(same gene,\nother omics)", fs=6.6)
-    for i in range(4): arrow(ax, 0.12, 0.815 - i * 0.18, 0.15, 0.5 + (1.5 - i) * 0.07)
-    ax.text(0.47, 0.95, "Network ensemble (10 members)", ha="center", fontsize=8.5, fontweight="bold")
-    for y0, title, body, col in (
-            (0.53, "Task-conditioned transformer  ×5 seeds",
-             "4 omics × 8 tokens (d = 64) + modality / role / slot embeddings\n2 pre-norm layers, 8 heads; learned target query tokens", SLOTS[6]),
-            (0.16, "Multi-omics VAE  ×5 seeds",
-             "one VAE encoder per omics, product-of-experts fusion\n(latent 128), InfoNCE alignment, one decoder per omics", SLOTS[3])):
-        ax.add_patch(FancyBboxPatch((0.30, y0), 0.34, 0.33, boxstyle="round,pad=0.008,rounding_size=0.012", fc=col + "14", ec=col, lw=1))
-        ax.text(0.47, y0 + 0.29, title, ha="center", fontsize=8, fontweight="bold")
-        ax.text(0.47, y0 + 0.19, body, ha="center", va="center", fontsize=6.7, linespacing=1.4)
-        box(ax, 0.315, y0 + 0.02, 0.145, 0.08, "ridge-initialised linear\nskip path (rank 128)", fc="white", fs=6.5)
-        box(ax, 0.48, y0 + 0.02, 0.145, 0.08, "per-gene cis heads\n(closed-form init)", fc="white", fs=6.5)
-    arrow(ax, 0.28, 0.56, 0.30, 0.69); arrow(ax, 0.28, 0.44, 0.30, 0.32)
-    box(ax, 0.68, 0.44, 0.11, 0.17, "average of the\n10 networks\n(per target: its\nbest checkpoint)", fs=6.8)
-    arrow(ax, 0.64, 0.69, 0.68, 0.58); arrow(ax, 0.64, 0.32, 0.68, 0.47)
-    box(ax, 0.68, 0.10, 0.11, 0.20, "RidgeCis\n\nclosed-form ridge\n+ per-gene cis\ncorrection", fc=SLOTS[1] + "18", ec=SLOTS[1], fs=6.8)
-    ax.plot([0.2125, 0.2125, 0.66], [0.24, 0.08, 0.08], color=INK2, lw=1.1); arrow(ax, 0.66, 0.08, 0.68, 0.14)
-    box(ax, 0.82, 0.28, 0.075, 0.30, "blend\n\nw · RidgeCis\n+ (1 − w) · net\n\nw chosen on\nvalidation per\ntier × target", fc=SLOTS[0] + "18", ec=SLOTS[0], fs=6.5)
-    arrow(ax, 0.79, 0.52, 0.82, 0.48); arrow(ax, 0.79, 0.20, 0.82, 0.34)
-    box(ax, 0.915, 0.24, 0.08, 0.38, "Native\noutputs\n\nTPM\nβ values\nCNV state +\n5-class prob.\nmutation\nprob. / call", fs=6.7)
-    arrow(ax, 0.895, 0.43, 0.915, 0.43)
-    ax.text(0.5, 0.005, "One model serves all 50 input → output combinations of the four omics "
-            "(14 Tier-1 tasks use all four; 36 Tier-2 tasks leave one or two out).", ha="center", fontsize=7.5, color=INK2)
-    fig.savefig(FIG / "architecture.png", dpi=200); plt.close(fig)
 
 
 def headline():
@@ -93,4 +49,4 @@ def headline():
 
 
 if __name__ == "__main__":
-    architecture(); headline(); print("ok")
+    headline(); print("ok")   # the architecture diagram: scripts/architecture_figure.py

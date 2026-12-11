@@ -20,7 +20,7 @@ plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.righ
 
 # one entry per benchmarked model: key -> (label, colour, marker, family)
 MODELS = {
-    "omicsbridge":   ("OmicsBridge (final)",        SLOTS[0], "o", "OmicsBridge"),
+    "omicsbridge":   ("OmicsBridge",                SLOTS[0], "o", "OmicsBridge"),
     "tmonet":        ("TMO-Net",                    SLOTS[4], "D", "Multi-omics DL"),
     "gnn":           ("GNN (patient graph)",        SLOTS[5], "h", "Multi-omics DL"),
     "vae":           ("VAE",                        SLOTS[6], "v", "Deep learning"),

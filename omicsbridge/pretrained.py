@@ -16,7 +16,7 @@ input are treated as the training-cohort mean. Outputs are native DataFrames (se
 EXPR_tpm, EXPR_log2tpm, METH_promoter_beta, METH_body_beta, CNV_state, CNV_prob, GEN_prob, GEN_binary.
 
 The prediction is exactly the benchmarked final model: the average of 10 networks (5 transformer + 5
-multi-autoencoder, each with per-gene cis heads, per-target-modality checkpoints), blended per tier and target
+multi-omics VAE, each with per-gene cis heads, per-target-modality checkpoints), blended per tier and target
 modality with RidgeCis (closed-form ridge + per-gene cis correction, refitted at load time on the 400 TCGA-HNSC
 development patients shipped with the weights).
 """

@@ -3,17 +3,17 @@
 All variants are fitted on the same 340 training patients and scored on the 60 validation patients over all
 50 tasks. The test set is not touched.
 
-Variants (checkpoints from scripts/06_train.py / 14_train_cis.py; RidgeCis = omicsbridge/ridge_cis.py)
-  Transformer x1 / x5 seeds          task-conditioned transformer (r1 config)
-  Multi-AE x1 / x5 seeds             per-omics VAE + product-of-experts fusion (r3 config)
-  Ensemble x10                       5 transformer + 5 multi-AE
-  ... "+cis" versions                same networks with per-gene cis heads (closed-form init)
-  RidgeCis                           closed-form ridge + per-gene cis correction (no SGD)
-  Blend: Ensemble x10 + RidgeCis     per-(tier, modality) weight w * RidgeCis + (1 - w) * network
-  Blend: Ensemble+cis x10 + RidgeCis = the published final OmicsBridge
-  Ridge                              plain multi-output ridge (reference)
+Variants (networks from scripts/train_final.py, incl. --stage ablation; RidgeCis = omicsbridge/ridge_cis.py)
+  Transformer x1 / x5 (no cis | with cis)        task-conditioned transformer (r1 config), 1 or 5 seeds
+  Multi-omics VAE x1 / x5 (no cis | with cis)    per-omics VAE + product-of-experts fusion (r3 config)
+  Network ensemble x10 (no cis | with cis)       5 transformers + 5 multi-omics VAEs
+  RidgeCis only                                  closed-form ridge + per-gene cis correction (no SGD)
+  OmicsBridge                                    Network ensemble x10 (with cis) blended with RidgeCis per
+                                                 (tier, modality): w * RidgeCis + (1 - w) * network; the released model
+  OmicsBridge without cis heads                  the same blend on the networks without cis heads
+  Ridge (reference)                              plain multi-output ridge
 
-Selection criterion (same as scripts/select_run.py / 15_select_blend.py): median over genes of the per-gene
+Selection criterion (same as scripts/15_select_blend.py): median over genes of the per-gene
 Spearman correlation in model space (CNV through the expected state), averaged over the tasks that target a
 modality, then over the four modalities. "Overall" = mean of the Tier-1 and Tier-2 criteria.
 
@@ -52,10 +52,13 @@ MODS = ("GEN", "CNV", "METH", "EXPR")
 TF = ["r1_tf_ridge_lr1e4"] + [f"r1_s{i}" for i in range(1, 5)]
 MAE = ["r3_mae_ridge_lr1e4"] + [f"r3_s{i}" for i in range(1, 5)]
 C = lambda rs: [r + "_cis" for r in rs]  # noqa: E731
-NET = {"Transformer x1": TF[:1], "Transformer x5": TF, "Multi-AE x1": MAE[:1], "Multi-AE x5": MAE,
-       "Ensemble x10": TF + MAE, "Transformer+cis x1": C(TF[:1]), "Transformer+cis x5": C(TF),
-       "Multi-AE+cis x1": C(MAE[:1]), "Multi-AE+cis x5": C(MAE), "Ensemble+cis x10": C(TF + MAE)}
-BLENDS = {"Blend: Ensemble x10 + RidgeCis": "Ensemble x10", "Blend: Ensemble+cis x10 + RidgeCis (final)": "Ensemble+cis x10"}
+NET = {"Transformer ×1 (no cis)": TF[:1], "Transformer ×5 (no cis)": TF, "Multi-omics VAE ×1 (no cis)": MAE[:1],
+       "Multi-omics VAE ×5 (no cis)": MAE, "Network ensemble ×10 (no cis)": TF + MAE,
+       "Transformer ×1 (with cis)": C(TF[:1]), "Transformer ×5 (with cis)": C(TF), "Multi-omics VAE ×1 (with cis)": C(MAE[:1]),
+       "Multi-omics VAE ×5 (with cis)": C(MAE), "Network ensemble ×10 (with cis)": C(TF + MAE)}
+FINAL = "OmicsBridge"   # = Network ensemble x10 (with cis) blended with RidgeCis: the released model
+BLENDS = {"OmicsBridge without cis heads": "Network ensemble ×10 (no cis)", FINAL: "Network ensemble ×10 (with cis)"}
+RC, RIDGE = "RidgeCis only", "Ridge (reference)"
 W = np.round(np.arange(0, 1.01, 0.1), 2)
 R = 10  # repeated random halvings of the validation set
 
@@ -100,7 +103,8 @@ def report(ov, sc, tests):
     print("\n".join(md), flush=True)
 
     # ---- figures ----
-    fam = lambda v: SLOTS[0] if v.startswith("Blend") else SLOTS[1] if v.startswith("Ridge") else SLOTS[2] if v.startswith("Ensemble") else SLOTS[6] if v.startswith("Transformer") else SLOTS[3]  # noqa: E731
+    global fam
+    fam = lambda v: SLOTS[0] if v.startswith("OmicsBridge") else SLOTS[1] if v.startswith("Ridge") else SLOTS[2] if v.startswith("Network") else SLOTS[6] if v.startswith("Transformer") else SLOTS[3]  # noqa: E731
     o = ov.iloc[::-1]
     fig, ax = plt.subplots(figsize=(6.4, 4.2))
     y = np.arange(len(o))
@@ -114,15 +118,64 @@ def report(ov, sc, tests):
     ax.set_xlabel("Validation criterion (median per-gene Spearman; mean ± sd over 2×%d cross-fitted halves)" % R)
     ax.set_title("OmicsBridge variants, all 50 tasks (validation n = 60, trained on 340)", loc="left")
     handles = [plt.Line2D([], [], marker="o", ls="", color=c, label=l) for c, l in
-               ((SLOTS[0], "RidgeCis + network blend"), (SLOTS[2], "Transformer + multi-AE ensemble"), (SLOTS[6], "Transformer"),
-                (SLOTS[3], "Multi-AE"), (SLOTS[1], "Closed form (ridge)"))]
+               ((SLOTS[0], "OmicsBridge (networks + RidgeCis blend)"), (SLOTS[2], "Network ensemble (transformers + VAEs)"), (SLOTS[6], "Transformer"),
+                (SLOTS[3], "Multi-omics VAE"), (SLOTS[1], "Closed form (ridge)"))]
     ax.legend(handles=handles, loc="upper left", fontsize=6.5)
     fig.savefig(FIG / "01_variant_ranking.png"); plt.close(fig)
 
 
+def figures(ov, sc, task_full, bc):
+    """Figures 02-04 from the saved outputs (also run by --report-only)."""
+    cells = [(tier, m) for tier in (1, 2) for m in MODS]
+    cell_tasks = {(tier, m): [t["name"] for t in TASKS if t["tier"] == tier and m in t["targets"]] for tier, m in cells}
+    tier_of = {t["name"]: t["tier"] for t in TASKS}
+    fig, axes = plt.subplots(2, 4, figsize=(11, 5.6), sharey=True)
+    order = list(ov.variant)[::-1]
+    for (tier, m), ax in zip(cells, axes.flat):
+        s = sc[(sc.tier == tier) & (sc.modality == m)].set_index("variant").loc[order]
+        yy = np.arange(len(s))
+        ax.errorbar(s.crossfit_mean, yy, xerr=s.crossfit_sd, fmt="none", ecolor=GRID, elinewidth=3, zorder=1)
+        ax.scatter(s.crossfit_mean, yy, s=28, c=[fam(v) for v in s.index], edgecolors="white", linewidths=1, zorder=3)
+        ax.set_title(f"Tier {tier} → {m} ({len(cell_tasks[(tier, m)])} tasks)", fontsize=8); style_ax(ax)
+        ax.set_yticks(yy, s.index, fontsize=6.5)
+    fig.supxlabel("Validation per-gene Spearman (cross-fitted mean ± sd)", fontsize=8)
+    fig.suptitle("OmicsBridge variants by tier and target modality", x=0.01, ha="left", fontweight="bold", fontsize=9)
+    fig.tight_layout(); fig.savefig(FIG / "02_variant_by_modality.png"); plt.close(fig)
+
+    delta = task_full[[v for v in ov.variant if v != RIDGE]].sub(task_full[RIDGE], axis=0)
+    delta.index = [f"{tn} [{m}]" for tn, m in delta.index]
+    delta = delta.loc[sorted(delta.index, key=lambda s: (tier_of[s.split(" [")[0]], s))]
+    lim = np.nanpercentile(np.abs(delta.values), 98)
+    fig, ax = plt.subplots(figsize=(7.5, 12))
+    im = ax.imshow(delta.values, aspect="auto", cmap=DIV, vmin=-lim, vmax=lim)
+    ax.set_xticks(range(delta.shape[1]), delta.columns, rotation=55, ha="right", fontsize=6.5)
+    ax.set_yticks(range(delta.shape[0]), delta.index, fontsize=5.5)
+    n1 = sum(tier_of[s.split(" [")[0]] == 1 for s in delta.index)
+    ax.axhline(n1 - 0.5, color=INK, lw=0.8); ax.spines[:].set_visible(False)
+    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02); cb.set_label("Δ per-gene Spearman vs plain ridge (validation)")
+    ax.set_title("Per task and target: each OmicsBridge variant minus ridge\n(rows above the line: Tier 1; below: Tier 2)", loc="left")
+    fig.savefig(FIG / "03_variant_task_heatmap.png"); plt.close(fig)
+
+    fig, axes = plt.subplots(2, 4, figsize=(10, 4.6), sharex=True)
+    for (tier, m), ax in zip(cells, axes.flat):
+        for b, cv in bc["curves"].items():
+            col = SLOTS[0] if b == FINAL else SLOTS[2]
+            ax.plot(W, cv[f"{tier}:{m}"], color=col, lw=2, label="OmicsBridge (networks with cis)" if b == FINAL else "OmicsBridge without cis heads")
+            wb = bc["chosen_full_val"][b][f"{tier}:{m}"]; ax.scatter(wb, cv[f"{tier}:{m}"][int(round(wb * 10))], s=30, color=col, edgecolors="white", zorder=3)
+        ax.set_title(f"Tier {tier} → {m}", fontsize=8); style_ax(ax, "both")
+    axes[0, 0].legend(fontsize=6, loc="lower left")
+    fig.supxlabel("Blend weight w on RidgeCis (0 = network only, 1 = RidgeCis only)", fontsize=8)
+    fig.supylabel("Validation per-gene Spearman", fontsize=8)
+    fig.suptitle("Blend weight curves (full validation; dot = chosen weight)", x=0.01, ha="left", fontweight="bold", fontsize=9)
+    fig.tight_layout(); fig.savefig(FIG / "04_blend_weight_curves.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
     if "--report-only" in sys.argv:
-        report(pd.read_csv(OUT / "variant_overall_val.csv"), pd.read_csv(OUT / "variant_scores_val.csv"), pd.read_csv(OUT / "variant_paired_tests_val.csv")); sys.exit(0)
+        ov_, sc_ = pd.read_csv(OUT / "variant_overall_val.csv"), pd.read_csv(OUT / "variant_scores_val.csv")
+        report(ov_, sc_, pd.read_csv(OUT / "variant_paired_tests_val.csv"))
+        figures(ov_, sc_, pd.read_csv(OUT / "variant_task_scores_val.csv", index_col=[0, 1]),
+                json.loads((OUT / "blend_curves_val.json").read_text())); sys.exit(0)
     t0 = time.time()
     _, D = load(C(TF)[0]); va, tr = D.idx["val"], D.idx["train"]
     obs = observed_model_space(D, va); OBS = {m: (obs[m] - 2 if m == "CNV" else obs[m]).astype(float) for m in MODS}
@@ -142,8 +195,8 @@ if __name__ == "__main__":
                     s[m] = s.get(m, 0) + a.astype(np.float32)
         print(f"{r} predicted ({time.time() - t0:.0f}s)", flush=True)
     P = {g: {tn: {m: a / len(NET[g]) for m, a in d.items()} for tn, d in sums[g].items()} for g in NET}
-    P["RidgeCis"] = {t["name"]: ridge_cis.fit_predict(D, t, tr, cohorts)["val"] for t in TASKS}
-    P["Ridge"] = {t["name"]: ridge_cis.fit_predict(D, t, tr, cohorts, use_cis=False)["val"] for t in TASKS}
+    P[RC] = {t["name"]: ridge_cis.fit_predict(D, t, tr, cohorts)["val"] for t in TASKS}
+    P[RIDGE] = {t["name"]: ridge_cis.fit_predict(D, t, tr, cohorts, use_cis=False)["val"] for t in TASKS}
     print(f"ridge variants done ({time.time() - t0:.0f}s)", flush=True)
 
     cells = [(tier, m) for tier in (1, 2) for m in MODS]
@@ -151,13 +204,13 @@ if __name__ == "__main__":
     tier_of = {t["name"]: t["tier"] for t in TASKS}
 
     def blend(base, w_of):
-        return {tn: {m: w_of[(tier_of[tn], m)] * P["RidgeCis"][tn][m] + (1 - w_of[(tier_of[tn], m)]) * P[base][tn][m]
+        return {tn: {m: w_of[(tier_of[tn], m)] * P[RC][tn][m] + (1 - w_of[(tier_of[tn], m)]) * P[base][tn][m]
                      for m in d} for tn, d in P[base].items()}
 
     def choose_w(base, rows):
         w_of, curves = {}, {}
         for c in cells:
-            sc = [np.nanmean([score(w * P["RidgeCis"][tn][c[1]] + (1 - w) * P[base][tn][c[1]], c[1], rows) for tn in cell_tasks[c]]) for w in W]
+            sc = [np.nanmean([score(w * P[RC][tn][c[1]] + (1 - w) * P[base][tn][c[1]], c[1], rows) for tn in cell_tasks[c]]) for w in W]
             w_of[c] = float(W[int(np.nanargmax(sc))]); curves[f"{c[0]}:{c[1]}"] = sc
         return w_of, curves
 
@@ -165,7 +218,7 @@ if __name__ == "__main__":
     allrows = np.arange(nva); full_w, curves = {}, {}
     for b, base in BLENDS.items():
         full_w[b], curves[b] = choose_w(base, allrows); P[b] = blend(base, full_w[b])
-    variants = list(NET) + ["RidgeCis", "Ridge"] + list(BLENDS)
+    variants = list(NET) + [RC, RIDGE] + list(BLENDS)
     task_full = pd.DataFrame({v: {(tn, m): score(P[v][tn][m], m, allrows) for tn, d in P[v].items() for m in d} for v in variants})
     print(f"full-val scores done ({time.time() - t0:.0f}s)", flush=True)
 
@@ -223,44 +276,6 @@ if __name__ == "__main__":
     (OUT / "blend_curves_val.json").write_text(json.dumps({"weights": W.tolist(), "curves": curves,
                                                           "chosen_full_val": {b: {f"{k[0]}:{k[1]}": w for k, w in d.items()} for b, d in full_w.items()}}, indent=1))
     report(ov, sc, tests)
+    figures(ov, sc, task_full, json.loads((OUT / "blend_curves_val.json").read_text()))
 
-    fig, axes = plt.subplots(2, 4, figsize=(11, 5.6), sharey=True)
-    order = list(ov.variant)[::-1]
-    for (tier, m), ax in zip(cells, axes.flat):
-        s = sc[(sc.tier == tier) & (sc.modality == m)].set_index("variant").loc[order]
-        yy = np.arange(len(s))
-        ax.errorbar(s.crossfit_mean, yy, xerr=s.crossfit_sd, fmt="none", ecolor=GRID, elinewidth=3, zorder=1)
-        ax.scatter(s.crossfit_mean, yy, s=28, c=[fam(v) for v in s.index], edgecolors="white", linewidths=1, zorder=3)
-        ax.set_title(f"Tier {tier} → {m} ({len(cell_tasks[(tier, m)])} tasks)", fontsize=8); style_ax(ax)
-        ax.set_yticks(yy, s.index, fontsize=6.5)
-    fig.supxlabel("Validation per-gene Spearman (cross-fitted mean ± sd)", fontsize=8)
-    fig.suptitle("OmicsBridge variants by tier and target modality", x=0.01, ha="left", fontweight="bold", fontsize=9)
-    fig.tight_layout(); fig.savefig(FIG / "02_variant_by_modality.png"); plt.close(fig)
-
-    delta = task_full[[v for v in ov.variant if v != "Ridge"]].sub(task_full["Ridge"], axis=0)
-    delta.index = [f"{tn} [{m}]" for tn, m in delta.index]
-    delta = delta.loc[sorted(delta.index, key=lambda s: (tier_of[s.split(" [")[0]], s))]
-    lim = np.nanpercentile(np.abs(delta.values), 98)
-    fig, ax = plt.subplots(figsize=(7.5, 12))
-    im = ax.imshow(delta.values, aspect="auto", cmap=DIV, vmin=-lim, vmax=lim)
-    ax.set_xticks(range(delta.shape[1]), delta.columns, rotation=55, ha="right", fontsize=6.5)
-    ax.set_yticks(range(delta.shape[0]), delta.index, fontsize=5.5)
-    n1 = sum(tier_of[s.split(" [")[0]] == 1 for s in delta.index)
-    ax.axhline(n1 - 0.5, color=INK, lw=0.8); ax.spines[:].set_visible(False)
-    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02); cb.set_label("Δ per-gene Spearman vs plain ridge (validation)")
-    ax.set_title("Per task and target: each OmicsBridge variant minus ridge\n(rows above the line: Tier 1; below: Tier 2)", loc="left")
-    fig.savefig(FIG / "03_variant_task_heatmap.png"); plt.close(fig)
-
-    fig, axes = plt.subplots(2, 4, figsize=(10, 4.6), sharex=True)
-    for (tier, m), ax in zip(cells, axes.flat):
-        for i, (b, cv) in enumerate(curves.items()):
-            col = SLOTS[0] if "final" in b else SLOTS[2]
-            ax.plot(W, cv[f"{tier}:{m}"], color=col, lw=2, label="network = Ensemble+cis (final)" if "final" in b else "network = Ensemble (no cis)")
-            wb = full_w[b][(tier, m)]; ax.scatter(wb, cv[f"{tier}:{m}"][int(round(wb * 10))], s=30, color=col, edgecolors="white", zorder=3)
-        ax.set_title(f"Tier {tier} → {m}", fontsize=8); style_ax(ax, "both")
-    axes[0, 0].legend(fontsize=6, loc="lower left")
-    fig.supxlabel("Blend weight w on RidgeCis (0 = network only, 1 = RidgeCis only)", fontsize=8)
-    fig.supylabel("Validation per-gene Spearman", fontsize=8)
-    fig.suptitle("Blend weight curves (full validation; dot = chosen weight)", x=0.01, ha="left", fontweight="bold", fontsize=9)
-    fig.tight_layout(); fig.savefig(FIG / "04_blend_weight_curves.png"); plt.close(fig)
     print(f"done ({time.time() - t0:.0f}s)")

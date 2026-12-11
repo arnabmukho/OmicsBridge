@@ -6,7 +6,7 @@ Every model was trained on the same 400 development patients, with hyper-paramet
 
 | model               |   EXPR per-gene r |   METH promoter per-gene r |   METH body per-gene r |   CNV per-gene ρ |   CNV balanced acc. (5-class) |   GEN per-gene AUROC |   EXPR per-patient r |
 |:--------------------|------------------:|---------------------------:|-----------------------:|-----------------:|------------------------------:|---------------------:|---------------------:|
-| OmicsBridge (final) |             0.576 |                      0.684 |                  0.646 |            0.597 |                         0.381 |                0.62  |                0.861 |
+| OmicsBridge         |             0.576 |                      0.684 |                  0.646 |            0.597 |                         0.381 |                0.62  |                0.861 |
 | TMO-Net             |             0.504 |                      0.642 |                  0.596 |            0.497 |                         0.316 |                0.5   |                0.869 |
 | GNN (patient graph) |             0.414 |                      0.57  |                  0.533 |            0.484 |                         0.38  |                0.596 |                0.822 |
 | VAE                 |             0.46  |                      0.625 |                  0.588 |            0.494 |                         0.39  |                0.619 |                0.853 |
@@ -23,7 +23,7 @@ Every model was trained on the same 400 development patients, with hyper-paramet
 
 | model               |   EXPR per-gene r |   METH promoter per-gene r |   METH body per-gene r |   CNV per-gene ρ |   CNV balanced acc. (5-class) |   GEN per-gene AUROC |   EXPR per-patient r |
 |:--------------------|------------------:|---------------------------:|-----------------------:|-----------------:|------------------------------:|---------------------:|---------------------:|
-| OmicsBridge (final) |             0.282 |                      0.407 |                  0.36  |            0.571 |                         0.374 |                0.624 |                0.804 |
+| OmicsBridge         |             0.282 |                      0.407 |                  0.36  |            0.571 |                         0.374 |                0.624 |                0.804 |
 | TMO-Net             |             0.207 |                      0.349 |                  0.3   |            0.461 |                         0.316 |                0.5   |                0.798 |
 | GNN (patient graph) |             0.215 |                      0.338 |                  0.298 |            0.46  |                         0.369 |                0.599 |                0.781 |
 | VAE                 |             0.2   |                      0.368 |                  0.329 |            0.472 |                         0.381 |                0.641 |                0.787 |
@@ -42,7 +42,7 @@ Friedman χ² = 398.6, p = 1.84e-79; Nemenyi critical difference at α = 0.05: 1
 
 | model               |   average rank |
 |:--------------------|---------------:|
-| OmicsBridge (final) |           2.26 |
+| OmicsBridge         |           2.26 |
 | PLS regression      |           4.11 |
 | Ridge               |           4.39 |
 | MLP                 |           4.91 |
@@ -200,20 +200,20 @@ delta = OmicsBridge minus model; p_boot_one_sided = share of bootstrap samples i
 
 Tier 1
 
-| model                                  |   EXPR per-gene r |   METH promoter per-gene r |   METH body per-gene r |   CNV per-gene ρ |   CNV balanced acc. (5-class) |   GEN per-gene AUROC |   EXPR per-patient r |
-|:---------------------------------------|------------------:|---------------------------:|-----------------------:|-----------------:|------------------------------:|---------------------:|---------------------:|
-| Final (blend: ensemble+cis + RidgeCis) |             0.576 |                      0.684 |                  0.646 |            0.597 |                         0.381 |                0.62  |                0.861 |
-| Network ensemble+cis x10 only          |             0.55  |                      0.666 |                  0.627 |            0.572 |                         0.409 |                0.62  |                0.83  |
-| Transformer+cis x5 only                |             0.546 |                      0.662 |                  0.623 |            0.567 |                         0.405 |                0.625 |                0.838 |
-| Multi-AE+cis x5 only                   |             0.546 |                      0.664 |                  0.623 |            0.554 |                         0.405 |                0.617 |                0.818 |
-| RidgeCis only                          |             0.574 |                      0.684 |                  0.646 |            0.591 |                         0.37  |                0.592 |                0.879 |
+| model                                   |   EXPR per-gene r |   METH promoter per-gene r |   METH body per-gene r |   CNV per-gene ρ |   CNV balanced acc. (5-class) |   GEN per-gene AUROC |   EXPR per-patient r |
+|:----------------------------------------|------------------:|---------------------------:|-----------------------:|-----------------:|------------------------------:|---------------------:|---------------------:|
+| OmicsBridge                             |             0.576 |                      0.684 |                  0.646 |            0.597 |                         0.381 |                0.62  |                0.861 |
+| Network ensemble ×10 only (no RidgeCis) |             0.55  |                      0.666 |                  0.627 |            0.572 |                         0.409 |                0.62  |                0.83  |
+| Transformer ×5 only                     |             0.546 |                      0.662 |                  0.623 |            0.567 |                         0.405 |                0.625 |                0.838 |
+| Multi-omics VAE ×5 only                 |             0.546 |                      0.664 |                  0.623 |            0.554 |                         0.405 |                0.617 |                0.818 |
+| RidgeCis only                           |             0.574 |                      0.684 |                  0.646 |            0.591 |                         0.37  |                0.592 |                0.879 |
 
 Tier 2
 
-| model                                  |   EXPR per-gene r |   METH promoter per-gene r |   METH body per-gene r |   CNV per-gene ρ |   CNV balanced acc. (5-class) |   GEN per-gene AUROC |   EXPR per-patient r |
-|:---------------------------------------|------------------:|---------------------------:|-----------------------:|-----------------:|------------------------------:|---------------------:|---------------------:|
-| Final (blend: ensemble+cis + RidgeCis) |             0.282 |                      0.407 |                  0.36  |            0.571 |                         0.374 |                0.624 |                0.804 |
-| Network ensemble+cis x10 only          |             0.276 |                      0.399 |                  0.353 |            0.555 |                         0.387 |                0.624 |                0.797 |
-| Transformer+cis x5 only                |             0.267 |                      0.378 |                  0.334 |            0.552 |                         0.384 |                0.63  |                0.794 |
-| Multi-AE+cis x5 only                   |             0.277 |                      0.401 |                  0.354 |            0.544 |                         0.387 |                0.612 |                0.792 |
-| RidgeCis only                          |             0.258 |                      0.361 |                  0.323 |            0.571 |                         0.37  |                0.601 |                0.781 |
+| model                                   |   EXPR per-gene r |   METH promoter per-gene r |   METH body per-gene r |   CNV per-gene ρ |   CNV balanced acc. (5-class) |   GEN per-gene AUROC |   EXPR per-patient r |
+|:----------------------------------------|------------------:|---------------------------:|-----------------------:|-----------------:|------------------------------:|---------------------:|---------------------:|
+| OmicsBridge                             |             0.282 |                      0.407 |                  0.36  |            0.571 |                         0.374 |                0.624 |                0.804 |
+| Network ensemble ×10 only (no RidgeCis) |             0.276 |                      0.399 |                  0.353 |            0.555 |                         0.387 |                0.624 |                0.797 |
+| Transformer ×5 only                     |             0.267 |                      0.378 |                  0.334 |            0.552 |                         0.384 |                0.63  |                0.794 |
+| Multi-omics VAE ×5 only                 |             0.277 |                      0.401 |                  0.354 |            0.544 |                         0.387 |                0.612 |                0.792 |
+| RidgeCis only                           |             0.258 |                      0.361 |                  0.323 |            0.571 |                         0.37  |                0.601 |                0.781 |
