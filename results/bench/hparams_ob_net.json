@@ -1,0 +1,15 @@
+{
+ "runs": [
+  "r1_tf_ridge_lr1e4_cis_refit400",
+  "r1_s1_cis_refit400",
+  "r1_s2_cis_refit400",
+  "r1_s3_cis_refit400",
+  "r1_s4_cis_refit400",
+  "r3_mae_ridge_lr1e4_cis_refit400",
+  "r3_s1_cis_refit400",
+  "r3_s2_cis_refit400",
+  "r3_s3_cis_refit400",
+  "r3_s4_cis_refit400"
+ ],
+ "ridge_blend": null
+}

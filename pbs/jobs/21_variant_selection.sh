@@ -1,0 +1,1 @@
+python scripts/21_variant_selection.py

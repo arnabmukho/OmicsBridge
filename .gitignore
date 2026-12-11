@@ -17,3 +17,5 @@ logs/hpc/
 data/annotation/dl/
 data/raw/
 artifacts/cis_stats*.npz
+artifacts/bench_preds/
+artifacts/bench_scores/

@@ -21,7 +21,7 @@ from omicsbridge.tasks import TASKS  # noqa: E402
 from omicsbridge.evaluate import evaluate_preds, headline  # noqa: E402
 from omicsbridge.losses import gene_corr  # noqa: E402
 
-dev = "cuda"
+dev = "cuda" if torch.cuda.is_available() else "cpu"
 D = OmicsData(dev)
 scal = dict(np.load(ROOT / "artifacts/scalers.npz"))
 tr, va, te = D.idx["train"], D.idx["val"], D.idx["test"]

@@ -83,3 +83,19 @@ OmicsBridge is a pretrained cross-omics model for TCGA-HNSC.
   `omicsbridge/cis.py`) are no longer tracked and are regenerated; Windows-only paths in the baseline scripts replaced.
 - **New baseline:** `scripts/20_gnn_baseline.py` — graph neural network on a patient-similarity graph, all 50 tasks,
   same validation-selection / 400-refit / single-test-evaluation protocol. Figures: `scripts/19_benchmark_plots.py`.
+
+## Best-approach selection and extended benchmark (steps 21-24, Dec 11, 2026)
+
+Run after the pipeline above (needs the 340 / 400 checkpoints, `results/baselines_test.json`, `tmonet_val.json`, `gnn_val.json`).
+
+| Job (`pbs/jobs/`) | Script | Resource | What it does |
+|---|---|---|---|
+| `21_variant_selection.sh` | `scripts/21_variant_selection.py` | 1 GPU, ~20 min | 14 OmicsBridge variants on validation (cross-fitted blends) -> `results/variants/`, `figures/variants/` |
+| `22a_bench_ob_classical.sh` | `scripts/22_benchmark_models.py mean ridge knn omicsbridge ob_* tmonet gnn` | 1 GPU, ~10 min | test predictions -> `artifacts/bench_preds/*.npz` (not in git) |
+| `22c_bench_deep.sh` | `... vanilla_ae dae mlp vae pls` | 1 GPU, ~2 h (PLS ~75 min) | deep baselines + PLS |
+| `22d_bench_rf.sh` | `... rf` | CPU (`run_cpu.pbs`, mediumq, 16 cores), ~15 min | random forest |
+| `23_benchmark_stats.sh` | `scripts/23_benchmark_stats.py` | CPU, 8-16 cores, ~15 min | scoring, Wilcoxon / Friedman / bootstrap, figures -> `results/bench/`, `figures/bench/`; per-model cache in `artifacts/bench_scores/` (`--cached-only` re-plots in seconds) |
+| `24_clinical.sh` | `scripts/24_clinical_benchmark.py` | 1 GPU, ~1 h | clinical endpoints incl. MOGONET -> `results/bench/clinical_benchmark.*` |
+
+CPU job example: `qsub -q mediumq -l select=1:ncpus=16:mem=64gb -v JOB=pbs/jobs/22d_bench_rf.sh pbs/run_cpu.pbs`.
+`scripts/07_baselines.py` now falls back to CPU when no GPU is visible (needed for the RF job).

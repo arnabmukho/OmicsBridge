@@ -1,0 +1,152 @@
+{
+ "GEN+CNV+METH->EXPR": {
+  "k": 20
+ },
+ "GEN+CNV+EXPR->METH": {
+  "k": 20
+ },
+ "GEN+CNV->METH+EXPR": {
+  "k": 20
+ },
+ "GEN+CNV->METH": {
+  "k": 20
+ },
+ "GEN+CNV->EXPR": {
+  "k": 40
+ },
+ "GEN+METH+EXPR->CNV": {
+  "k": 20
+ },
+ "GEN+METH->CNV+EXPR": {
+  "k": 20
+ },
+ "GEN+METH->CNV": {
+  "k": 40
+ },
+ "GEN+EXPR->CNV+METH": {
+  "k": 20
+ },
+ "GEN->CNV+METH+EXPR": {
+  "k": 20
+ },
+ "GEN->CNV+METH": {
+  "k": 20
+ },
+ "GEN+EXPR->CNV": {
+  "k": 40
+ },
+ "GEN->CNV+EXPR": {
+  "k": 40
+ },
+ "GEN->CNV": {
+  "k": 40
+ },
+ "GEN+METH->EXPR": {
+  "k": 20
+ },
+ "GEN+EXPR->METH": {
+  "k": 20
+ },
+ "GEN->METH+EXPR": {
+  "k": 20
+ },
+ "GEN->METH": {
+  "k": 20
+ },
+ "GEN->EXPR": {
+  "k": 20
+ },
+ "CNV+METH+EXPR->GEN": {
+  "k": 40
+ },
+ "CNV+METH->GEN+EXPR": {
+  "k": 20
+ },
+ "CNV+METH->GEN": {
+  "k": 20
+ },
+ "CNV+EXPR->GEN+METH": {
+  "k": 20
+ },
+ "CNV->GEN+METH+EXPR": {
+  "k": 40
+ },
+ "CNV->GEN+METH": {
+  "k": 40
+ },
+ "CNV+EXPR->GEN": {
+  "k": 40
+ },
+ "CNV->GEN+EXPR": {
+  "k": 40
+ },
+ "CNV->GEN": {
+  "k": 40
+ },
+ "METH+EXPR->GEN+CNV": {
+  "k": 20
+ },
+ "METH->GEN+CNV+EXPR": {
+  "k": 20
+ },
+ "METH->GEN+CNV": {
+  "k": 20
+ },
+ "EXPR->GEN+CNV+METH": {
+  "k": 20
+ },
+ "EXPR->GEN+CNV": {
+  "k": 40
+ },
+ "METH+EXPR->GEN": {
+  "k": 20
+ },
+ "METH->GEN+EXPR": {
+  "k": 20
+ },
+ "METH->GEN": {
+  "k": 20
+ },
+ "EXPR->GEN+METH": {
+  "k": 20
+ },
+ "EXPR->GEN": {
+  "k": 40
+ },
+ "CNV+METH->EXPR": {
+  "k": 20
+ },
+ "CNV+EXPR->METH": {
+  "k": 20
+ },
+ "CNV->METH+EXPR": {
+  "k": 40
+ },
+ "CNV->METH": {
+  "k": 40
+ },
+ "CNV->EXPR": {
+  "k": 40
+ },
+ "METH+EXPR->CNV": {
+  "k": 20
+ },
+ "METH->CNV+EXPR": {
+  "k": 20
+ },
+ "METH->CNV": {
+  "k": 40
+ },
+ "EXPR->CNV+METH": {
+  "k": 20
+ },
+ "EXPR->CNV": {
+  "k": 40
+ },
+ "METH->EXPR": {
+  "k": 20
+ },
+ "EXPR->METH": {
+  "k": 20
+ }
+}

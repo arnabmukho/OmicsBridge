@@ -35,6 +35,146 @@ the limiting factor.
 
 ---
 
+## 00. Which OmicsBridge approach is best, and how it compares with TMO-Net, MOGONET and 10 other models (Dec 11, 2026)
+
+Four new pipeline steps (`scripts/21`–`24`). Every model is trained on the same 400 development patients, every
+choice is made on validation (340 / 60), and the 94 test patients are scored once by the same evaluation code.
+Full tables: [results/variants/variant_selection.md](results/variants/variant_selection.md),
+[results/bench/BENCHMARK_REPORT.md](results/bench/BENCHMARK_REPORT.md),
+[results/bench/clinical_benchmark.md](results/bench/clinical_benchmark.md).
+
+### 00.1 Step 21: choosing the best OmicsBridge approach (validation only; the test set is not used)
+
+The comparison covers 14 variants, all trained on the same 340 patients and scored on all 50 tasks:
+- transformer and multi-autoencoder, each as 1 seed or a 5-seed ensemble;
+- each of those with or without per-gene cis heads;
+- the 10-network ensembles;
+- RidgeCis and plain ridge;
+- two RidgeCis + network blends.
+
+The blend weights are themselves tuned on validation, so every variant was scored by repeated 2-fold
+**cross-fitting inside the validation set**: weights were chosen on one half and the variant was scored on the other,
+over 10 random halvings.
+
+| variant | overall criterion | Tier 1 | Tier 2 |
+|---|---:|---:|---:|
+| **Blend: Ensemble+cis ×10 + RidgeCis (final)** | **0.377** | **0.399** | **0.356** |
+| Blend: Ensemble ×10 (no cis) + RidgeCis | 0.376 | 0.397 | 0.355 |
+| Ensemble+cis ×10 (networks only) | 0.371 | 0.391 | 0.351 |
+| Multi-AE+cis ×5 | 0.368 | 0.388 | 0.347 |
+| Transformer+cis ×5 | 0.366 | 0.386 | 0.346 |
+| RidgeCis (closed form) | 0.362 | 0.383 | 0.340 |
+| Ridge | 0.355 | 0.375 | 0.336 |
+| best single network (Transformer+cis ×1) | 0.355 | 0.376 | 0.333 |
+
+Criterion: median per-gene Spearman, averaged over tasks and modalities.
+
+**The published design is the best approach.** It scores higher than every other variant in 19–20 of the 20
+validation halves and in 55–74 of the 76 (task, target) pairs (Wilcoxon p ≤ 1e-4 against every variant).
+Each ingredient adds something:
+- ensembling over single seeds: +0.01;
+- cis heads: +0.006;
+- the RidgeCis blend over networks alone: +0.006.
+
+Figures: `figures/variants/01_variant_ranking.png`, `02_variant_by_modality.png`, `03_variant_task_heatmap.png`,
+`04_blend_weight_curves.png`.
+
+### 00.2 Steps 22–23: cross-omics benchmark, 50 tasks, test n = 94
+
+The new models are VAE, denoising AE, MLP, PLS regression and random forest; the autoencoder now covers all 50
+tasks. TMO-Net and the GNN were refitted with their validation-chosen settings, and all predictions were saved for
+paired statistics.
+
+Tier-1 medians (14 tasks):
+
+| model | EXPR r | METH prom. r | METH body r | CNV ρ | CNV bal. acc. | GEN AUROC | avg. rank (95 blocks) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **OmicsBridge (final)** | **0.576** | **0.684** | **0.646** | **0.597** | 0.381 | 0.620 | **2.26** |
+| PLS regression | 0.551 | 0.670 | 0.633 | 0.565 | 0.374 | 0.592 | 4.11 |
+| Ridge | 0.563 | 0.672 | 0.636 | 0.563 | 0.367 | 0.597 | 4.39 |
+| MLP | 0.484 | 0.616 | 0.579 | 0.483 | 0.385 | **0.627** | 4.91 |
+| VAE | 0.460 | 0.625 | 0.588 | 0.494 | **0.390** | 0.619 | 5.36 |
+| Autoencoder | 0.454 | 0.602 | 0.560 | 0.412 | 0.347 | 0.612 | 5.81 |
+| Denoising AE | 0.452 | 0.622 | 0.582 | 0.413 | 0.343 | 0.614 | 6.05 |
+| GNN (patient graph) | 0.414 | 0.570 | 0.533 | 0.484 | 0.380 | 0.596 | 7.39 |
+| TMO-Net | 0.504 | 0.642 | 0.596 | 0.497 | 0.316 | 0.500 | 7.68 |
+| Random forest | 0.419 | 0.543 | 0.497 | 0.345 | 0.259 | 0.609 | 8.19 |
+| kNN | 0.379 | 0.506 | 0.471 | 0.296 | 0.306 | 0.568 | 9.85 |
+
+Statistics:
+- **Ranks:** Friedman χ² = 399, p = 2e-79. The Nemenyi critical difference is 1.55, so OmicsBridge's rank of 2.26
+  is significantly better than every other model's.
+- **Gene by gene within each task** (paired Wilcoxon, BH-FDR 5%), OmicsBridge is significantly better in this many
+  of 95 (task, target) comparisons:
+
+  | vs | better | worse |
+  |---|---:|---:|
+  | TMO-Net | 95 | 0 |
+  | kNN | 94 | 0 |
+  | GNN | 85 | 4 |
+  | Ridge | 81 | 9 |
+  | VAE | 76 | 8 |
+  | PLS | 74 | 19 |
+  | Autoencoder | 73 | 5 |
+  | Random forest | 71 | 10 |
+  | Denoising AE | 70 | 9 |
+  | MLP | 68 | 10 |
+
+- **Paired patient bootstrap** (B = 500) of the Tier-1 expression median: the OmicsBridge lead is above zero for
+  every model. It is smallest over Ridge (+0.016, 95% CI 0.012–0.019) and PLS (+0.020, 0.014–0.026); over TMO-Net
+  it is +0.084 (0.068–0.098).
+
+**Where OmicsBridge does not win:**
+- the VAE and the MLP have slightly higher Tier-1 CNV balanced accuracy and mutation AUROC;
+- PLS and the MLP predict mutations better from three input omics (`figures/bench/08_accuracy_vs_n_inputs.png`);
+- ridge and PLS have the higher per-patient expression correlation.
+
+**Ablation on test:** RidgeCis alone matches the final model on Tier-1 expression and methylation, but the blend
+is clearly better on Tier 2 (expression r 0.282 vs 0.258) and on mutations.
+
+Figures: `figures/bench/`
+- `01_tier_medians_all_metrics.png`
+- `02_bootstrap_ci_tier1.png`
+- `03_per_task_heatmaps.png`
+- `04_average_rank_cd.png`
+- `05_gene_level_win_tie_loss.png`
+- `06_per_gene_distributions.png`
+- `07_primary_task_per_gene_scatter.png`
+- `08_accuracy_vs_n_inputs.png`
+- `09_omicsbridge_ablation_test.png`
+
+### 00.3 Step 24: clinical endpoints (test AUROC)
+
+One endpoint definition and one patient set were used for every method. MOGONET is a classifier, so it is
+compared here.
+
+| method | death ≤ 2 y (n = 35) | HPV p16 (n = 18) | new tumour event (n = 94) | nodal N+ (n = 79) | mean |
+|---|---:|---:|---:|---:|---:|
+| VAE embedding + LR | 0.738 | 1.000 | 0.570 | 0.573 | 0.720 |
+| **OmicsBridge embedding + LR** | 0.697 | 0.987 | 0.510 | 0.597 | 0.698 |
+| TMO-Net embedding + LR | 0.639 | 0.961 | 0.554 | 0.579 | 0.683 |
+| PCA-50 + LR | 0.673 | 0.987 | 0.465 | 0.591 | 0.679 |
+| PCA-50 + random forest | 0.680 | 0.948 | 0.544 | 0.488 | 0.665 |
+| PCA-50 + RBF-SVM | 0.677 | 0.987 | 0.465 | 0.505 | 0.659 |
+| MOGONET | 0.520 | 0.935 | 0.499 | 0.669 | 0.656 |
+
+**No clinical difference is statistically significant.** In the paired bootstrap against the OmicsBridge
+embedding, p ranges from 0.06 to 0.98, with only 18–94 test patients per endpoint. OmicsBridge is built for
+cross-omics translation; for these endpoints its embedding is on par with PCA, TMO-Net, MOGONET and a VAE.
+
+Figures: `figures/bench/10_clinical_auroc.png`, `11_clinical_rank.png`.
+
+**Reproduce** (after the pipeline in [REPLICATE.md](REPLICATE.md)):
+
+```
+python scripts/21_variant_selection.py                       # GPU, ~20 min
+python scripts/22_benchmark_models.py <model> [<model> ...]  # GPU (rf: CPU); see the docstring for the model list
+python scripts/23_benchmark_stats.py                         # CPU, multi-process (NCPUS), cached per model
+python scripts/24_clinical_benchmark.py                      # GPU (MOGONET), ~1 h
+```
+
+---
+
 ## 0. December 2026: rebuilt from scratch on a GPU cluster, with a full benchmark
 
 The whole pipeline was re-run from an empty folder on a Linux PBS cluster (NVIDIA A100, PyTorch 2.7.1 + CUDA 11.8).
