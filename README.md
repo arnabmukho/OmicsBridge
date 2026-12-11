@@ -164,6 +164,36 @@ cross-omics translation; for these endpoints its embedding is on par with PCA, T
 
 Figures: `figures/bench/10_clinical_auroc.png`, `11_clinical_rank.png`.
 
+### 00.4 Is OmicsBridge over-performing? Overfitting and leakage checks
+
+- **No leakage found.** Gene filters, top-variance selection, scalers, imputation and cis-channel statistics are
+  all fitted on the 340 training patients only (`scripts/05_preprocess.py`, `omicsbridge/cis.py`).
+- **No sign of tuning to the test set.** The test set was scored after earlier design rounds, so this was
+  checked. On the validation criterion, OmicsBridge leads ridge by +0.021 on validation and by +0.018 on test.
+  A test-tuned design would show the reverse.
+- **External data (step 25, `results/bench/cptac_baselines.md`): the lead is real but small.** All models were
+  trained on TCGA only and applied zero-shot to 108 CPTAC-HNSC patients, which no decision ever used. Tier-1
+  medians:
+
+| model | EXPR r (TCGA → CPTAC) | METH prom. r | CNV ρ | GEN AUROC |
+|---|---|---|---|---|
+| OmicsBridge (final) | 0.576 → **0.404** | 0.684 → **0.476** | 0.597 → **0.436** | 0.620 → **0.565** |
+| RidgeCis only | 0.574 → 0.402 | 0.684 → 0.474 | 0.591 → 0.431 | 0.592 → 0.556 |
+| Ridge | 0.563 → 0.396 | 0.672 → 0.467 | 0.563 → 0.432 | 0.597 → 0.556 |
+| TMO-Net | 0.504 → 0.359 | 0.642 → 0.446 | 0.497 → 0.354 | 0.500 → 0.500 |
+| kNN | 0.379 → 0.263 | 0.506 → 0.361 | 0.296 → 0.188 | 0.568 → 0.514 |
+
+  - OmicsBridge still ranks first on CPTAC. Gene by gene, it is significantly better than ridge in 67 of 95
+    task–target comparisons and worse in 15; against TMO-Net the counts are 84 and 8.
+  - Its margin over ridge shrinks outside TCGA: expression +0.013 → +0.008, and CNV ρ +0.034 → +0.004.
+  - On CPTAC, the final model is almost identical to RidgeCis alone, so the network ensemble adds little there.
+  - **Conclusion:** the TCGA-test numbers are honest, but the advantage over a well-tuned linear model is modest
+    and mostly comes from the cis features. Expect about +0.01 per-gene r over ridge on new cohorts, not the
+    larger TCGA gap. Every model loses about 0.15–0.20 r on CPTAC, a cohort/platform shift that no method here
+    corrects.
+
+Figure: `figures/bench/12_cptac_vs_tcga.png`.
+
 **Reproduce** (after the pipeline in [REPLICATE.md](REPLICATE.md)):
 
 ```
@@ -171,6 +201,7 @@ python scripts/21_variant_selection.py                       # GPU, ~20 min
 python scripts/22_benchmark_models.py <model> [<model> ...]  # GPU (rf: CPU); see the docstring for the model list
 python scripts/23_benchmark_stats.py                         # CPU, multi-process (NCPUS), cached per model
 python scripts/24_clinical_benchmark.py                      # GPU (MOGONET), ~1 h
+python scripts/25_cptac_baselines.py                         # GPU, ~40 min: external zero-shot check vs baselines
 ```
 
 ---
