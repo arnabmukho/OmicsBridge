@@ -1,7 +1,0 @@
-{
- "best_val_loss": 1.6307788896560669,
- "best_epoch": 6,
- "stopped_epoch": 26,
- "n_params": 68089779,
- "peak_vram_gb_max": 1.3732800483703613
-}

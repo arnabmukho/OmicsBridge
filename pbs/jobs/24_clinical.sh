@@ -1,1 +1,0 @@
-python scripts/24_clinical_benchmark.py
