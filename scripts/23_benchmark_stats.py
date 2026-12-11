@@ -30,8 +30,8 @@ from omicsbridge.plotstyle import plt, MODELS, INK, INK2, GRID, SLOTS, SEQ, DIV,
 PRED = ROOT / "artifacts/bench_preds"; OUT = ROOT / "results/bench"; FIG = ROOT / "figures/bench"
 OUT.mkdir(parents=True, exist_ok=True); FIG.mkdir(parents=True, exist_ok=True)
 REF = "omicsbridge"
-ABL = {"omicsbridge": "Final (blend: ensemble+cis + RidgeCis)", "ob_net": "Network ensemble+cis x10 only",
-       "ob_tf": "Transformer+cis x5 only", "ob_mae": "Multi-AE+cis x5 only", "ob_ridgecis": "RidgeCis only"}
+ABL = {"omicsbridge": "OmicsBridge", "ob_net": "Network ensemble ×10 only (no RidgeCis)",
+       "ob_tf": "Transformer ×5 only", "ob_mae": "Multi-omics VAE ×5 only", "ob_ridgecis": "RidgeCis only"}
 METRICS = [("EXPR_gene_r(TPM)", "EXPR per-gene r", "EXPR"), ("METH_promoter_gene_r(beta)", "METH promoter per-gene r", "METH_promoter"),
            ("METH_body_gene_r(beta)", "METH body per-gene r", "METH_body"), ("CNV_gene_rho", "CNV per-gene ρ", "CNV"),
            ("CNV_bacc5", "CNV balanced acc. (5-class)", None), ("GEN_auroc", "GEN per-gene AUROC", "GEN"),

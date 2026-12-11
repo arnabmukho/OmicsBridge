@@ -13,7 +13,7 @@
   1.0
  ],
  "curves": {
-  "Blend: Ensemble x10 + RidgeCis": {
+  "OmicsBridge without cis heads": {
    "1:GEN": [
     0.06557567946069166,
     0.06560103196964717,
@@ -119,7 +119,7 @@
     0.42872045539579884
    ]
   },
-  "Blend: Ensemble+cis x10 + RidgeCis (final)": {
+  "OmicsBridge": {
    "1:GEN": [
     0.06881042332433124,
     0.06727529127936144,
@@ -227,7 +227,7 @@
   }
  },
  "chosen_full_val": {
-  "Blend: Ensemble x10 + RidgeCis": {
+  "OmicsBridge without cis heads": {
    "1:GEN": 0.2,
    "1:CNV": 0.8,
    "1:METH": 0.5,
@@ -237,7 +237,7 @@
    "2:METH": 0.5,
    "2:EXPR": 0.7
   },
-  "Blend: Ensemble+cis x10 + RidgeCis (final)": {
+  "OmicsBridge": {
    "1:GEN": 0.0,
    "1:CNV": 0.9,
    "1:METH": 0.5,
