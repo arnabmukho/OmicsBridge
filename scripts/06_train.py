@@ -100,6 +100,7 @@ def main():
     A = ap.add_argument
     A("--run", default="base"); A("--seed", type=int, default=0)
     A("--d", type=int, default=128); A("--K", type=int, default=8); A("--layers", type=int, default=4)
+    A("--latents", type=int, default=64); A("--gene_sample", type=int, default=2048)
     A("--heads", type=int, default=8); A("--head_hidden", type=int, default=1024)
     A("--p_drop", type=float, default=0.1); A("--p_in", type=float, default=0.2)
     A("--lr", type=float, default=3e-4); A("--wd", type=float, default=0.05); A("--bs", type=int, default=64)
@@ -107,7 +108,7 @@ def main():
     A("--tier2_per_epoch", type=int, default=16); A("--mask_prob", type=float, default=0.5)
     A("--corr", type=float, default=0.5); A("--var", type=float, default=0.1); A("--gene_alpha", type=float, default=0.0)
     A("--cnv_ordinal", type=float, default=0.25); A("--recon_w", type=float, default=0.5)
-    A("--arch", default="transformer", choices=["transformer", "mae"]); A("--stop_on", default="metric", choices=["metric", "loss"])
+    A("--arch", default="transformer", choices=["transformer", "mae", "genetoken"]); A("--stop_on", default="metric", choices=["metric", "loss"])
     A("--latent", type=int, default=128); A("--hidden", type=int, default=1024); A("--dec_hidden", type=int, default=None)
     A("--train_split", default="train", choices=["train", "trainval"])
     A("--save_epochs", default=None, help='JSON {"GEN":e,...}: refit mode, save best_mod_<M>.pt at these epochs, no early stopping')
