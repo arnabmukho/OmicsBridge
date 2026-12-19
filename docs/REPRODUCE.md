@@ -71,6 +71,7 @@ git clone https://github.com/txWang/MOGONET external/MOGONET
 | `python -I scripts/23_benchmark_stats.py` | Scores every model, runs Wilcoxon / Friedman–Nemenyi / bootstrap statistics, and writes tables and figures → `results/bench/`, `figures/bench/`. Scores are cached; `--cached-only` re-plots in seconds. | ~15 min |
 | `python -I scripts/24_clinical_benchmark.py` | Compares clinical endpoints, including MOGONET | ~25 min |
 | `python -I scripts/25_cptac_baselines.py` | Runs the zero-shot CPTAC comparison | ~40 min |
+| `python -I scripts/26_per_patient_report.py` | Tabulates per-patient expression r for every model from the saved scores → `results/bench/per_patient_expr.{csv,md}`, `figures/bench/13_per_patient_vs_per_gene.png` | seconds |
 | `python -I scripts/make_readme_figures.py` | Draws `figures/benchmark_headline.png` | seconds |
 | `python -I scripts/architecture_figure.py` | Writes the architecture diagram as an editable PowerPoint slide (`docs/architecture.pptx`) and as `figures/architecture.png` (needs `python-pptx`) | seconds |
 

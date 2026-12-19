@@ -166,6 +166,40 @@ The full report is [`results/bench/BENCHMARK_REPORT.md`](results/bench/BENCHMARK
 `r` and `ρ` are per-gene correlations between predicted and observed values across test patients. The average
 rank covers all 50 tasks and 95 task-and-metric blocks. Tier-2 results are in the full report.
 
+### Per-patient expression correlation
+
+Per-gene r (above) asks whether a model ranks *patients* correctly for each gene. Per-patient r asks whether it
+reproduces each *patient's* expression profile: Pearson r between predicted and observed log TPM across the 5,000
+genes of one patient, median over the 94 test patients ([`scripts/26_per_patient_report.py`](scripts/26_per_patient_report.py),
+full table in [`results/bench/per_patient_expr.md`](results/bench/per_patient_expr.md)).
+
+| Model | Tier-1 patient r | Tier-2 patient r | Primary task (GEN + CNV + METH → EXPR) | Tier-1 gene r |
+|---|---|---|---|---|
+| PLS regression | **0.882** | 0.779 | 0.882 | 0.551 |
+| Ridge | 0.880 | 0.785 | 0.883 | 0.563 |
+| RidgeCis only (OmicsBridge ablation) | 0.879 | 0.781 | **0.885** | 0.574 |
+| TMO-Net | 0.869 | 0.798 | 0.871 | 0.504 |
+| **OmicsBridge** | 0.861 | 0.804 | 0.862 | **0.576** |
+| MLP | 0.858 | 0.782 | 0.858 | 0.484 |
+| VAE | 0.853 | 0.787 | 0.853 | 0.460 |
+| Autoencoder | 0.841 | **0.807** | 0.864 | 0.454 |
+| Network ensemble only (OmicsBridge ablation) | 0.830 | 0.797 | 0.830 | 0.550 |
+| Cohort mean (no inputs) | 0.768 | 0.768 | 0.768 | – |
+
+<p align="center"><img src="figures/bench/13_per_patient_vs_per_gene.png" width="60%"></p>
+
+- **On Tier 1, OmicsBridge is 5th** on this metric (0.861, against 0.882 for PLS and 0.880 for ridge). On Tier 2
+  (one or two inputs) it is 2nd (0.804, against 0.807 for the autoencoder), ahead of ridge (0.785).
+- **The deficit comes from the networks.** Alone, the network ensemble scores 0.830. Blending it with RidgeCis
+  raises that to 0.861, still below RidgeCis alone (0.879).
+- **Read this metric with care.** Most of an expression profile is the same in every tumour, so predicting the
+  cohort mean already gives 0.768. Uncentred per-patient r therefore rewards getting the average profile right
+  more than getting the patient right.
+- From this version on, `08_evaluate.py` and `23_benchmark_stats.py` also report a **centred** per-patient r: the
+  cohort mean is subtracted from both prediction and observation, so the score measures patient-specific signal
+  only. The same scores are now produced for methylation. These centred and methylation numbers are not in this
+  release, because computing them needs the saved test predictions.
+
 ### Statistical significance
 
 <p align="center">
@@ -228,8 +262,8 @@ better clinical classifier.
 
 - **Mutation and 5-class CNV calls:** the MLP and VAE are slightly better at mutation AUROC and CNV balanced
   accuracy.
-- **Per-patient expression correlation:** ridge and PLS are better (0.88 vs 0.86). This metric rewards the
-  average expression profile; even the cohort mean scores 0.77 on it.
+- **Per-patient expression correlation (Tier 1):** PLS, ridge, RidgeCis alone and TMO-Net are better (0.88 and
+  0.87, against 0.86). See [Per-patient expression correlation](#per-patient-expression-correlation).
 - **Tier-1 expression:** RidgeCis alone nearly ties the full model (0.574 vs 0.576), and on the primary task
   GEN + CNV + METH → EXPR it is slightly ahead (0.582 vs 0.580). The networks add most on Tier-2 tasks with few
   inputs, and on CNV.
@@ -332,7 +366,7 @@ omicsbridge/            model code: transformer (model.py), multi-omics VAE (mae
                         pretrained.py (load the released model)
 scripts/                pipeline, in run order: 00-05 data, 06 training, 07 baselines, 08-10 evaluation,
                         15 blend weights, 16/17/20 TMO-Net, MOGONET and GNN baselines,
-                        21-25 model selection and benchmark, train_final.py, export_weights.py
+                        21-26 model selection and benchmark, train_final.py, export_weights.py
 results/bench/          benchmark tables, statistics and BENCHMARK_REPORT.md
 results/variants/       validation-only comparison of OmicsBridge variants
 figures/                README figures; bench/ and variants/ hold all benchmark plots

@@ -50,8 +50,8 @@ def headline(res):
     """One scalar per block for tables: per-gene Pearson (continuous), AUROC (GEN), balanced acc (CNV)."""
     h = {}
     for b, r in res.items():
-        if b == "EXPR": h["EXPR_gene_r(TPM)"] = r["native_tpm"]["per_gene_pearson_median"]; h["EXPR_patient_r(TPM)"] = r["native_tpm"]["per_patient_pearson_median"]
-        elif b.startswith("METH"): h[f"{b}_gene_r(beta)"] = r["native_beta"]["per_gene_pearson_median"]
+        if b == "EXPR": h["EXPR_gene_r(TPM)"] = r["native_tpm"]["per_gene_pearson_median"]; h["EXPR_patient_r(TPM)"] = r["native_tpm"]["per_patient_pearson_median"]; h["EXPR_patient_r_centered(TPM)"] = r["native_tpm"]["per_patient_centered_pearson_median"]
+        elif b.startswith("METH"): h[f"{b}_gene_r(beta)"] = r["native_beta"]["per_gene_pearson_median"]; h[f"{b}_patient_r(beta)"] = r["native_beta"]["per_patient_pearson_median"]; h[f"{b}_patient_r_centered(beta)"] = r["native_beta"]["per_patient_centered_pearson_median"]
         elif b == "CNV": h["CNV_bacc5"] = r["native_state"]["balanced_acc_5class_median"]; h["CNV_gene_rho"] = r["native_state"]["expected_state_per_gene_spearman_median"]
         elif b == "GEN": h["GEN_auroc"] = r["native_binary"]["auroc_median"]
     return h

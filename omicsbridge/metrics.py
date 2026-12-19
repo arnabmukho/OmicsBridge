@@ -23,6 +23,8 @@ def _rank(x, axis):
 def continuous(pred, obs):
     pred, obs = np.asarray(pred, float), np.asarray(obs, float)
     gene_r = _rowcorr(pred.T, obs.T); pat_r = _rowcorr(pred, obs)
+    # per-patient r after removing the cohort-mean profile (observed mean, applied to both): patient-specific signal only
+    mu = obs.mean(0, keepdims=True); pat_r_c = _rowcorr(pred - mu, obs - mu)
     gene_rho = _rowcorr(_rank(pred, 0).T, _rank(obs, 0).T); pat_rho = _rowcorr(_rank(pred, 1), _rank(obs, 1))
     rmse = np.sqrt(((pred - obs) ** 2).mean(0))
     sst = ((obs - obs.mean(0)) ** 2).sum(0)
@@ -32,9 +34,10 @@ def continuous(pred, obs):
     return {
         "per_gene_pearson_median": float(np.nanmedian(gene_r)), "per_gene_spearman_median": float(np.nanmedian(gene_rho)),
         "per_patient_pearson_median": float(np.nanmedian(pat_r)), "per_patient_spearman_median": float(np.nanmedian(pat_rho)),
+        "per_patient_centered_pearson_median": float(np.nanmedian(pat_r_c)),
         "per_gene_rmse_median": float(np.median(rmse)), "per_gene_r2_median": float(np.nanmedian(r2_gene[sst > 0])),
         "r2_global": float(r2_global), "frac_genes_r_gt_0.3": float(np.nanmean(gene_r > 0.3)),
-        "_gene_r": gene_r, "_gene_rho": gene_rho, "_patient_r": pat_r, "_gene_rmse": rmse, "_gene_r2": r2_gene,
+        "_gene_r": gene_r, "_gene_rho": gene_rho, "_patient_r": pat_r, "_patient_r_centered": pat_r_c, "_gene_rmse": rmse, "_gene_r2": r2_gene,
     }
 
 
