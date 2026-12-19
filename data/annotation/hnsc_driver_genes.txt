@@ -1,0 +1,57 @@
+# Head and neck squamous cell carcinoma driver genes (HGNC approved symbols).
+# Sources: TCGA HNSC marker paper (Nature 2015, 517:576), Cancer Gene Census (COSMIC, squamous head/neck),
+# and the TCGA PanCanAtlas driver list (Bailey et al., Cell 2018) restricted to HNSC.
+# One symbol per line; '#' comments and blank lines are ignored. Grouped for readability only.
+# --- tumour suppressors, frequently mutated ---
+TP53
+CDKN2A
+FAT1
+NOTCH1
+KMT2D
+NSD1
+CASP8
+TGFBR2
+EP300
+FBXW7
+RB1
+PTEN
+AJUBA
+ZNF750
+ARID1A
+KDM6A
+NOTCH2
+NOTCH3
+PTPRD
+TRAF3
+RASA1
+SMAD4
+STK11
+NFE2L2
+CUL3
+CREBBP
+NCOR1
+# --- oncogenes and amplification targets ---
+PIK3CA
+PIK3R1
+HRAS
+EGFR
+CCND1
+MYC
+FADD
+BIRC2
+YAP1
+SOX2
+TP63
+E2F1
+MYB
+CDK6
+ERBB2
+FGFR1
+FGFR3
+MET
+JAK2
+# --- immune / HPV-associated loci of interest ---
+HLA-A
+HLA-B
+CD274
+PDCD1LG2
