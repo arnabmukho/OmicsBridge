@@ -1,7 +1,10 @@
 """Step 3: cohort definition, train/val/test split, and deep QC (figures -> figures/qc/).
 
 Cohort = patients with all four modalities (primary tumour 01, non-FFPE; enforced in step 2b).
-Split : exactly 400 patients for training (340 train / 60 val), all remaining -> frozen test.
+Split : exactly 400 patients for training (340 train / 60 val), all remaining -> frozen test, so the
+        held-out size is whatever the complete-case count leaves (494 complete -> 94; 486 -> 86).
+        An existing data/splits.json is reused when all of its patients are still complete, for
+        comparability; pass --resplit to force a fresh split from this release instead.
         Seed 20261205; patient-level, stratified by nothing (n too small); saved to data/splits.json.
 Outputs: figures/qc/*.png, results/qc_summary.json (numbers quoted in QC_REPORT.md).
 """
@@ -61,6 +64,11 @@ q["missing_fraction"] = {"METH_promoter": float(mp.isna().mean().mean()), "METH_
 # ---------------- split ----------------
 sp_file = ROOT / "data/splits.json"
 old = json.loads(sp_file.read_text()) if sp_file.exists() else None
+# --resplit: ignore any existing split and re-derive it from this release's complete cases. Use it when the
+# cohort definition has changed; the test set is then simply whatever is left after the 400 training patients.
+if "--resplit" in sys.argv:
+    old = None
+    print("--resplit: deriving a fresh split from this release's complete cases", flush=True)
 if old and set(old["train"] + old["val"] + old["test"]) <= set(complete):
     # keep the published split (comparability with earlier results); patients complete now but not in it stay out
     train, val, test = old["train"], old["val"], old["test"]
