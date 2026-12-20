@@ -46,11 +46,14 @@ def load_scores(m):
 
 def block_genes(D, block):
     """Gene symbols behind one target block, in the order of the per-gene arrays."""
+    c = D.cfg["columns"]
+    if block in c:
+        return list(c[block])
     if block == "METH_promoter":
-        return list(D.cfg["columns"]["METH"][:D.n_prom])
+        return list(c["METH"][:D.n_prom])
     if block == "METH_body":
-        return list(D.cfg["columns"]["METH"][D.n_prom:])
-    return list(D.cfg["columns"][block])
+        return list(c["METH"][D.n_prom:])
+    return list(c[block])
 
 
 def main():

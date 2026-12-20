@@ -50,17 +50,21 @@ CH_MOD = {"GEN": "GEN", "CNV": "CNV", "METH_promoter": "METH", "METH_body": "MET
 def build_gene_index(columns, n_prom):
     """Map each modality's feature axis onto one union gene axis.
 
-    columns: {"GEN": [...], "CNV": [...], "METH": [promoter... , body...], "EXPR": [...]}
-             (METH is the concatenation used by OmicsData; the first n_prom are promoter.)
+    columns: either {"GEN", "CNV", "METH_promoter", "METH_body", "EXPR"} (as artifacts/transform_config.json
+             stores it) or {"GEN", "CNV", "METH", "EXPR"} with METH the promoter+body concatenation that
+             OmicsData builds, whose first n_prom entries are the promoter block.
     Returns (genes, idx) where genes is the union vocabulary and
     idx[channel] = (gene_positions, feature_positions) as int64 arrays.
     """
     def clean(c):
         return [str(g).split("|")[0].strip() for g in c]
 
+    if "METH_promoter" in columns:
+        mp, mb = clean(columns["METH_promoter"]), clean(columns["METH_body"])
+    else:
+        meth = clean(columns["METH"]); mp, mb = meth[:n_prom], meth[n_prom:]
     per = {"GEN": clean(columns["GEN"]), "CNV": clean(columns["CNV"]),
-           "METH_promoter": clean(columns["METH"])[:n_prom], "METH_body": clean(columns["METH"])[n_prom:],
-           "EXPR": clean(columns["EXPR"])}
+           "METH_promoter": mp, "METH_body": mb, "EXPR": clean(columns["EXPR"])}
     genes = sorted({g for v in per.values() for g in v})
     pos = {g: i for i, g in enumerate(genes)}
     idx = {}
